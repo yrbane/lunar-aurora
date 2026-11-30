@@ -1,0 +1,106 @@
+//! Interface en ligne de commande.
+
+use std::io::Write;
+use std::path::Path;
+
+use crate::css::{bundle, minify};
+
+const HELP: &str = "\
+Usage:
+  aurora css <entry.css> -o <output.css> [--no-minify]
+  aurora serve <dir> [--port <n>]
+  aurora --help | --version
+
+Commands:
+  css     Bundle the @import tree of a stylesheet and minify it
+  serve   Serve a directory over HTTP on 127.0.0.1 (default port 3001)
+";
+
+const EXIT_OK: u8 = 0;
+const EXIT_FAILURE: u8 = 1;
+const EXIT_USAGE: u8 = 2;
+
+/// Exécute la commande décrite par `args` (sans le nom du programme).
+/// Retourne le code de sortie : 0 succès, 1 erreur d'exécution, 2 erreur d'usage.
+pub fn run(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> u8 {
+    let outcome = match args.first().map(String::as_str) {
+        Some("--help" | "-h") => write!(stdout, "{HELP}").map_err(Failure::from),
+        Some("--version" | "-V") => {
+            writeln!(stdout, "aurora {}", env!("CARGO_PKG_VERSION")).map_err(Failure::from)
+        }
+        Some("css") => css(&args[1..], stdout, stderr),
+        _ => Err(Failure::Usage),
+    };
+    // Si l'écriture du diagnostic échoue à son tour, il n'y a plus rien à signaler.
+    match outcome {
+        Ok(()) => EXIT_OK,
+        Err(Failure::Usage) => {
+            let _ = write!(stderr, "{HELP}");
+            EXIT_USAGE
+        }
+        Err(Failure::Runtime(message)) => {
+            let _ = writeln!(stderr, "error: {message}");
+            EXIT_FAILURE
+        }
+    }
+}
+
+enum Failure {
+    Usage,
+    Runtime(String),
+}
+
+impl From<std::io::Error> for Failure {
+    fn from(error: std::io::Error) -> Self {
+        Failure::Runtime(error.to_string())
+    }
+}
+
+fn css(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> Result<(), Failure> {
+    let (mut entry, mut output, mut minified) = (None, None, true);
+    let mut args = args.iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "-o" => output = Some(args.next().ok_or(Failure::Usage)?),
+            "--no-minify" => minified = false,
+            flag if flag.starts_with('-') => return Err(Failure::Usage),
+            _ if entry.is_none() => entry = Some(arg),
+            _ => return Err(Failure::Usage),
+        }
+    }
+    let (Some(entry), Some(output)) = (entry, output) else {
+        return Err(Failure::Usage);
+    };
+    let (entry, output) = (Path::new(entry), Path::new(output));
+
+    let bundled = bundle(entry).map_err(|e| Failure::Runtime(e.to_string()))?;
+    for warning in &bundled.warnings {
+        writeln!(stderr, "warning: {warning}")?;
+    }
+    if is_same_file(entry, output) {
+        return Err(Failure::Runtime(
+            "output would overwrite the entry file".to_string(),
+        ));
+    }
+    let css = if minified {
+        minify(&bundled.css)
+    } else {
+        bundled.css
+    };
+    if let Some(parent) = output.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| Failure::Runtime(format!("{}: {e}", parent.display())))?;
+    }
+    std::fs::write(output, &css)
+        .map_err(|e| Failure::Runtime(format!("{}: {e}", output.display())))?;
+    writeln!(stdout, "{} ({} bytes)", output.display(), css.len())?;
+    Ok(())
+}
+
+/// Vrai si les deux chemins désignent le même fichier existant.
+fn is_same_file(a: &Path, b: &Path) -> bool {
+    match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
+        (Ok(a), Ok(b)) => a == b,
+        _ => false,
+    }
+}
