@@ -16,6 +16,7 @@ Commands:
   serve   Serve a directory over HTTP on 127.0.0.1 (default port 3001)
 ";
 
+const DEFAULT_PORT: u16 = 3001;
 const EXIT_OK: u8 = 0;
 const EXIT_FAILURE: u8 = 1;
 const EXIT_USAGE: u8 = 2;
@@ -29,6 +30,7 @@ pub fn run(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> u
             writeln!(stdout, "aurora {}", env!("CARGO_PKG_VERSION")).map_err(Failure::from)
         }
         Some("css") => css(&args[1..], stdout, stderr),
+        Some("serve") => serve(&args[1..], stdout),
         _ => Err(Failure::Usage),
     };
     // Si l'écriture du diagnostic échoue à son tour, il n'y a plus rien à signaler.
@@ -94,6 +96,31 @@ fn css(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> Resul
     std::fs::write(output, &css)
         .map_err(|e| Failure::Runtime(format!("{}: {e}", output.display())))?;
     writeln!(stdout, "{} ({} bytes)", output.display(), css.len())?;
+    Ok(())
+}
+
+fn serve(args: &[String], stdout: &mut dyn Write) -> Result<(), Failure> {
+    let (mut dir, mut port) = (None, DEFAULT_PORT);
+    let mut args = args.iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--port" => {
+                port = args
+                    .next()
+                    .and_then(|p| p.parse().ok())
+                    .ok_or(Failure::Usage)?
+            }
+            flag if flag.starts_with('-') => return Err(Failure::Usage),
+            _ if dir.is_none() => dir = Some(arg),
+            _ => return Err(Failure::Usage),
+        }
+    }
+    let dir = dir.ok_or(Failure::Usage)?;
+    let server = crate::serve::bind(Path::new(dir), port)
+        .map_err(|e| Failure::Runtime(format!("{dir}: {e}")))?;
+    writeln!(stdout, "http://{}/", server.local_addr())?;
+    stdout.flush()?;
+    server.run()?;
     Ok(())
 }
 
