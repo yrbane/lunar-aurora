@@ -32,12 +32,24 @@ pub fn minify(source: &str) -> String {
             let from = offset_of(source, tokens.get(colon + 1), source.len());
             let to = offset_of(source, tokens.get(end), source.len());
             out.push(':');
-            out.push_str(source[from..to].trim());
+            out.push_str(source[from..to].trim_matches(is_css_whitespace));
+            let value_end = tokens[colon + 1..end]
+                .iter()
+                .rev()
+                .find(|t| !is_trivia(t.kind));
+            if value_end.is_some_and(|t| t.kind == TokenKind::BadString) {
+                out.push('\n');
+            }
             prev = Some(tokens[end - 1]);
             i = end;
         }
     }
     out
+}
+
+/// Les espaces au sens de CSS ; l'espace insécable n'en fait pas partie.
+fn is_css_whitespace(c: char) -> bool {
+    matches!(c, ' ' | '\t' | '\n' | '\r' | '\x0c')
 }
 
 fn is_trivia(kind: TokenKind) -> bool {
@@ -90,6 +102,15 @@ fn space_matters(prev: Option<Token>, next: Option<Token>) -> bool {
 fn emit_trivia_run(tokens: &[Token], start: usize, prev: Option<Token>, out: &mut String) -> usize {
     let end = next_significant(tokens, start).map_or(tokens.len(), |(i, _)| i);
     let run = &tokens[start..end];
+    if prev.is_some_and(|t| t.kind == TokenKind::BadString) {
+        // Seul un saut de ligne termine une chaîne non fermée : le retirer
+        // lui ferait avaler toute la suite.
+        out.push('\n');
+        for token in run.iter().filter(|t| is_license_comment(t)) {
+            out.push_str(token.text);
+        }
+        return end;
+    }
     let needed = space_matters(prev, tokens.get(end).copied());
     let has_space = run.iter().any(|t| t.kind == TokenKind::Whitespace);
     let has_license = run.iter().any(is_license_comment);
@@ -250,5 +271,21 @@ mod tests {
         ] {
             let _ = minify(src);
         }
+    }
+
+    #[test]
+    fn newline_after_unterminated_string_is_kept() {
+        // Sans ce saut de ligne, la chaîne avalerait toute la suite du fichier.
+        assert_eq!(minify("a{b:\"x\n}c{d:e}"), "a{b:\"x\n}c{d:e}");
+        assert_eq!(minify("a{b:'x\r\n  ;c:d}"), "a{b:'x\n;c:d}");
+    }
+
+    #[test]
+    fn custom_property_value_keeps_non_css_whitespace() {
+        // L'espace insécable est un caractère de nom en CSS, pas un espace.
+        assert_eq!(
+            minify("a{--x: \u{a0}foo\u{a0} ;}"),
+            "a{--x:\u{a0}foo\u{a0}}"
+        );
     }
 }

@@ -102,8 +102,9 @@ pub fn resolve(root: &Path, request_target: &str) -> Option<PathBuf> {
     let mut path = root.clone();
     for segment in decoded.split('/') {
         match segment {
-            ".." => return None,
             "" | "." => {}
+            // Ni remontée (`..`), ni fichier caché (`.git`, `.env`).
+            hidden if hidden.starts_with('.') => return None,
             _ => path.push(segment),
         }
     }
@@ -205,12 +206,35 @@ fn parse_request_line(head: &[u8]) -> Option<(&str, &str)> {
     valid.then_some((method, target))
 }
 
+/// Vrai si l'en-tête `Host` désigne la boucle locale. Un autre nom signale
+/// une page tierce qui vise ce serveur par DNS rebinding.
+fn has_loopback_host(head: &[u8]) -> bool {
+    let head = String::from_utf8_lossy(head);
+    let host = head.split("\r\n").skip(1).find_map(|line| {
+        let (name, value) = line.split_once(':')?;
+        name.eq_ignore_ascii_case("host").then(|| value.trim())
+    });
+    let Some(host) = host else {
+        return false;
+    };
+    let name = match host.strip_prefix('[') {
+        Some(rest) => rest.split_once(']').map_or(host, |(address, _)| address),
+        None => host.split(':').next().unwrap_or(host),
+    };
+    ["localhost", "127.0.0.1", "::1"]
+        .iter()
+        .any(|loopback| name.eq_ignore_ascii_case(loopback))
+}
+
 fn handle(mut stream: TcpStream, root: &Path) -> std::io::Result<()> {
     stream.set_read_timeout(Some(READ_TIMEOUT))?;
     let head = read_head(&mut stream);
     let Some((method, target)) = parse_request_line(&head) else {
         return Response::error(400, "Bad Request").write_to(&mut stream, true);
     };
+    if !has_loopback_host(&head) {
+        return Response::error(403, "Forbidden").write_to(&mut stream, true);
+    }
     if method != "GET" && method != "HEAD" {
         return Response::error(405, "Method Not Allowed").write_to(&mut stream, true);
     }

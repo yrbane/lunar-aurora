@@ -79,10 +79,17 @@ fn css(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> Resul
     for warning in &bundled.warnings {
         writeln!(stderr, "warning: {warning}")?;
     }
-    if is_same_file(entry, output) {
-        return Err(Failure::Runtime(
-            "output would overwrite the entry file".to_string(),
-        ));
+    for (index, source) in bundled.sources.iter().enumerate() {
+        if is_same_file(source, output) {
+            return Err(Failure::Runtime(if index == 0 {
+                "output would overwrite the entry file".to_string()
+            } else {
+                format!(
+                    "output would overwrite an imported file: {}",
+                    source.display()
+                )
+            }));
+        }
     }
     let css = if minified {
         minify(&bundled.css)
@@ -124,8 +131,16 @@ fn serve(args: &[String], stdout: &mut dyn Write) -> Result<(), Failure> {
     Ok(())
 }
 
-/// Vrai si les deux chemins désignent le même fichier existant.
+/// Vrai si les deux chemins désignent le même fichier existant, y compris
+/// par un lien symbolique ou un lien physique.
 fn is_same_file(a: &Path, b: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if let (Ok(a), Ok(b)) = (std::fs::metadata(a), std::fs::metadata(b)) {
+            return a.dev() == b.dev() && a.ino() == b.ino();
+        }
+    }
     match (std::fs::canonicalize(a), std::fs::canonicalize(b)) {
         (Ok(a), Ok(b)) => a == b,
         _ => false,

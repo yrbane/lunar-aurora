@@ -16,6 +16,8 @@ fn start() -> (SocketAddr, PathBuf) {
             ("root/a.css", ".a{b:c}"),
             ("root/a b.css", ".space{}"),
             ("root/sub/index.html", "<p>sub</p>"),
+            ("root/.env", "KEY=top secret"),
+            ("root/sub/.git/config", "top secret"),
             ("secret", "top secret"),
         ],
     );
@@ -44,7 +46,7 @@ fn send(addr: SocketAddr, raw: &[u8]) -> (u16, String, Vec<u8>) {
 fn get(addr: SocketAddr, target: &str) -> (u16, String, Vec<u8>) {
     send(
         addr,
-        format!("GET {target} HTTP/1.1\r\nHost: x\r\n\r\n").as_bytes(),
+        format!("GET {target} HTTP/1.1\r\nHost: localhost\r\n\r\n").as_bytes(),
     )
 }
 
@@ -75,7 +77,7 @@ fn directory_serves_index_html() {
 #[test]
 fn head_has_headers_but_no_body() {
     let (addr, _) = start();
-    let (status, head, body) = send(addr, b"HEAD /a.css HTTP/1.1\r\nHost: x\r\n\r\n");
+    let (status, head, body) = send(addr, b"HEAD /a.css HTTP/1.1\r\nHost: localhost\r\n\r\n");
     assert_eq!(status, 200);
     assert!(head.contains("Content-Length: 7"));
     assert!(body.is_empty());
@@ -128,7 +130,7 @@ fn symlink_escaping_root_is_404() {
 #[test]
 fn other_methods_are_405() {
     let (addr, _) = start();
-    let (status, head, _) = send(addr, b"POST / HTTP/1.1\r\nHost: x\r\n\r\n");
+    let (status, head, _) = send(addr, b"POST / HTTP/1.1\r\nHost: localhost\r\n\r\n");
     assert_eq!(status, 405);
     assert!(head.contains("Allow: GET, HEAD"));
 }
@@ -182,4 +184,37 @@ fn serve_command_rejects_missing_dir_and_bad_port() {
     assert!(stderr.starts_with("error: "), "{stderr}");
     assert_eq!(run_cli(&["serve"]).0, 2);
     assert_eq!(run_cli(&["serve", ".", "--port", "abc"]).0, 2);
+}
+
+#[test]
+fn dotfiles_are_never_served() {
+    let (addr, root) = start();
+    for target in ["/.env", "/sub/.git/config", "/%2eenv"] {
+        let (status, _, body) = get(addr, target);
+        assert_eq!(status, 404, "{target}");
+        assert!(!body.windows(10).any(|w| w == b"top secret"), "{target}");
+    }
+    assert_eq!(resolve(&root, "/.env"), None);
+}
+
+#[test]
+fn foreign_or_missing_host_is_403() {
+    // Protection contre le DNS rebinding : seul un nom de boucle locale est accepté.
+    let (addr, _) = start();
+    for request in [
+        "GET /a.css HTTP/1.1\r\nHost: evil.example\r\n\r\n",
+        "GET /a.css HTTP/1.1\r\nHost: 127.0.0.1.evil.example:80\r\n\r\n",
+        "GET /a.css HTTP/1.1\r\n\r\n",
+    ] {
+        assert_eq!(send(addr, request.as_bytes()).0, 403, "{request}");
+    }
+    for host in [
+        "localhost",
+        "LOCALHOST:3001",
+        "127.0.0.1:3001",
+        "[::1]:3001",
+    ] {
+        let request = format!("GET /a.css HTTP/1.1\r\nhost: {host}\r\n\r\n");
+        assert_eq!(send(addr, request.as_bytes()).0, 200, "{host}");
+    }
 }

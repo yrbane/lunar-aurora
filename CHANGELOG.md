@@ -15,7 +15,8 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 ### Ajouté
 - Outil `aurora` (`tools/aurora/`), écrit en Rust avec la seule bibliothèque standard, sans aucune crate.
 - `aurora css` : résolution des `@import` (layers, `supports()`, requêtes média, imbrication, détection de cycles, erreurs positionnées `fichier:ligne:colonne`) et minification par jetons, sans réécriture des valeurs.
-- `aurora serve` : serveur statique local pour ouvrir les exemples sans Vite.
+- `aurora serve` : serveur statique local pour ouvrir les exemples sans Vite. Il n'écoute que sur `127.0.0.1`, ne sert aucun fichier caché et rejette tout en-tête `Host` non local.
+- Garde-fous de `aurora css` : fichier importé aux blocs non fermés refusé, `@import` distant placé après du contenu local refusé, sortie qui écraserait un fichier source refusée.
 - Tests : propriétés vérifiées sur toutes les sources (jetons identiques avant et après minification, idempotence), `dist/` à jour et sous le budget de poids, comparaison par captures Chromium entre sources et bundle.
 - Intégration continue GitHub Actions : format, clippy, tests, build, contrôle « zéro dépendance ».
 

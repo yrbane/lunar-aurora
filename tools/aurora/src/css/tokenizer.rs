@@ -79,6 +79,10 @@ fn is_whitespace(c: char) -> bool {
     matches!(c, ' ' | '\t' | '\n' | '\r' | '\x0c')
 }
 
+fn is_newline(c: char) -> bool {
+    matches!(c, '\n' | '\r' | '\x0c')
+}
+
 fn is_name_start(c: char) -> bool {
     c.is_ascii_alphabetic() || c == '_' || !c.is_ascii()
 }
@@ -88,7 +92,7 @@ fn is_name(c: char) -> bool {
 }
 
 fn is_valid_escape(c0: Option<char>, c1: Option<char>) -> bool {
-    c0 == Some('\\') && matches!(c1, Some(c) if c != '\n')
+    c0 == Some('\\') && matches!(c1, Some(c) if !is_newline(c))
 }
 
 fn starts_ident(c0: Option<char>, c1: Option<char>, c2: Option<char>) -> bool {
@@ -129,6 +133,15 @@ impl Lexer<'_> {
 
     fn rest_starts_with(&self, prefix: &str) -> bool {
         self.src[self.pos..].starts_with(prefix)
+    }
+
+    /// Consomme un caractère d'espacement ; `\r\n` compte pour un seul.
+    fn consume_one_whitespace(&mut self) {
+        if self.rest_starts_with("\r\n") {
+            self.pos += 2;
+        } else {
+            self.advance();
+        }
     }
 
     fn skip_whitespace(&mut self) {
@@ -221,7 +234,7 @@ impl Lexer<'_> {
                 digits += 1;
             }
             if matches!(self.peek(0), Some(c) if is_whitespace(c)) {
-                self.advance();
+                self.consume_one_whitespace();
             }
         } else {
             self.advance();
@@ -247,12 +260,12 @@ impl Lexer<'_> {
                     self.advance();
                     return TokenKind::String;
                 }
-                Some('\n') => return TokenKind::BadString,
+                Some(c) if is_newline(c) => return TokenKind::BadString,
                 Some('\\') => match self.peek(1) {
                     None => self.advance(),
-                    Some('\n') => {
+                    Some(c) if is_newline(c) => {
                         self.advance();
-                        self.advance();
+                        self.consume_one_whitespace();
                     }
                     Some(_) => self.consume_escape(),
                 },
@@ -479,5 +492,18 @@ mod tests {
             assert_eq!(rebuilt(src), src);
         }
         assert_eq!(kinds("\"abc\n")[0], TokenKind::BadString);
+    }
+
+    #[test]
+    fn cr_and_ff_are_newlines() {
+        use TokenKind::*;
+        // Suite de ligne échappée dans une chaîne, en CRLF.
+        assert_eq!(kinds("\"x\\\r\n y\""), [String]);
+        assert_eq!(kinds("\"abc\r")[0], BadString);
+        assert_eq!(kinds("\"abc\x0c")[0], BadString);
+        // L'espace qui termine un échappement hexadécimal peut être un CRLF.
+        assert_eq!(kinds(".x\\41\r\nb"), [Delim, Ident]);
+        // Une barre oblique inverse suivie d'un retour chariot n'est pas un échappement.
+        assert_eq!(kinds("\\\r"), [Delim, Whitespace]);
     }
 }

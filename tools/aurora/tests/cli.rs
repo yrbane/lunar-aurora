@@ -104,3 +104,43 @@ fn version_and_help() {
     assert_eq!(code, 0);
     assert!(stdout.contains("css") && stdout.contains("serve"));
 }
+
+#[cfg(unix)]
+#[test]
+fn refuses_to_overwrite_entry_through_a_hard_link() {
+    let dir = fixture("cli", &[("in.css", ".a { b: c; }\n")]);
+    let (entry, link) = (dir.join("in.css"), dir.join("link.css"));
+    std::fs::hard_link(&entry, &link).unwrap();
+    let (code, _, stderr) =
+        run_cli(&["css", entry.to_str().unwrap(), "-o", link.to_str().unwrap()]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("output would overwrite the entry file"),
+        "{stderr}"
+    );
+    assert_eq!(std::fs::read_to_string(&entry).unwrap(), ".a { b: c; }\n");
+}
+
+#[test]
+fn refuses_to_overwrite_an_imported_file() {
+    let dir = fixture(
+        "cli",
+        &[
+            ("in.css", "@import 'part.css';"),
+            ("part.css", ".a { b: c; }\n"),
+        ],
+    );
+    let part = dir.join("part.css");
+    let (code, _, stderr) = run_cli(&[
+        "css",
+        dir.join("in.css").to_str().unwrap(),
+        "-o",
+        part.to_str().unwrap(),
+    ]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("output would overwrite an imported file"),
+        "{stderr}"
+    );
+    assert_eq!(std::fs::read_to_string(&part).unwrap(), ".a { b: c; }\n");
+}

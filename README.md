@@ -113,7 +113,11 @@ cargo test -p aurora --test e2e_screenshots -- --ignored
 ```
 
 `aurora css` résout les `@import` (layers, `supports()`, requêtes média) et retire espaces et
-commentaires inutiles. Il ne transpile rien et ne réécrit aucune valeur.
+commentaires inutiles. Il ne transpile rien et ne réécrit aucune valeur. Il refuse un fichier importé
+dont les blocs ne sont pas fermés, et n'écrase jamais un fichier source.
+
+`aurora serve` est un serveur de développement : il n'écoute que sur `127.0.0.1`, ne sert aucun
+fichier caché (`.git`, `.env`) et rejette les requêtes dont l'en-tête `Host` n'est pas local.
 
 La documentation utilise encore VitePress, seul reste de Node dans le dépôt, en attendant son
 remplacement : `npm install` puis `npm run docs:dev`.

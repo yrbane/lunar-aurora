@@ -15,6 +15,10 @@ pub enum CssErrorKind {
     ImportCycle,
     ImportAfterRule,
     InvalidImport,
+    /// Bloc non fermé, fermeture orpheline, ou chaîne, commentaire ou `url()` non terminé.
+    Unbalanced,
+    /// `@import` distant placé après du contenu local : le remonter en tête changerait l'ordre.
+    RemoteImportAfterContent,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -34,6 +38,10 @@ impl fmt::Display for CssError {
             CssErrorKind::ImportCycle => "import cycle",
             CssErrorKind::ImportAfterRule => "@import must come before any rule",
             CssErrorKind::InvalidImport => "invalid @import",
+            CssErrorKind::Unbalanced => "unbalanced block or unterminated string, comment or url()",
+            CssErrorKind::RemoteImportAfterContent => {
+                "remote @import after local content cannot be hoisted without reordering"
+            }
         };
         write!(
             f,
@@ -51,6 +59,8 @@ impl std::error::Error for CssError {}
 pub struct Bundle {
     pub css: String,
     pub warnings: Vec<String>,
+    /// Chemins canoniques de tous les fichiers lus, entrée comprise.
+    pub sources: Vec<PathBuf>,
 }
 
 /// Assemble la feuille `entry` et tous ses imports locaux.
@@ -68,6 +78,8 @@ pub fn bundle(entry: &Path) -> Result<Bundle, CssError> {
         stack: vec![canonical.clone()],
         warnings: Vec::new(),
         hoisted: Vec::new(),
+        sources: vec![canonical.clone()],
+        local_content: false,
     };
     let file = File {
         path: entry,
@@ -87,6 +99,7 @@ pub fn bundle(entry: &Path) -> Result<Bundle, CssError> {
     Ok(Bundle {
         css,
         warnings: bundler.warnings,
+        sources: bundler.sources,
     })
 }
 
@@ -159,6 +172,51 @@ fn statement_end(tokens: &[Token], from: usize) -> Option<usize> {
         }
     }
     Some(tokens.len())
+}
+
+/// Premier jeton qui rend le fichier impossible à insérer tel quel dans un
+/// autre : fermeture orpheline ou mal appariée, bloc resté ouvert, ou dernier
+/// jeton (chaîne, commentaire, `url()`) non terminé.
+fn first_imbalance<'t, 'a>(tokens: &'t [Token<'a>]) -> Option<&'t Token<'a>> {
+    use TokenKind::*;
+    let mut open: Vec<&Token> = Vec::new();
+    for token in tokens {
+        let expected: &[TokenKind] = match token.kind {
+            LeftBrace | LeftParen | LeftSquare | Function => {
+                open.push(token);
+                continue;
+            }
+            RightBrace => &[LeftBrace],
+            RightParen => &[LeftParen, Function],
+            RightSquare => &[LeftSquare],
+            _ => continue,
+        };
+        if !open.pop().is_some_and(|o| expected.contains(&o.kind)) {
+            return Some(token);
+        }
+    }
+    if let Some(unclosed) = open.last() {
+        return Some(unclosed);
+    }
+    tokens.last().filter(|last| match last.kind {
+        Comment => last.text.len() < 4 || !last.text.ends_with("*/"),
+        TokenKind::String => !is_closed_string(last.text),
+        Url => !last.text.ends_with(')'),
+        _ => false,
+    })
+}
+
+/// Une chaîne est fermée si elle se termine par son guillemet, non échappé.
+fn is_closed_string(text: &str) -> bool {
+    let Some(quote) = text.chars().next() else {
+        return false;
+    };
+    let body = &text[quote.len_utf8()..];
+    let Some(inner) = body.strip_suffix(quote) else {
+        return false;
+    };
+    let trailing_backslashes = inner.chars().rev().take_while(|&c| c == '\\').count();
+    trailing_backslashes % 2 == 0
 }
 
 /// Qualificatifs d'un `@import`. Une couche anonyme est notée `Some("")`.
@@ -360,6 +418,11 @@ struct Bundler {
     warnings: Vec<String>,
     /// `@import` distants à réémettre en tête de sortie.
     hoisted: Vec<String>,
+    /// Chemins canoniques de tous les fichiers lus, sans doublon.
+    sources: Vec<PathBuf>,
+    /// Vrai dès que du contenu local a été émis après l'en-tête de l'entrée :
+    /// un `@import` distant ne peut alors plus remonter sans changer l'ordre.
+    local_content: bool,
 }
 
 impl Bundler {
@@ -378,6 +441,10 @@ impl Bundler {
             column: token.column,
             kind,
         };
+        if let Some(token) = first_imbalance(&tokens) {
+            return Err(error_at(token, CssErrorKind::Unbalanced));
+        }
+        let is_entry = self.stack.len() == 1;
         let outside_entry_dir = file.canonical.parent() != self.entry_dir.as_deref();
         let mut out = String::with_capacity(source.len());
         let (mut head_len, mut in_head, mut imports_allowed) = (0, true, true);
@@ -422,8 +489,10 @@ impl Bundler {
                 {
                     let stop = (end + 1).min(tokens.len());
                     tokens[i..stop].iter().for_each(|t| out.push_str(t.text));
-                    if in_head {
+                    if in_head && is_entry {
                         head_len = out.len();
+                    } else {
+                        self.local_content = true;
                     }
                     i = stop;
                     continue;
@@ -432,6 +501,7 @@ impl Bundler {
             if !is_trivia(token.kind) {
                 imports_allowed = false;
                 in_head = false;
+                self.local_content = true;
                 match token.kind {
                     TokenKind::LeftBrace => depth += 1,
                     TokenKind::RightBrace => depth = depth.saturating_sub(1),
@@ -466,6 +536,9 @@ impl Bundler {
     ) -> Result<Option<String>, ResolveError> {
         let combined = inherited.combined_with(&import.qualifiers);
         if is_remote(&import.target) {
+            if self.local_content {
+                return Err(ResolveError::At(CssErrorKind::RemoteImportAfterContent));
+            }
             if combined.unhoistable {
                 return Err(ResolveError::At(CssErrorKind::InvalidImport));
             }
@@ -494,6 +567,9 @@ impl Bundler {
             }),
             kind => ResolveError::At(kind),
         })?;
+        if !self.sources.contains(&canonical) {
+            self.sources.push(canonical.clone());
+        }
         self.stack.push(canonical.clone());
         let file = File {
             path: &path,
@@ -501,6 +577,8 @@ impl Bundler {
         };
         let expanded = self.expand(&file, &source, &combined);
         self.stack.pop();
+        // Même vide, un import local enveloppé déclare sa couche.
+        self.local_content = true;
         let (body, _) = expanded.map_err(ResolveError::Nested)?;
         Ok(Some(import.qualifiers.wrap(&body)))
     }
@@ -716,5 +794,57 @@ mod tests {
             "/* @import 'x.css'; */ a{content:\"@import 'y.css';\"}",
         )]);
         assert!(bundle(&d.join("main.css")).is_ok());
+    }
+
+    #[test]
+    fn truncated_or_unbalanced_import_is_an_error() {
+        for content in [
+            ".a{color:red",
+            ".a{} /* oops",
+            ".a{b:\"x",
+            ".a{b:url(x",
+            ".a{}}",
+            "a{b:(}",
+        ] {
+            let d = fixture(&[
+                ("main.css", "@import 'a.css' layer(x);\n.m{k:v}"),
+                ("a.css", content),
+            ]);
+            let e = bundle(&d.join("main.css")).err().expect(content);
+            assert_eq!(e.kind, CssErrorKind::Unbalanced, "{content}");
+            assert!(e.path.ends_with("a.css"), "{content}");
+        }
+    }
+
+    #[test]
+    fn unbalanced_error_points_at_the_unclosed_block() {
+        let d = fixture(&[("main.css", ".a{}\n .b {color:red")]);
+        let e = bundle(&d.join("main.css")).err().unwrap();
+        assert_eq!((e.kind, e.line, e.column), (CssErrorKind::Unbalanced, 2, 5));
+    }
+
+    #[test]
+    fn remote_import_after_local_content_is_an_error() {
+        let d = fixture(&[
+            (
+                "main.css",
+                "@import 'a.css' layer(a);\n@import url(https://example.org/x.css) layer(b);",
+            ),
+            ("a.css", ""),
+        ]);
+        let e = bundle(&d.join("main.css")).err().unwrap();
+        assert_eq!(e.kind, CssErrorKind::RemoteImportAfterContent);
+        assert_eq!((e.line, e.column), (2, 1));
+    }
+
+    #[test]
+    fn bundle_lists_every_source_file() {
+        let d = fixture(&[("main.css", "@import 'sub/a.css';"), ("sub/a.css", ".a{}")]);
+        let b = bundle(&d.join("main.css")).unwrap();
+        let canonical = d.canonicalize().unwrap();
+        assert_eq!(
+            b.sources,
+            [canonical.join("main.css"), canonical.join("sub/a.css")]
+        );
     }
 }
