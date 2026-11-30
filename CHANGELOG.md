@@ -6,6 +6,27 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.0.0 — 2026-11-30 · « Sans Node »
+
+### Rupture
+- `dist/aurora.min.css` n'est plus transpilé : le nesting CSS et les `@layer` sont livrés tels quels et doivent être pris en charge nativement par le navigateur (Chrome/Edge 112+, Firefox 117+, Safari 16.5+). Le fichier passe de 231 Ko à 144 Ko.
+- Le build Vite + PostCSS est supprimé ; les scripts `npm run dev`, `build` et `preview` n'existent plus.
+
+### Ajouté
+- Outil `aurora` (`tools/aurora/`), écrit en Rust avec la seule bibliothèque standard, sans aucune crate.
+- `aurora css` : résolution des `@import` (layers, `supports()`, requêtes média, imbrication, détection de cycles, erreurs positionnées `fichier:ligne:colonne`) et minification par jetons, sans réécriture des valeurs.
+- `aurora serve` : serveur statique local pour ouvrir les exemples sans Vite.
+- Tests : propriétés vérifiées sur toutes les sources (jetons identiques avant et après minification, idempotence), `dist/` à jour et sous le budget de poids, comparaison par captures Chromium entre sources et bundle.
+- Intégration continue GitHub Actions : format, clippy, tests, build, contrôle « zéro dépendance ».
+
+### Modifié
+- `examples/index.html` charge les sources par chemins relatifs.
+- README : la commande `npm install lunar-aurora` et les liens unpkg, qui ne fonctionnaient pas (paquet non publié), sont remplacés par jsDelivr et l'auto-hébergement.
+- `package-lock.json` régénéré après `npm audit fix`.
+
+### Supprimé
+- `vite.config.js`, `postcss.config.cjs` et les dépendances `vite`, `postcss`, `postcss-cli`, `postcss-import`, `postcss-preset-env`, `cssnano`, `autoprefixer`. Seul VitePress subsiste, pour la documentation.
+
 ## 1.2.2 — 2026-08-22 · « Premières conventions »
 
 ### Ajouté

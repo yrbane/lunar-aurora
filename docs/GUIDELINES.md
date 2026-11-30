@@ -5,27 +5,35 @@ doit rester vraie pour l'état actuel du dépôt (commande exacte, seuil chiffr�
 
 ## Dépendances
 
-- **Zéro dépendance runtime.** Le champ `dependencies` de `package.json` doit rester absent ou
-  vide : seules des `devDependencies` liées au build (Vite, PostCSS) ou à la documentation
-  (VitePress) sont autorisées. Le framework est livré en CSS/JS natif, sans bibliothèque tierce
-  embarquée dans `dist/`.
-  Vérification avant chaque ajout de dépendance :
-  `node -e "const p=require('./package.json'); process.exit(p.dependencies && Object.keys(p.dependencies).length ? 1 : 0)"`
+- **Zéro dépendance, à l'exécution comme au build.** Le framework est livré en CSS/JS natif, sans
+  bibliothèque tierce embarquée dans `dist/`. L'outil `aurora` (`tools/aurora/`) n'utilise que la
+  bibliothèque standard de Rust : aucune crate, même en `dev-dependencies`.
+  Vérification (aussi faite en CI) : `test "$(grep -c '^\[\[package\]\]' Cargo.lock)" = "1"`
+- **Node n'est toléré que pour la documentation.** `package.json` n'a pas de `dependencies`, et
+  ses `devDependencies` se limitent à `vitepress` et `vue`, jusqu'au remplacement de VitePress.
+
+## Build
+
+- **`dist/aurora.min.css` est généré, jamais édité à la main.** Commande :
+  `cargo run --release -p aurora -- css src/aurora.css -o dist/aurora.min.css`. Le fichier est
+  versionné ; `cargo test` échoue s'il n'est pas à jour ou s'il dépasse 231 186 octets.
+- **Pas de transpilation ni de réécriture.** L'outil résout les `@import` et retire espaces et
+  commentaires inutiles, rien d'autre : le CSS livré est celui qui est écrit dans `src/`.
 
 ## Sécurité
 
-- **Audit de dépendances avant chaque publication de version.** Lancer `npm audit` avant tout bump
-  de version dans `package.json`. Corriger ce qui est sûr avec `npm audit fix` (jamais `--force`
+- **Audit de dépendances avant chaque publication de version.** Tant que VitePress est présent,
+  lancer `npm audit` avant tout bump de version dans `package.json`. Corriger ce qui est sûr avec `npm audit fix` (jamais `--force`
   sans revue manuelle du changelog de la dépendance concernée). Toute vulnérabilité sans correctif
   sûr doit être consignée ci-dessous avec la date du contrôle et une date de réexamen — jamais
   silencieusement ignorée.
 
-  **Dernier contrôle : 2026-08-22** — `npm audit` rapporte 3 vulnérabilités (2 modérées, 1 haute)
-  dans la chaîne `vitepress > vite > esbuild` (GHSA-67mh-4wv8-2f99, serveur de dev CORS). Impact
+  **Dernier contrôle : 2026-11-30** (après `npm audit fix`) — `npm audit` rapporte 3 vulnérabilités
+  (2 modérées, 1 haute) dans la chaîne `vitepress > vite > esbuild` (GHSA-67mh-4wv8-2f99, serveur de dev CORS). Impact
   limité à `npm run docs:dev` (serveur de développement de la documentation) ; `dist/aurora.min.css`
   et le CSS livré aux utilisateurs ne sont pas concernés. Aucun correctif disponible sans passer à
-  `vitepress@2.0.0-alpha` (instable). À réexaminer à la sortie d'une version stable de VitePress 2,
-  ou au prochain bump mineur/majeur du framework.
+  `vitepress@2.0.0-alpha` (instable). Le problème disparaîtra avec le remplacement de VitePress
+  par l'outil `aurora`.
 
 ## Architecture CSS
 

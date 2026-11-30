@@ -6,6 +6,27 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.0.0 — 2026-11-30 · "Node-free"
+
+### Breaking
+- `dist/aurora.min.css` is no longer transpiled: CSS nesting and `@layer` ship as written and must be supported natively by the browser (Chrome/Edge 112+, Firefox 117+, Safari 16.5+). The file goes from 231 KB down to 144 KB.
+- The Vite + PostCSS build is gone; the `npm run dev`, `build` and `preview` scripts no longer exist.
+
+### Added
+- `aurora` tool (`tools/aurora/`), written in Rust with the standard library only, no crates.
+- `aurora css`: `@import` resolution (layers, `supports()`, media queries, nesting, cycle detection, `file:line:column` errors) and token-based minification, with no value rewriting.
+- `aurora serve`: local static server to open the examples without Vite.
+- Tests: properties checked on every source file (same tokens before and after minification, idempotence), `dist/` up to date and within the size budget, Chromium screenshot comparison between sources and bundle.
+- GitHub Actions CI: format, clippy, tests, build, "zero dependency" check.
+
+### Changed
+- `examples/index.html` loads the sources through relative paths.
+- README: the `npm install lunar-aurora` command and the unpkg links, which did not work (package not published), are replaced with jsDelivr and self-hosting.
+- `package-lock.json` regenerated after `npm audit fix`.
+
+### Removed
+- `vite.config.js`, `postcss.config.cjs` and the `vite`, `postcss`, `postcss-cli`, `postcss-import`, `postcss-preset-env`, `cssnano`, `autoprefixer` dependencies. Only VitePress remains, for the documentation.
+
 ## 1.2.2 — 2026-08-22 · "First conventions"
 
 ### Added

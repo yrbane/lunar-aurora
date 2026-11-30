@@ -30,8 +30,8 @@
 
 - **Espace colorimétrique OKLCH** - Couleurs perceptuellement uniformes et syntaxe relative
 - **30+ Thèmes** - Dark, Cyberpunk, Aurora, Hacker, 8-bits, et bien plus
-- **Build System Moderne** - Vite + PostCSS pour une expérience développeur optimale
-- **Icônes SVG Autonomes** - Aucune dépendance à Google Fonts, icônes stylisables via CSS
+- **Outil `aurora` en Rust** - Bundle, minification et serveur de dev, sans aucune dépendance (ni Node, ni crate)
+- **Icônes SVG Autonomes** - Icônes en masques CSS (`icons.css`), stylisables et sans requête tierce
 - **Composants JS Headless** - Tabs, Accordéons, Modales accessibles et légers
 - **CSS Nesting & Layers** - Architecture propre et sans conflits
 - **Container Queries** - Responsivité au niveau des composants
@@ -39,24 +39,26 @@
 
 ## 🚀 Démarrage
 
-### Installation via NPM
+### Utilisation via CDN
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/aurora.js"></script>
+```
+
+Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
+sélecteur de thème). Épinglez toujours une version (`@v2.0.0`) plutôt que `@main`.
+
+### Auto-hébergement
+
+Copiez `dist/aurora.min.css` (et `src/aurora.js` avec le dossier `src/js/` si vous utilisez les
+composants interactifs) dans votre projet, ou ajoutez le dépôt en sous-module git :
 
 ```bash
-npm install lunar-aurora
+git submodule add https://github.com/yrbane/lunar-aurora.git vendor/lunar-aurora
 ```
 
-### Import dans votre projet
-
-Si vous utilisez un bundler (Vite, Webpack...) :
-
-```js
-// Dans votre point d'entrée JS (main.js)
-import 'lunar-aurora/dist/aurora.min.css';
-import LunarAurora from 'lunar-aurora';
-
-// Initialise les composants interactifs
-LunarAurora.init();
-```
+Lunar Aurora n'est pas publié sur npm.
 
 ### Auto-héberger la police d'icônes
 
@@ -65,63 +67,71 @@ Avec une CSP stricte ou pour éviter toute requête tierce, importez les couches
 et déclarez votre propre `@font-face` (police auto-hébergée) :
 
 ```css
-@import 'lunar-aurora/src/tokens.css' layer(tokens);
-@import 'lunar-aurora/src/themes.css' layer(themes);
-@import 'lunar-aurora/src/reset.css' layer(reset);
-@import 'lunar-aurora/src/typography.css' layer(typography);
+@import 'vendor/lunar-aurora/src/tokens.css' layer(tokens);
+@import 'vendor/lunar-aurora/src/themes.css' layer(themes);
+@import 'vendor/lunar-aurora/src/reset.css' layer(reset);
+@import 'vendor/lunar-aurora/src/typography.css' layer(typography);
 /* pas de icons-font.css : votre @font-face « Material Symbols Outlined » ici */
-@import 'lunar-aurora/src/layout.css' layer(layout);
-@import 'lunar-aurora/src/components.css' layer(components);
+@import 'vendor/lunar-aurora/src/layout.css' layer(layout);
+@import 'vendor/lunar-aurora/src/components.css' layer(components);
 ```
 
-### Utilisation via CDN (Prototypage)
-
-```html
-<link rel="stylesheet" href="https://unpkg.com/lunar-aurora@latest/dist/aurora.min.css">
-<script type="module" src="https://unpkg.com/lunar-aurora@latest/dist/aurora.js"></script>
-```
+Puis assemblez votre feuille avec l'outil : `aurora css votre-entree.css -o votre-sortie.css`.
 
 ## 🛠️ Développement
 
-Cloner le dépôt et installer les dépendances :
+Seul prérequis : une toolchain Rust récente (edition 2024). L'outil `aurora` vit dans
+`tools/aurora/` et n'utilise que la bibliothèque standard.
 
 ```bash
 git clone https://github.com/yrbane/lunar-aurora.git
 cd lunar-aurora
-npm install
 ```
 
-Lancer le serveur de développement (avec Hot Reload) :
+Servir le dépôt en local, puis ouvrir http://127.0.0.1:3001/examples/index.html :
 
 ```bash
-npm run dev
+cargo run -p aurora -- serve .
 ```
 
-Construire pour la production :
+Régénérer `dist/aurora.min.css` (à faire après toute modification de `src/`) :
 
 ```bash
-npm run build
+cargo run --release -p aurora -- css src/aurora.css -o dist/aurora.min.css
 ```
 
-Lancer la documentation :
+Lancer les tests ; ils vérifient aussi que `dist/` est à jour :
 
 ```bash
-npm run docs:dev
+cargo test
 ```
+
+Comparer le rendu des sources et du bundle par captures d'écran (Chromium requis) :
+
+```bash
+cargo test -p aurora --test e2e_screenshots -- --ignored
+```
+
+`aurora css` résout les `@import` (layers, `supports()`, requêtes média) et retire espaces et
+commentaires inutiles. Il ne transpile rien et ne réécrit aucune valeur.
+
+La documentation utilise encore VitePress, seul reste de Node dans le dépôt, en attendant son
+remplacement : `npm install` puis `npm run docs:dev`.
 
 ## 📦 Structure
 
 ```
 lunar-aurora/
-├── dist/                   # Fichiers de production
-│   ├── aurora.min.css      # Bundle CSS minifié
-│   └── aurora.js           # Bundle JS (ESM)
+├── dist/
+│   └── aurora.min.css      # Bundle CSS minifié, généré par `aurora css`
 ├── src/                    # Code source
 │   ├── themes/             # Définitions des thèmes
 │   ├── js/                 # Composants JS (Tabs, Modal...)
 │   ├── aurora.css          # Point d'entrée CSS
+│   ├── aurora.js           # Point d'entrée JS (modules ES natifs)
 │   ├── icons.css           # Système d'icônes SVG
 │   └── ...
+├── tools/aurora/           # Outil Rust : bundle, minification, serveur de dev
 ├── examples/               # Page de démo
 └── docs/                   # Documentation (VitePress)
 ```
@@ -164,7 +174,9 @@ Voir la [documentation complète](https://yrbane.github.io/lunar-aurora/) pour p
 
 ## 🌍 Navigateurs Supportés
 
-Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH).
+Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH). Depuis la 2.0.0,
+`dist/aurora.min.css` n'est plus transpilé : ces fonctionnalités doivent être prises en charge
+nativement par le navigateur.
 
 | Navigateur | Version minimum |
 |------------|-----------------|
