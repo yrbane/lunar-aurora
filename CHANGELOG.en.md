@@ -6,6 +6,14 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.4.0 — 2026-12-03 · "Site configuration"
+
+### Added
+- `aurora site` reads `<src>/site.conf`: each `key: value` line becomes a variable shared by all pages, which a page header can override. A new site is described in a single file.
+- With `url: https://example.org` in `site.conf`, every page gets the `canonical` variable and a `sitemap.xml` is written. `sitemap: false` in a page header excludes it; a hand-written `pages/sitemap.xml` takes precedence.
+- `template: true` in the header of a Markdown page: its `{{ variables }}` are replaced before conversion. Without this key, the body of a Markdown page is still copied as is.
+- The `pages/.well-known/` directory is copied (for `security.txt`), while other hidden files remain ignored.
+
 ## 2.3.0 — 2026-12-03 · "Check"
 
 ### Added

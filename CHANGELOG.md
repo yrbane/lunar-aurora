@@ -6,6 +6,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.4.0 — 2026-12-03 · « Configuration du site »
+
+### Ajouté
+- `aurora site` lit `<src>/site.conf` : chaque ligne `clé: valeur` devient une variable commune à toutes les pages, que l'en-tête d'une page peut redéfinir. Un nouveau site se décrit dans un seul fichier.
+- Avec `url: https://exemple.org` dans `site.conf`, chaque page reçoit la variable `canonical` et un `sitemap.xml` est écrit. `sitemap: false` dans l'en-tête d'une page l'en exclut ; un `pages/sitemap.xml` écrit à la main garde la priorité.
+- `template: true` dans l'en-tête d'une page Markdown : ses `{{ variables }}` sont remplacées avant la conversion. Sans cette clé, le corps d'une page Markdown reste recopié tel quel.
+- Le dossier `pages/.well-known/` est copié (pour `security.txt`), alors que les autres fichiers cachés restent ignorés.
+
 ## 2.3.0 — 2026-12-03 · « Contrôle »
 
 ### Ajouté

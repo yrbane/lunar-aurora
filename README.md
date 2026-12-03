@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.3.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.4.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -180,6 +180,7 @@ cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
 <src>/pages/      pages .md et .html ; tout autre fichier est copié tel quel
 <src>/layouts/    gabarits (default.html par défaut)
 <src>/partials/   fragments
+<src>/site.conf   variables communes à toutes les pages (clé: valeur)
 ```
 
 - Une page peut commencer par un en-tête `clé: valeur` entre deux lignes `---` : `title` fixe le
@@ -189,8 +190,14 @@ cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
   `{{ content }}` le contenu de la page, `{{> nom }}` le fragment `partials/nom.html`, `\{{` une
   double accolade littérale. Variables fournies : `title`, `content`, `url`, et `root`, le préfixe
   relatif vers la racine du site (`href="{{ root }}css/site.css"`).
-- Le corps d'une page Markdown n'est pas un gabarit, et ses liens vers d'autres pages `.md`
-  pointent sur leur version `.html`.
+- `site.conf` centralise ce qui décrit le site (nom, langue, éditeur…) : chaque ligne `clé: valeur`
+  devient une variable, que l'en-tête d'une page peut redéfinir.
+- Si `site.conf` contient `url: https://exemple.org`, chaque page reçoit la variable `canonical`
+  (son adresse complète) et un `sitemap.xml` est écrit. `sitemap: false` dans l'en-tête d'une page
+  l'en exclut ; un `pages/sitemap.xml` écrit à la main garde la priorité.
+- Le corps d'une page Markdown n'est un gabarit que si son en-tête contient `template: true`. Ses
+  liens vers d'autres pages `.md` pointent sur leur version `.html`.
+- Les fichiers et dossiers cachés de `pages/` ne sont pas copiés, sauf `.well-known/`.
 - Le Markdown est un contenu d'auteur : le HTML qu'il contient est recopié tel quel. Sous-ensemble
   pris en charge : titres avec ancre, listes imbriquées, blocs de code clôturés, tableaux,
   citations, gras, italique, code, liens, images. Toute ligne qui commence par une balise ouvre un
