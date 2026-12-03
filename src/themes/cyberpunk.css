@@ -1,0 +1,50 @@
+/**
+ * Lunar Aurora — Thème cyberpunk
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CYBERPUNK - Neon & Glitch
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="cyberpunk"] {
+    color-scheme: dark;
+    --la-hue-primary: 300;
+    --la-hue-secondary: 180;
+    --la-hue-accent: 60;
+
+    --la-primary: oklch(65% 0.35 var(--la-hue-primary));
+    --la-primary-light: oklch(75% 0.3 var(--la-hue-primary));
+    --la-primary-dark: oklch(50% 0.35 var(--la-hue-primary));
+    --la-secondary: oklch(75% 0.25 var(--la-hue-secondary));
+    --la-accent: oklch(85% 0.25 var(--la-hue-accent));
+
+    --la-surface-0: oklch(8% 0.03 var(--la-hue-primary));
+    --la-surface-1: oklch(12% 0.04 var(--la-hue-primary));
+    --la-surface-2: oklch(16% 0.05 var(--la-hue-primary));
+    --la-surface-3: oklch(20% 0.05 var(--la-hue-primary));
+
+    --la-text: oklch(95% 0.02 var(--la-hue-secondary));
+    --la-text-secondary: oklch(80% 0.02 var(--la-hue-secondary));
+    --la-border: oklch(30% 0.1 var(--la-hue-primary));
+    --la-border-focus: var(--la-secondary);
+
+    /* Code - Neon */
+    --la-code-bg: oklch(10% 0.04 var(--la-hue-primary));
+    --la-code-text: oklch(90% 0.02 var(--la-hue-secondary));
+    --la-code-lang: var(--la-secondary);
+    --la-code-lang-glow: oklch(75% 0.25 var(--la-hue-secondary) / 80%);
+    --la-code-border: oklch(25% 0.1 var(--la-hue-primary));
+    --la-syntax-keyword: oklch(70% 0.3 var(--la-hue-primary));
+    --la-syntax-string: oklch(80% 0.2 var(--la-hue-secondary));
+    --la-syntax-function: oklch(85% 0.22 var(--la-hue-accent));
+    --la-syntax-comment: oklch(50% 0.05 var(--la-hue-secondary));
+
+    --la-shadow-glow: 0 0 30px oklch(60% 0.35 var(--la-hue-primary) / 50%);
+    --la-shadow-glow-primary: 0 0 40px oklch(65% 0.35 var(--la-hue-primary) / 60%);
+    --la-gradient-primary: linear-gradient(135deg, var(--la-primary) 0%, var(--la-secondary) 100%);
+    --la-gradient-hero: linear-gradient(135deg, oklch(8% 0.15 var(--la-hue-primary)) 0%, oklch(12% 0.1 var(--la-hue-secondary)) 50%, oklch(10% 0.12 var(--la-hue-primary)) 100%);
+    --la-radius-factor: 0.5;
+
+    --la-icon-logo: 'electric_bolt';
+    --la-font-sans: 'Rajdhani', 'Orbitron', sans-serif;
+    --la-font-display: 'Orbitron', 'Rajdhani', sans-serif;
+}

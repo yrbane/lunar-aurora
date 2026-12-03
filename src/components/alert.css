@@ -1,0 +1,55 @@
+/**
+ * Lunar Aurora — Alertes
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ALERTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-alert {
+    display: flex;
+    gap: var(--la-space-3);
+    padding: var(--la-space-4) var(--la-space-5);
+    background: var(--la-surface-2);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-md);
+    font-size: var(--la-text-sm);
+
+    & .la-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    & .la-alert-content {
+        flex: 1;
+    }
+
+    & .la-alert-title {
+        font-weight: var(--la-weight-semibold);
+        margin-block-end: var(--la-space-1);
+    }
+
+    &.info {
+        background: oklch(from var(--la-info) 95% 0.03 h);
+        border-color: oklch(from var(--la-info) 80% 0.1 h);
+        color: oklch(from var(--la-info) 35% 0.15 h);
+    }
+
+    &.success {
+        background: oklch(from var(--la-success) 95% 0.03 h);
+        border-color: oklch(from var(--la-success) 80% 0.1 h);
+        color: oklch(from var(--la-success) 35% 0.15 h);
+    }
+
+    &.warning {
+        background: oklch(from var(--la-warning) 95% 0.03 h);
+        border-color: oklch(from var(--la-warning) 80% 0.1 h);
+        color: oklch(from var(--la-warning) 35% 0.15 h);
+    }
+
+    &.error {
+        background: oklch(from var(--la-error) 95% 0.03 h);
+        border-color: oklch(from var(--la-error) 80% 0.1 h);
+        color: oklch(from var(--la-error) 35% 0.15 h);
+    }
+}

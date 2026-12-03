@@ -1,0 +1,35 @@
+/**
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         LUNAR AURORA - THEMES                             ║
+ * ║                                                                           ║
+ * ║  Refactored theme system with minimal duplication.                        ║
+ * ║  Structure:                                                               ║
+ * ║    1. Code & Syntax variables                                             ║
+ * ║    2. Dark mode base (shared)                                             ║
+ * ║    3. Theme definitions (colors + visuals combined)                       ║
+ * ║    4. Accessibility modes                                                 ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ */
+
+/* Chaque thème est un fichier : importez seulement ceux dont vous avez besoin,
+   toujours après base.css et avant preferences.css. */
+
+@import url('./themes/base.css');
+@import url('./themes/cyberpunk.css');
+@import url('./themes/aurora.css');
+@import url('./themes/ocean.css');
+@import url('./themes/forest.css');
+@import url('./themes/sunset.css');
+@import url('./themes/lavender.css');
+@import url('./themes/mono.css');
+@import url('./themes/8bits.css');
+@import url('./themes/bubble.css');
+@import url('./themes/galaxian.css');
+@import url('./themes/geek.css');
+@import url('./themes/hacker.css');
+@import url('./themes/eco.css');
+@import url('./themes/win95.css');
+@import url('./themes/bsod.css');
+@import url('./themes/mario.css');
+@import url('./themes/web90.css');
+@import url('./themes/preferences.css');

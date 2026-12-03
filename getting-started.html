@@ -6,10 +6,7 @@
 <title>Getting Started — Lunar Aurora</title>
 <meta name="description" content="Guide de démarrage rapide pour Lunar Aurora, le framework CSS moderne.">
 <link rel="icon" href="images/mooncat.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@main/dist/aurora.min.css">
+<link rel="stylesheet" href="dist/aurora.min.css">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    LUNAR AURORA — GETTING STARTED
@@ -17,7 +14,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 body {
-  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-family:var(--la-font-display);font-variation-settings:var(--la-font-display-settings);
   background:#030308;
   color:#e0e0f0;
   overflow-x:hidden;
@@ -194,7 +191,7 @@ body {
   background:rgba(255,255,255,.025);
   border-bottom:1px solid rgba(255,255,255,.04);
   font-size:.72rem; color:rgba(255,255,255,.28);
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
 }
 .code-bar-dots { display:flex; gap:6px; }
 .code-dot {
@@ -211,7 +208,7 @@ body {
   background:rgba(124,58,237,.1);
   border:1px solid rgba(124,58,237,.2);
   color:#b390ff; font-size:.72rem;
-  font-family:'Space Grotesk',sans-serif;
+  font-family:var(--la-font-display);font-variation-settings:var(--la-font-display-settings);
   cursor:pointer; transition:all .25s;
   user-select:none;
 }
@@ -229,7 +226,7 @@ body {
 
 .code-body {
   padding:22px 24px;
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
   font-size:.83rem; line-height:1.9;
   overflow-x:auto;
 }
@@ -245,7 +242,7 @@ body {
 
 /* Inline code */
 code {
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
   font-size:.82em;
   background:rgba(124,58,237,.1);
   border:1px solid rgba(124,58,237,.15);
@@ -260,7 +257,7 @@ code {
   gap:16px; padding:18px 24px;
 }
 .install-cmd {
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
   font-size:.9rem; color:#e0e0f0;
 }
 .install-cmd .prompt { color:#5ce0d8; margin-right:10px; }
@@ -337,7 +334,7 @@ code {
   font-size:.6rem; padding:2px 7px; border-radius:100px;
   background:rgba(124,58,237,.15);
   border:1px solid rgba(124,58,237,.2);
-  color:#b390ff; font-family:'JetBrains Mono',monospace;
+  color:#b390ff; font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
 }
 
 /* ─── RENDU DU COMPOSANT ─── */
@@ -353,7 +350,7 @@ code {
 .la-btn-preview {
   display:inline-flex; align-items:center; gap:8px;
   padding:10px 22px; border-radius:10px;
-  font-family:'Space Grotesk',sans-serif;
+  font-family:var(--la-font-display);font-variation-settings:var(--la-font-display-settings);
   font-size:.88rem; font-weight:600;
   cursor:pointer; text-decoration:none;
   transition:all .3s; border:none;
@@ -447,7 +444,7 @@ code {
 }
 .btn {
   padding:12px 26px; border-radius:12px;
-  font-family:'Space Grotesk',sans-serif;
+  font-family:var(--la-font-display);font-variation-settings:var(--la-font-display-settings);
   font-size:.88rem; font-weight:600;
   cursor:pointer; text-decoration:none;
   transition:all .3s; border:none;
@@ -673,7 +670,7 @@ LunarAurora.init()"
       </div>
     </div>
 
-    <p>Vous pouvez également utiliser le CDN sans bundler :</p>
+    <p>Vous pouvez aussi servir les fichiers vous-même, sans aucun outil de build :</p>
     <div class="code-wrap">
       <div class="code-bar">
         <div class="code-bar-dots">
@@ -683,9 +680,9 @@ LunarAurora.init()"
         </div>
         <span>index.html</span>
         <button class="copy-btn"
-          data-copy='<link rel="stylesheet" href="https://unpkg.com/lunar-aurora/dist/aurora.min.css">
-<script type="module" src="https://unpkg.com/lunar-aurora/dist/aurora.esm.js"></script>'
-          aria-label="Copier le code CDN">
+          data-copy='<link rel="stylesheet" href="/lunar-aurora/dist/aurora.min.css">
+<script type="module" src="/lunar-aurora/src/aurora.js"></script>'
+          aria-label="Copier le code">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -697,13 +694,13 @@ LunarAurora.init()"
         <div>
           <span class="ct">&lt;link</span>
           <span class="cv"> rel</span><span class="cn">=</span><span class="cs">"stylesheet"</span>
-          <span class="cv"> href</span><span class="cn">=</span><span class="cs">"https://unpkg.com/lunar-aurora/dist/aurora.min.css"</span>
+          <span class="cv"> href</span><span class="cn">=</span><span class="cs">"/lunar-aurora/dist/aurora.min.css"</span>
           <span class="ct">&gt;</span>
         </div>
         <div>
           <span class="ct">&lt;script</span>
           <span class="cv"> type</span><span class="cn">=</span><span class="cs">"module"</span>
-          <span class="cv"> src</span><span class="cn">=</span><span class="cs">"https://unpkg.com/lunar-aurora/dist/aurora.esm.js"</span>
+          <span class="cv"> src</span><span class="cn">=</span><span class="cs">"/lunar-aurora/src/aurora.js"</span>
           <span class="ct">&gt;&lt;/script&gt;</span>
         </div>
       </div>
@@ -970,7 +967,7 @@ LunarAurora.init()"
   <span>Mooncat approved</span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@main/src/theme-switcher.js"></script>
+<script type="module" src="src/theme-switcher.js"></script>
 <script>
 /* =================================================================
    GETTING STARTED — Scripts inline (standalone pour GitHub Pages)

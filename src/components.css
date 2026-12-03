@@ -1,0 +1,34 @@
+/**
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         LUNAR AURORA - COMPONENTS                           ║
+ * ║                                                                           ║
+ * ║  Reusable UI components: buttons, cards, forms, badges, etc.             ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ */
+
+/* Chaque composant est un fichier : importez seulement ceux dont vous avez besoin. */
+
+@import url('./components/button.css');
+@import url('./components/badge.css');
+@import url('./components/form.css');
+@import url('./components/alert.css');
+@import url('./components/avatar.css');
+@import url('./components/spinner.css');
+@import url('./components/divider.css');
+@import url('./components/skeleton.css');
+@import url('./components/tooltip-attr.css');
+@import url('./components/theme-switcher.css');
+@import url('./components/mode-toggle.css');
+@import url('./components/modal.css');
+@import url('./components/accordion.css');
+@import url('./components/table.css');
+@import url('./components/card.css');
+@import url('./components/stat.css');
+@import url('./components/empty.css');
+@import url('./components/pagination.css');
+@import url('./components/breadcrumb.css');
+@import url('./components/toast.css');
+@import url('./components/tooltip.css');
+@import url('./components/progress.css');
+@import url('./components/switch.css');
+@import url('./components/dropdown.css');

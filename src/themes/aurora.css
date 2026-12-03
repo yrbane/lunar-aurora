@@ -1,0 +1,34 @@
+/**
+ * Lunar Aurora — Thème aurora
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   AURORA - Northern Lights
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="aurora"] {
+    color-scheme: dark;
+    --la-hue-primary: 160;
+    --la-hue-secondary: 280;
+    --la-hue-accent: 200;
+
+    --la-primary: oklch(60% 0.2 var(--la-hue-primary));
+    --la-primary-light: oklch(72% 0.18 var(--la-hue-primary));
+    --la-secondary: oklch(55% 0.25 var(--la-hue-secondary));
+    --la-accent: oklch(70% 0.18 var(--la-hue-accent));
+
+    --la-surface-0: oklch(10% 0.02 220);
+    --la-surface-1: oklch(14% 0.02 220);
+    --la-surface-2: oklch(18% 0.03 220);
+    --la-surface-3: oklch(22% 0.03 220);
+
+    --la-text: oklch(95% 0.01 var(--la-hue-accent));
+    --la-text-secondary: oklch(78% 0.01 var(--la-hue-accent));
+
+    --la-gradient-primary: linear-gradient(135deg, var(--la-primary) 0%, var(--la-secondary) 50%, var(--la-accent) 100%);
+    --la-gradient-hero: linear-gradient(135deg, oklch(10% 0.08 var(--la-hue-primary)) 0%, oklch(12% 0.12 var(--la-hue-secondary)) 33%, oklch(11% 0.1 var(--la-hue-accent)) 66%, oklch(10% 0.08 var(--la-hue-primary)) 100%);
+    --la-shadow-glow: 0 0 20px oklch(60% 0.2 var(--la-hue-primary) / 30%), 0 0 40px oklch(55% 0.25 var(--la-hue-secondary) / 20%);
+
+    --la-icon-logo: 'flare';
+    --la-font-sans: 'Poppins', 'Inter', sans-serif;
+    --la-font-display: 'Poppins', 'Inter', sans-serif;
+}

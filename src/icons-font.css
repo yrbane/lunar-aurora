@@ -1,0 +1,15 @@
+/**
+ * Lunar Aurora — Police d'icônes Material Symbols Outlined, embarquée
+ *
+ * Graisse 400, sans remplissage. Le fichier n'est téléchargé que si la page affiche une icône.
+ * font-display: block évite d'afficher le nom de l'icône (« home ») avant l'arrivée de la police.
+ * Licence : Apache 2.0 — voir fonts/licenses/Apache-2.0-MaterialSymbols.txt
+ */
+
+@font-face {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('../fonts/material-symbols-outlined.woff2') format('woff2');
+}
