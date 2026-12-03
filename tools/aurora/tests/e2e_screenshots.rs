@@ -14,7 +14,7 @@ use std::path::Path;
 use std::process::Command;
 
 const SOURCE_LINK: &str = r#"href="../src/aurora.css""#;
-const BUNDLE_LINK: &str = r#"href="/target/e2e/bundle.min.css""#;
+const BUNDLE_LINK: &str = r#"href="../dist/aurora.min.css""#;
 const MIN_SCREENSHOT_BYTES: usize = 10_000;
 
 /// Capture `http://{addr}/target/e2e/{name}.html` et retourne le PNG.
@@ -55,8 +55,10 @@ fn sources_and_bundle_render_identically() {
     let _ = std::fs::remove_dir_all(&work);
     std::fs::create_dir_all(&work).unwrap();
 
+    // Le bundle comparé est celui de `dist/` : c'est de là que `../fonts/` se résout.
     let css = minify(&bundle(&root.join("src/aurora.css")).unwrap().css);
-    std::fs::write(work.join("bundle.min.css"), css).unwrap();
+    let committed = std::fs::read_to_string(root.join("dist/aurora.min.css")).unwrap();
+    assert!(committed == css, "dist/aurora.min.css n'est pas à jour");
 
     let page = std::fs::read_to_string(root.join("examples/index.html")).unwrap();
     assert_eq!(page.matches("<head>").count(), 1);

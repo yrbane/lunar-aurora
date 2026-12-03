@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lunar Aurora - Showcase</title>
     <meta name="description" content="Démo du framework CSS Lunar Aurora avec thèmes et composants modernes.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&family=VT323&family=Nunito:wght@400;600;700&family=Fredoka+One&family=Orbitron:wght@400;500;700&family=Share+Tech+Mono&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/aurora.css">
     <style>
         /* Page-specific styles */
@@ -17,7 +14,7 @@
 
         .showcase-header {
             background: var(--la-gradient-hero);
-            background-image: var(--la-hero-image);
+            background-image: var(--la-hero-image, none);
             background-size: cover;
             background-position: center;
             background-blend-mode: overlay;
@@ -49,7 +46,7 @@
             font-size: clamp(2.5rem, 6vw, 5rem);
             font-weight: 800;
             margin-bottom: var(--la-space-4);
-            font-family: var(--la-font-display);
+            font-family: var(--la-font-display); font-variation-settings: var(--la-font-display-settings);
             line-height: 1.1;
             text-wrap: balance;
             color: white; /* Force white for contrast against hero bg */
@@ -79,7 +76,7 @@
             font-size: var(--la-text-3xl);
             font-weight: 700;
             margin-bottom: var(--la-space-2);
-            font-family: var(--la-font-display);
+            font-family: var(--la-font-display); font-variation-settings: var(--la-font-display-settings);
         }
 
         .section-description {
@@ -145,7 +142,7 @@
 
         .theme-card.active::after {
             content: 'check_circle';
-            font-family: 'Material Icons';
+            font-family: 'Material Symbols Outlined';
             position: absolute;
             top: 4px;
             right: 4px;
@@ -194,7 +191,7 @@
             border: 1px solid var(--la-code-border);
             border-radius: var(--la-radius-md);
             padding: var(--la-space-4);
-            font-family: var(--la-font-mono);
+            font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings);
             font-size: var(--la-text-sm);
             color: var(--la-code-text);
             overflow-x: auto;
@@ -294,7 +291,7 @@
                 <div>
                     <h2 class="la-h3 la-mb-4">Démarrage rapide</h2>
                     <p class="la-text-secondary la-mb-4">
-                        Installez Lunar Aurora via NPM ou utilisez le CDN pour démarrer en quelques secondes.
+                        Ajoutez Lunar Aurora en sous-module git et liez la feuille de style : aucune dépendance, aucun outil de build.
                         Framework agnostique : fonctionne avec React, Vue, Svelte ou HTML pur.
                     </p>
                     <div class="la-flex la-gap-3">
@@ -306,11 +303,11 @@
                         <span>Terminal</span>
                         <span>bash</span>
                     </div>
-<span class="comment"># Via NPM</span>
-<span class="keyword">npm</span> install lunar-aurora
+<span class="comment"># Sous-module git</span>
+<span class="keyword">git</span> submodule add https://github.com/yrbane/lunar-aurora
 
-<span class="comment"># Import CSS</span>
-<span class="keyword">@import</span> <span class="string">'lunar-aurora/dist/aurora.min.css'</span>;
+<span class="comment"># Feuille de style, polices comprises</span>
+&lt;link rel="stylesheet" href=<span class="string">"lunar-aurora/dist/aurora.min.css"</span>&gt;
                 </div>
             </div>
         </div>
@@ -838,8 +835,8 @@
                 </div>
                 <div class="component-box">
                     <h3>Code inline</h3>
-                    <p>Utilisez la variable <code style="background: var(--la-code-inline-bg); padding: 0.125rem 0.375rem; border-radius: var(--la-radius-sm); font-family: var(--la-font-mono);">--la-primary</code> pour la couleur principale.</p>
-                    <p class="la-mt-4">Exécutez <code style="background: var(--la-code-inline-bg); padding: 0.125rem 0.375rem; border-radius: var(--la-radius-sm); font-family: var(--la-font-mono);">git clone https://github.com/yrbane/lunar-aurora.git</code> pour installer.</p>
+                    <p>Utilisez la variable <code style="background: var(--la-code-inline-bg); padding: 0.125rem 0.375rem; border-radius: var(--la-radius-sm); font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings);">--la-primary</code> pour la couleur principale.</p>
+                    <p class="la-mt-4">Exécutez <code style="background: var(--la-code-inline-bg); padding: 0.125rem 0.375rem; border-radius: var(--la-radius-sm); font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings);">git clone https://github.com/yrbane/lunar-aurora.git</code> pour installer.</p>
                 </div>
             </div>
         </div>

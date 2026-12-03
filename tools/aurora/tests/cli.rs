@@ -98,7 +98,11 @@ fn usage_errors_return_2() {
 fn version_and_help() {
     assert_eq!(
         run_cli(&["--version"]),
-        (0, "aurora 2.0.0\n".into(), "".into())
+        (
+            0,
+            concat!("aurora ", env!("CARGO_PKG_VERSION"), "\n").into(),
+            "".into()
+        )
     );
     let (code, stdout, _) = run_cli(&["--help"]);
     assert_eq!(code, 0);

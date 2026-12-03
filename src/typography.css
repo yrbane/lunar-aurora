@@ -46,7 +46,8 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .la-h1, .la-h2, .la-h3, .la-h4, .la-h5, .la-h6 {
-    font-family: var(--la-font-sans);
+    font-family: var(--la-font-display);
+    font-variation-settings: var(--la-font-display-settings);
     font-weight: var(--la-weight-bold);
     color: var(--la-text);
     letter-spacing: var(--la-tracking-tight);
@@ -87,7 +88,7 @@
 
 /* Display headings - larger, bolder */
 .la-display {
-    font-family: var(--la-font-display);
+    font-family: var(--la-font-display); font-variation-settings: var(--la-font-display-settings);
     font-size: var(--la-text-6xl);
     font-weight: var(--la-weight-black);
     letter-spacing: var(--la-tracking-tighter);
@@ -242,7 +243,7 @@
 
     /* Inline code */
     & code:not(pre code) {
-        font-family: var(--la-font-mono);
+        font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings);
         font-size: 0.875em;
         padding: 0.2em 0.4em;
         background: var(--la-surface-2);
@@ -355,8 +356,8 @@
 
 /* Font family */
 .la-font-sans { font-family: var(--la-font-sans); }
-.la-font-mono { font-family: var(--la-font-mono); }
-.la-font-display { font-family: var(--la-font-display); }
+.la-font-mono { font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings); }
+.la-font-display { font-family: var(--la-font-display); font-variation-settings: var(--la-font-display-settings); }
 
 /* Line height */
 .la-leading-none { line-height: var(--la-leading-none); }

@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.1.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.1.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.0.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.1.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -60,23 +60,40 @@ git submodule add https://github.com/yrbane/lunar-aurora.git vendor/lunar-aurora
 
 Lunar Aurora n'est pas publié sur npm.
 
-### Auto-héberger la police d'icônes
+### Polices embarquées, aucune requête tierce
 
-`aurora.css` charge « Material Symbols Outlined » depuis Google Fonts via `src/icons-font.css`.
-Avec une CSP stricte ou pour éviter toute requête tierce, importez les couches sans ce fichier
-et déclarez votre propre `@font-face` (police auto-hébergée) :
+Lunar Aurora ne charge rien depuis un service tiers : les polices sont dans `fonts/` et la
+feuille de style les référence par un chemin relatif (`../fonts/…`). Copiez donc `fonts/` à côté
+de `dist/` (ou de `src/`) quand vous hébergez le framework vous-même.
+
+| Police | Rôle | Poids | Chargée |
+|---|---|---|---|
+| Recursive (variable) | Titres et code, un seul fichier | 305 Ko (latin) | si la page a un titre ou du code |
+| Material Symbols Outlined | Icônes `.la-icon`, graisse 400 | 325 Ko | si la page affiche une icône |
+| Noto Color Emoji | Émojis identiques partout | 2 Mo en 11 tranches | seulement avec `src/emoji.css` |
+
+Le texte courant utilise la police du système (`system-ui`) : il s'affiche sans téléchargement.
+
+Recursive passe du sans au monospace par l'axe `MONO` ; les réglages vivent dans des tokens :
 
 ```css
-@import 'vendor/lunar-aurora/src/tokens.css' layer(tokens);
-@import 'vendor/lunar-aurora/src/themes.css' layer(themes);
-@import 'vendor/lunar-aurora/src/reset.css' layer(reset);
-@import 'vendor/lunar-aurora/src/typography.css' layer(typography);
-/* pas de icons-font.css : votre @font-face « Material Symbols Outlined » ici */
-@import 'vendor/lunar-aurora/src/layout.css' layer(layout);
-@import 'vendor/lunar-aurora/src/components.css' layer(components);
+:root {
+    --la-font-display-settings: 'MONO' 0, 'CASL' 0.5; /* titres un peu plus décontractés */
+}
+.mon-bloc {
+    font-family: var(--la-font-mono);
+    font-variation-settings: var(--la-font-mono-settings);
+}
 ```
 
-Puis assemblez votre feuille avec l'outil : `aurora css votre-entree.css -o votre-sortie.css`.
+Par défaut, les émojis sont ceux du système. Pour le même rendu sur tous les appareils, ajoutez
+le module optionnel :
+
+```html
+<link rel="stylesheet" href="vendor/lunar-aurora/src/emoji.css">
+```
+
+Licences et provenance : [`fonts/README.md`](fonts/README.md).
 
 ## 🛠️ Développement
 

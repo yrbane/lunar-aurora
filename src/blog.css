@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     gap: var(--la-space-3);
-    font-family: var(--la-font-display);
+    font-family: var(--la-font-display); font-variation-settings: var(--la-font-display-settings);
     font-size: var(--la-text-xl);
     font-weight: var(--la-weight-bold);
     color: var(--la-text);
@@ -1583,7 +1583,7 @@ kbd.la-badge {
     background: var(--la-surface-2);
     border: 1px solid var(--la-border);
     border-radius: var(--la-radius-md);
-    font-family: var(--la-font-mono);
+    font-family: var(--la-font-mono); font-variation-settings: var(--la-font-mono-settings);
     font-size: var(--la-text-sm);
     font-weight: var(--la-weight-medium);
     color: var(--la-text-secondary);

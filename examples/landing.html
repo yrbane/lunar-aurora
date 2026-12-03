@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lunar Aurora — Le framework CSS du futur</title>
 <link rel="icon" href="images/mooncat.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@main/dist/aurora.min.css">
+<link rel="stylesheet" href="../dist/aurora.min.css">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    LUNAR AURORA — LANDING PAGE
@@ -16,7 +13,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 body {
-  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-family:var(--la-font-display);font-variation-settings:var(--la-font-display-settings);
   background:#030308;
   color:#e0e0f0;
   overflow-x:hidden;
@@ -437,7 +434,7 @@ body { transition:background .6s; }
 .code-mini {
   margin-top:18px; padding:18px; border-radius:14px;
   background:rgba(0,0,0,.32);
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
   font-size:.74rem; line-height:1.85;
   border:1px solid rgba(255,255,255,.035);
 }
@@ -507,7 +504,7 @@ body { transition:background .6s; }
 .term-dot { width:11px; height:11px; border-radius:50%; }
 .term-body {
   padding:26px;
-  font-family:'JetBrains Mono',monospace;
+  font-family:var(--la-font-mono);font-variation-settings:var(--la-font-mono-settings);
   font-size:.84rem; line-height:2.1; color:#abb2bf;
   min-height:200px;
 }
@@ -814,7 +811,7 @@ footer img { width:20px; opacity:.35; }
 <!-- ═══════════════════════════════════════
      JAVASCRIPT
      ═══════════════════════════════════════ -->
-<script src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@main/src/theme-switcher.js"></script>
+<script src="../src/theme-switcher.js"></script>
 <script>
 (function() {
   'use strict';

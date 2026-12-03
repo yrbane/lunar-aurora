@@ -6,6 +6,25 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.1.0 — 2026-12-03 · « Polices embarquées »
+
+### Ajouté
+- Police **Recursive** embarquée (`fonts/`, `src/fonts.css`) : un seul fichier variable pour les titres et le code, du sans au monospace par l'axe `MONO`. Nouveaux tokens `--la-font-display-settings` et `--la-font-mono-settings`.
+- Module optionnel `src/emoji.css` : Noto Color Emoji en 11 tranches chargées à la demande. Sans lui, les émojis restent ceux du système. Nouveau token `--la-font-emoji`.
+- Licences et provenance des polices dans `fonts/README.md` et `fonts/licenses/`.
+- Tests : aucune `url()` distante dans les sources ni dans `dist/`, chaque police référencée existe dans le dépôt, les pages d'exemple ne chargent rien d'un tiers.
+
+### Modifié
+- **Material Symbols Outlined** est servie depuis `fonts/` et non plus depuis Google Fonts. Le fichier passe de 3,5 Mo à 325 Ko : seule la graisse 400 est fournie (les graisses 100 à 700 ne sont plus disponibles) ; `font-display` passe à `block` pour ne pas afficher le nom de l'icône pendant le chargement.
+- Les titres `.la-h1` à `.la-h6` utilisent `--la-font-display` (Recursive).
+- `--la-font-sans` ne nomme plus Inter, qui n'était pas fournie : le texte courant utilise la police du système.
+- `--la-font-display` et `--la-font-mono` désignent Recursive au lieu de Special Gothic Expanded One et JetBrains Mono, qui n'étaient pas fournies.
+- Pages d'exemple : plus aucun appel à Google Fonts, jsDelivr ni unpkg ; elles chargent `dist/` et `src/` par chemins relatifs.
+- `dist/aurora.min.css` référence les polices par `../fonts/…` : le dossier `fonts/` doit être déployé à côté de `dist/`.
+
+### Supprimé
+- Les 24 photos Unsplash des thèmes (`--la-hero-image`) : elles déclenchaient une requête tierce. La variable reste lue par `blog.css`, avec le dégradé du thème en repli ; à vous de la définir avec une image que vous hébergez.
+
 ## 2.0.0 — 2026-11-30 · « Sans Node »
 
 ### Rupture

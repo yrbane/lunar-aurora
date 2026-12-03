@@ -6,6 +6,25 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.1.0 — 2026-12-03 · "Embedded fonts"
+
+### Added
+- **Recursive** typeface shipped in `fonts/` (`src/fonts.css`): a single variable file for headings and code, going from sans to monospace through the `MONO` axis. New tokens `--la-font-display-settings` and `--la-font-mono-settings`.
+- Optional module `src/emoji.css`: Noto Color Emoji in 11 slices loaded on demand. Without it, emojis remain the system ones. New token `--la-font-emoji`.
+- Font licenses and provenance in `fonts/README.md` and `fonts/licenses/`.
+- Tests: no remote `url()` in the sources or in `dist/`, every referenced font exists in the repository, example pages load nothing from a third party.
+
+### Changed
+- **Material Symbols Outlined** is served from `fonts/` instead of Google Fonts. The file goes from 3.5 MB down to 325 KB: only weight 400 is shipped (weights 100 to 700 are no longer available); `font-display` is now `block` so the icon name never shows while loading.
+- Headings `.la-h1` to `.la-h6` use `--la-font-display` (Recursive).
+- `--la-font-sans` no longer names Inter, which was never shipped: body text uses the system font.
+- `--la-font-display` and `--la-font-mono` point to Recursive instead of Special Gothic Expanded One and JetBrains Mono, which were never shipped.
+- Example pages: no more calls to Google Fonts, jsDelivr or unpkg; they load `dist/` and `src/` through relative paths.
+- `dist/aurora.min.css` references fonts through `../fonts/…`: the `fonts/` folder must be deployed next to `dist/`.
+
+### Removed
+- The 24 Unsplash photos of the themes (`--la-hero-image`): they triggered a third-party request. The variable is still read by `blog.css`, falling back to the theme gradient; define it yourself with an image you host.
+
 ## 2.0.0 — 2026-11-30 · "Node-free"
 
 ### Breaking
