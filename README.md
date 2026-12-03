@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.2.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.3.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -198,7 +198,27 @@ cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
 - Une variable inconnue, un fragment ou un gabarit absent arrêtent la construction avec
   `fichier:ligne`. Le dossier de sortie n'est jamais vidé : les fichiers y sont écrasés un à un.
 
-Pas encore là : rechargement à chaud, noms de fichiers hachés, contrôle des liens.
+Pas encore là : rechargement à chaud, noms de fichiers hachés.
+
+### Contrôle d'un site
+
+`aurora check <dir>` relit les pages `.html` d'un site construit et sort en erreur au moindre défaut,
+chacun donné sous la forme `fichier:ligne: message` :
+
+```bash
+cargo run -p aurora -- check site
+```
+
+- **Liens et ressources** : chaque `href` et `src` local mène à un fichier qui existe, et chaque
+  ancre `#id` à un élément de la page visée.
+- **Aucun tiers** : un script, une feuille de style, une image ou un cadre chargé depuis un autre
+  site est une erreur. Les liens sortants ordinaires restent permis.
+- **Bases de la page** : `<html lang>`, `<meta charset>`, `<meta name="viewport">`, `<title>` non vide.
+- **Images** : attribut `alt` présent (vide pour une image décorative).
+- **Identifiants** : pas d'`id` en double.
+
+Le contrôle porte sur le HTML écrit : il ne voit ni ce qu'un script ajoute à la page, ni les
+ressources appelées depuis une feuille de style (celles du framework ont leur propre test).
 
 ## 📦 Structure
 
@@ -213,7 +233,7 @@ lunar-aurora/
 │   ├── aurora.js           # Point d'entrée JS (modules ES natifs)
 │   ├── icons.css           # Système d'icônes SVG
 │   └── ...
-├── tools/aurora/           # Outil Rust : bundle, minification, générateur de site, serveur de dev
+├── tools/aurora/           # Outil Rust : bundle, minification, générateur et contrôle de site, serveur de dev
 ├── examples/               # Page de démo
 └── docs/                   # Documentation, construite par `aurora site`
 ```

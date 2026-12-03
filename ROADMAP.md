@@ -8,7 +8,8 @@ La 2.0.0 a remplacé Vite et PostCSS par l'outil `aurora`, écrit en Rust sans d
   `light-dark()`, modale et accordéon en HTML natif : fait en 2.0.0.
 - **Polices embarquées** : fait en 2.0.0 (Recursive, Material Symbols, module Noto Color Emoji).
 - **Générateur de site** : `aurora site` construit la documentation depuis la 2.2.0, VitePress est
-  retiré. Restent le rechargement à chaud, les noms de fichiers hachés et le contrôle des liens.
+  retiré. `aurora check` contrôle un site construit depuis la 2.3.0. Restent le rechargement à chaud et les
+  noms de fichiers hachés.
 
 ---
 
