@@ -516,3 +516,25 @@ fn unknown_filter_and_unknown_filtered_variable_are_errors() {
         "src/layouts/default.html:1: unknown variable `absent` (page src/pages/a.md)"
     );
 }
+
+#[test]
+fn site_url_variable_is_the_site_address_with_a_trailing_slash() {
+    for configured in ["https://example.org", "https://example.org/"] {
+        let out = built(&[
+            ("src/site.conf", &format!("url: {configured}\n")),
+            ("src/layouts/default.html", "{{ site_url }}|{{ url }}"),
+            ("src/pages/guide/a.md", "a"),
+        ]);
+        assert_eq!(
+            read(&out.join("guide/a.html")),
+            "https://example.org/|guide/a.html"
+        );
+    }
+    assert_eq!(
+        failure(&[
+            ("src/layouts/default.html", "{{ site_url }}"),
+            ("src/pages/a.md", "a"),
+        ]),
+        "src/layouts/default.html:1: unknown variable `site_url` (page src/pages/a.md)"
+    );
+}

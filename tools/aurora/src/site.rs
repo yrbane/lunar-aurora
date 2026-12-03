@@ -283,10 +283,18 @@ impl Site<'_> {
         let depth = target.components().count().saturating_sub(1);
         vars.insert("root".to_string(), "../".repeat(depth));
         let url = url_of(target);
-        let canonical = self.config.get("url").map(|base| {
+        // Adresse du site, toujours terminée par une barre oblique.
+        let site_url = self
+            .config
+            .get("url")
+            .map(|base| format!("{}/", base.trim_end_matches('/')));
+        let canonical = site_url.as_ref().map(|base| {
             let path = url.strip_suffix("index.html").unwrap_or(&url);
-            format!("{}/{path}", base.trim_end_matches('/'))
+            format!("{base}{path}")
         });
+        if let Some(site_url) = site_url {
+            vars.insert("site_url".to_string(), site_url);
+        }
         if let Some(canonical) = &canonical {
             vars.insert("canonical".to_string(), canonical.clone());
         }
