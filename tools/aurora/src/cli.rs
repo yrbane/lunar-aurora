@@ -8,11 +8,13 @@ use crate::css::{bundle, minify};
 const HELP: &str = "\
 Usage:
   aurora css <entry.css> -o <output.css> [--no-minify]
+  aurora site <src> -o <out>
   aurora serve <dir> [--port <n>]
   aurora --help | --version
 
 Commands:
   css     Bundle the @import tree of a stylesheet and minify it
+  site    Build a static site from <src>/pages, <src>/layouts and <src>/partials
   serve   Serve a directory over HTTP on 127.0.0.1 (default port 3001)
 ";
 
@@ -30,6 +32,7 @@ pub fn run(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> u
             writeln!(stdout, "aurora {}", env!("CARGO_PKG_VERSION")).map_err(Failure::from)
         }
         Some("css") => css(&args[1..], stdout, stderr),
+        Some("site") => site(&args[1..], stdout),
         Some("serve") => serve(&args[1..], stdout),
         _ => Err(Failure::Usage),
     };
@@ -103,6 +106,34 @@ fn css(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> Resul
     std::fs::write(output, &css)
         .map_err(|e| Failure::Runtime(format!("{}: {e}", output.display())))?;
     writeln!(stdout, "{} ({} bytes)", output.display(), css.len())?;
+    Ok(())
+}
+
+fn site(args: &[String], stdout: &mut dyn Write) -> Result<(), Failure> {
+    let (mut source, mut output) = (None, None);
+    let mut args = args.iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "-o" => output = Some(args.next().ok_or(Failure::Usage)?),
+            flag if flag.starts_with('-') => return Err(Failure::Usage),
+            _ if source.is_none() => source = Some(arg),
+            _ => return Err(Failure::Usage),
+        }
+    }
+    let (Some(source), Some(output)) = (source, output) else {
+        return Err(Failure::Usage);
+    };
+    let report = crate::site::build(Path::new(source), Path::new(output))
+        .map_err(|e| Failure::Runtime(e.to_string()))?;
+    let plural = |count: usize| if count == 1 { "" } else { "s" };
+    writeln!(
+        stdout,
+        "{output}: {} page{}, {} file{} copied",
+        report.pages,
+        plural(report.pages),
+        report.copied,
+        plural(report.copied)
+    )?;
     Ok(())
 }
 

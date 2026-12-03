@@ -9,8 +9,9 @@ doit rester vraie pour l'état actuel du dépôt (commande exacte, seuil chiffr�
   bibliothèque tierce embarquée dans `dist/`. L'outil `aurora` (`tools/aurora/`) n'utilise que la
   bibliothèque standard de Rust : aucune crate, même en `dev-dependencies`.
   Vérification (aussi faite en CI) : `test "$(grep -c '^\[\[package\]\]' Cargo.lock)" = "1"`
-- **Node n'est toléré que pour la documentation.** `package.json` n'a pas de `dependencies`, et
-  ses `devDependencies` se limitent à `vitepress` et `vue`, jusqu'au remplacement de VitePress.
+- **Aucun Node dans le dépôt.** `package.json` ne sert plus que de fiche d'identité (nom, version,
+  licence) : ni `dependencies`, ni `devDependencies`, ni scripts. La documentation est construite
+  par `aurora site docs -o site`.
 
 ## Build
 
@@ -22,18 +23,9 @@ doit rester vraie pour l'état actuel du dépôt (commande exacte, seuil chiffr�
 
 ## Sécurité
 
-- **Audit de dépendances avant chaque publication de version.** Tant que VitePress est présent,
-  lancer `npm audit` avant tout bump de version dans `package.json`. Corriger ce qui est sûr avec `npm audit fix` (jamais `--force`
-  sans revue manuelle du changelog de la dépendance concernée). Toute vulnérabilité sans correctif
-  sûr doit être consignée ci-dessous avec la date du contrôle et une date de réexamen — jamais
-  silencieusement ignorée.
-
-  **Dernier contrôle : 2026-11-30** (après `npm audit fix`) — `npm audit` rapporte 3 vulnérabilités
-  (2 modérées, 1 haute) dans la chaîne `vitepress > vite > esbuild` (GHSA-67mh-4wv8-2f99, serveur de dev CORS). Impact
-  limité à `npm run docs:dev` (serveur de développement de la documentation) ; `dist/aurora.min.css`
-  et le CSS livré aux utilisateurs ne sont pas concernés. Aucun correctif disponible sans passer à
-  `vitepress@2.0.0-alpha` (instable). Le problème disparaîtra avec le remplacement de VitePress
-  par l'outil `aurora`.
+- **Aucune dépendance à auditer.** Le dépôt n'a ni crate ni paquet npm ; le contrôle « zéro
+  dépendance » de la CI en est le garde-fou. Toute dépendance ajoutée un jour devra arriver avec sa
+  procédure d'audit.
 
 ## Architecture CSS
 

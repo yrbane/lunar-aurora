@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.0.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.2.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -166,8 +166,39 @@ dont les blocs ne sont pas fermés, et n'écrase jamais un fichier source.
 `aurora serve` est un serveur de développement : il n'écoute que sur `127.0.0.1`, ne sert aucun
 fichier caché (`.git`, `.env`) et rejette les requêtes dont l'en-tête `Host` n'est pas local.
 
-La documentation utilise encore VitePress, seul reste de Node dans le dépôt, en attendant son
-remplacement : `npm install` puis `npm run docs:dev`.
+### Générateur de site
+
+`aurora site <src> -o <out>` construit un site statique. La documentation du dépôt (`docs/`) est
+construite ainsi, sans Node :
+
+```bash
+cargo run -p aurora -- site docs -o site
+cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
+```
+
+```
+<src>/pages/      pages .md et .html ; tout autre fichier est copié tel quel
+<src>/layouts/    gabarits (default.html par défaut)
+<src>/partials/   fragments
+```
+
+- Une page peut commencer par un en-tête `clé: valeur` entre deux lignes `---` : `title` fixe le
+  titre (à défaut, le premier `# Titre`, puis le nom du fichier), `layout` choisit le gabarit
+  (`none` pour s'en passer), toute autre clé devient une variable.
+- Dans les gabarits, les fragments et les pages HTML : `{{ nom }}` insère une variable échappée,
+  `{{ content }}` le contenu de la page, `{{> nom }}` le fragment `partials/nom.html`, `\{{` une
+  double accolade littérale. Variables fournies : `title`, `content`, `url`, et `root`, le préfixe
+  relatif vers la racine du site (`href="{{ root }}css/site.css"`).
+- Le corps d'une page Markdown n'est pas un gabarit, et ses liens vers d'autres pages `.md`
+  pointent sur leur version `.html`.
+- Le Markdown est un contenu d'auteur : le HTML qu'il contient est recopié tel quel. Sous-ensemble
+  pris en charge : titres avec ancre, listes imbriquées, blocs de code clôturés, tableaux,
+  citations, gras, italique, code, liens, images. Toute ligne qui commence par une balise ouvre un
+  bloc HTML, jusqu'à la ligne vide suivante.
+- Une variable inconnue, un fragment ou un gabarit absent arrêtent la construction avec
+  `fichier:ligne`. Le dossier de sortie n'est jamais vidé : les fichiers y sont écrasés un à un.
+
+Pas encore là : rechargement à chaud, noms de fichiers hachés, contrôle des liens.
 
 ## 📦 Structure
 
@@ -182,9 +213,9 @@ lunar-aurora/
 │   ├── aurora.js           # Point d'entrée JS (modules ES natifs)
 │   ├── icons.css           # Système d'icônes SVG
 │   └── ...
-├── tools/aurora/           # Outil Rust : bundle, minification, serveur de dev
+├── tools/aurora/           # Outil Rust : bundle, minification, générateur de site, serveur de dev
 ├── examples/               # Page de démo
-└── docs/                   # Documentation (VitePress)
+└── docs/                   # Documentation, construite par `aurora site`
 ```
 
 ## 🎨 Thèmes

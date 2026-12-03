@@ -6,6 +6,34 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.2.0 — 2026-12-03 · "Site generator"
+
+### Added
+- `aurora site <src> -o <out>` command: static site generator, still without any crate. Markdown and HTML pages in `pages/`, layouts in `layouts/`, partials in `partials/`, any other file copied as is.
+- Templates: `{{ name }}` (escaped variable), `{{ content }}`, `{{> partial }}`, literal `\{{`; variables `title`, `content`, `url` and `root` (relative prefix to the site root).
+- `key: value` page header between two `---` lines: `title`, `layout` (`none` to go without) and free variables.
+- Links from a Markdown page to other `.md` pages point to their `.html` version.
+- Errors positioned as `file:line`: unknown variable, missing layout or partial, partial including itself, unclosed `{{`, malformed header, two sources for the same page, output directory placed inside the sources.
+- The repository documentation has its layout, menu and stylesheet (`docs/layouts/`, `docs/partials/`, `docs/pages/docs.css`), and a new home page.
+
+### Changed
+- The documentation is built by `aurora site docs -o site`. Its pages move from `docs/` to `docs/pages/`.
+- Getting started guide: the npm and unpkg installation, which did not work, is replaced by the git submodule and jsDelivr.
+- `package.json` is now only an identity card: no more scripts or `devDependencies`.
+
+### Fixed
+- Markdown: the anchor of a heading containing `&` or `<` no longer includes the entity name (`clair-amp-sombre` becomes `clair-sombre`).
+
+### Removed
+- VitePress, Vue and `package-lock.json`: no npm package remains in the repository. The `npm run docs:dev`, `docs:build` and `docs:preview` scripts are gone.
+
+## 2.1.0 — 2026-12-03 · "Markdown"
+
+### Added
+- Markdown → HTML converter in the `aurora` tool (`tools/aurora/src/markdown.rs`), still without any crate. First brick of the site generator that will replace VitePress; it is not wired to a command yet.
+- Supported: headings with anchors (duplicates numbered), paragraphs, fenced code blocks with their language, nested bulleted and numbered lists, blockquotes, rules, tables, HTML blocks copied as is, bold, italic, inline code, links, images, autolinks.
+- Tests: 27 cases, including the conversion of the whole component documentation and the absence of panic on truncated documents.
+
 ## 2.0.0 — 2026-12-03 · "Node-free, third-party-free"
 
 Full overhaul: no Node to build, no request to any third party, a framework split into modules and built on native CSS and HTML.

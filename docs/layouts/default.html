@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="{{ root }}../dist/aurora.min.css">
+<link rel="stylesheet" href="{{ root }}docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+{{> nav }}
+<main id="contenu" class="doc-content">
+{{ content }}
+</main>
+</div>
+<script type="module" src="{{ root }}../src/aurora.js"></script>
+</body>
+</html>
