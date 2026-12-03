@@ -6,6 +6,13 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.1.0 — 2026-12-03 · "Markdown"
+
+### Added
+- Markdown → HTML converter in the `aurora` tool (`tools/aurora/src/markdown.rs`), still without any crate. First brick of the site generator that will replace VitePress; it is not wired to a command yet.
+- Supported: headings with anchors (duplicates numbered), paragraphs, fenced code blocks with their language, nested bulleted and numbered lists, blockquotes, rules, tables, HTML blocks copied as is, bold, italic, inline code, links, images, autolinks.
+- Tests: 27 cases, including the conversion of the whole component documentation and the absence of panic on truncated documents.
+
 ## 2.0.0 — 2026-12-03 · "Node-free, third-party-free"
 
 Full overhaul: no Node to build, no request to any third party, a framework split into modules and built on native CSS and HTML.
