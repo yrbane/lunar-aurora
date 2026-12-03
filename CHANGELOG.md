@@ -6,6 +6,18 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.3.0 — 2026-12-03 · « Contrôle »
+
+### Ajouté
+- Commande `aurora check <dir>` : contrôle des pages d'un site construit, toujours sans aucune crate. Chaque défaut est donné sous la forme `fichier:ligne: message`, et la commande sort en erreur s'il y en a un.
+- Liens et ressources : chaque `href` et `src` local mène à un fichier existant (chemins relatifs, absolus depuis la racine du site, dossiers avec `index.html`), chaque ancre `#id` à un élément de la page visée.
+- Aucun tiers : script, feuille de style, image ou cadre chargé depuis un autre site. Les liens sortants ordinaires restent permis.
+- Bases de chaque page : `<html lang>`, `<meta charset>`, `<meta name="viewport">`, `<title>` non vide ; attribut `alt` sur chaque image ; pas d'`id` en double.
+- Tests : la documentation construite et les pages d'exemple du dépôt passent le contrôle.
+
+### Corrigé
+- Pages d'exemple : le lien « Features » de `docs.html` et `getting-started.html` visait une ancre absente de `index.html` ; il mène à `landing.html#features`. Les liens de démonstration de `components.html` visaient une ancre `#composants` qui n'existait pas.
+
 ## 2.2.0 — 2026-12-03 · « Générateur de site »
 
 ### Ajouté

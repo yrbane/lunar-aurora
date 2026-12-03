@@ -6,6 +6,18 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.3.0 — 2026-12-03 · "Check"
+
+### Added
+- `aurora check <dir>` command: checks the pages of a built site, still without any crate. Each problem is reported as `file:line: message`, and the command fails if there is any.
+- Links and resources: every local `href` and `src` leads to an existing file (relative paths, absolute from the site root, directories with `index.html`), every `#id` anchor to an element of the target page.
+- No third party: script, stylesheet, image or frame loaded from another site. Ordinary outgoing links remain allowed.
+- Basics of every page: `<html lang>`, `<meta charset>`, `<meta name="viewport">`, non-empty `<title>`; `alt` attribute on every image; no duplicate `id`.
+- Tests: the built documentation and the example pages of the repository pass the check.
+
+### Fixed
+- Example pages: the "Features" link of `docs.html` and `getting-started.html` pointed to an anchor missing from `index.html`; it now leads to `landing.html#features`. The demo links of `components.html` pointed to a `#composants` anchor that did not exist.
+
 ## 2.2.0 — 2026-12-03 · "Site generator"
 
 ### Added

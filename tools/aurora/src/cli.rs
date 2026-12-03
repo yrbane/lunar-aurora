@@ -9,12 +9,14 @@ const HELP: &str = "\
 Usage:
   aurora css <entry.css> -o <output.css> [--no-minify]
   aurora site <src> -o <out>
+  aurora check <dir>
   aurora serve <dir> [--port <n>]
   aurora --help | --version
 
 Commands:
   css     Bundle the @import tree of a stylesheet and minify it
   site    Build a static site from <src>/pages, <src>/layouts and <src>/partials
+  check   Check the pages of a built site: links, anchors, third-party resources, basics
   serve   Serve a directory over HTTP on 127.0.0.1 (default port 3001)
 ";
 
@@ -33,6 +35,7 @@ pub fn run(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write) -> u
         }
         Some("css") => css(&args[1..], stdout, stderr),
         Some("site") => site(&args[1..], stdout),
+        Some("check") => check(&args[1..], stdout),
         Some("serve") => serve(&args[1..], stdout),
         _ => Err(Failure::Usage),
     };
@@ -133,6 +136,35 @@ fn site(args: &[String], stdout: &mut dyn Write) -> Result<(), Failure> {
         plural(report.pages),
         report.copied,
         plural(report.copied)
+    )?;
+    Ok(())
+}
+
+fn check(args: &[String], stdout: &mut dyn Write) -> Result<(), Failure> {
+    let [dir] = args else {
+        return Err(Failure::Usage);
+    };
+    if dir.starts_with('-') {
+        return Err(Failure::Usage);
+    }
+    let report =
+        crate::check::check(Path::new(dir)).map_err(|e| Failure::Runtime(format!("{dir}: {e}")))?;
+    for problem in &report.problems {
+        writeln!(stdout, "{problem}")?;
+    }
+    let plural = |count: usize| if count == 1 { "" } else { "s" };
+    let (pages, problems) = (report.pages, report.problems.len());
+    if problems > 0 {
+        return Err(Failure::Runtime(format!(
+            "{problems} problem{} in {pages} page{}",
+            plural(problems),
+            plural(pages)
+        )));
+    }
+    writeln!(
+        stdout,
+        "{dir}: {pages} page{} checked, no problem",
+        plural(pages)
     )?;
     Ok(())
 }
