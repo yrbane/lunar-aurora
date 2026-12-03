@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retours utilisateur — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="retours-utilisateur">Retours utilisateur</h1>
+<p>Deux composants pour rendre compte de ce que fait l'application : <code>.la-toast</code>,
+la confirmation éphémère qui suit une action, et <code>.la-progress</code>, la barre d'une
+tâche dont on connaît l'avancement. Aucun des deux n'impose de JavaScript ; en
+revanche, l'un comme l'autre attendent que le balisage porte le sens.</p>
+<h2 id="notification-éphémère">Notification éphémère</h2>
+<p>Un toast est composé d'un conteneur <code>.la-toast</code> et, à l'intérieur, d'un bloc
+<code>.la-toast-content</code> qui regroupe <code>.la-toast-title</code> et <code>.la-toast-message</code>. Le
+bouton <code>.la-toast-close</code> et l'icône <code>.la-toast-icon</code> sont facultatifs.</p>
+<div class="la-flex la-gap-3 la-mb-4" style="flex-direction: column; max-width: 24rem;">
+<div class="la-toast success">
+    <div class="la-toast-content">
+        <div class="la-toast-title">Déploiement terminé</div>
+        <div class="la-toast-message">La version 2.4.0 est en ligne sur production.</div>
+    </div>
+    <button class="la-toast-close" type="button" aria-label="Fermer la notification">×</button>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-toast success" role="status"&gt;
+    &lt;div class="la-toast-content"&gt;
+        &lt;div class="la-toast-title"&gt;Déploiement terminé&lt;/div&gt;
+        &lt;div class="la-toast-message"&gt;La version 2.4.0 est en ligne sur production.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="la-toast-close" type="button" aria-label="Fermer la notification"&gt;×&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Le titre seul suffit pour un message court : <code>.la-toast-message</code> peut être omis.</p>
+<h3 id="gravités">Gravités</h3>
+<p>Quatre variantes règlent le liseré latéral et la couleur de l'icône : <code>info</code>,
+<code>success</code>, <code>warning</code>, <code>error</code>. Sans variante, le liseré reste neutre.</p>
+<div class="la-flex la-gap-3 la-mb-4" style="flex-direction: column; max-width: 26rem;">
+<div class="la-toast info">
+    <div class="la-toast-content">
+        <div class="la-toast-title">Sauvegarde planifiée</div>
+        <div class="la-toast-message">La prochaine sauvegarde démarrera à 03:00 UTC.</div>
+    </div>
+</div>
+<div class="la-toast success">
+    <div class="la-toast-content">
+        <div class="la-toast-title">Facture envoyée</div>
+        <div class="la-toast-message">FA-2026-0184 a été transmise à Cabinet Ferrand.</div>
+    </div>
+</div>
+<div class="la-toast warning">
+    <div class="la-toast-content">
+        <div class="la-toast-title">Quota bientôt atteint</div>
+        <div class="la-toast-message">Il reste 1,2 Go sur les 20 Go de votre offre.</div>
+    </div>
+</div>
+<div class="la-toast error">
+    <div class="la-toast-content">
+        <div class="la-toast-title">Import interrompu</div>
+        <div class="la-toast-message">Ligne 47 : la colonne « date_echeance » est vide.</div>
+    </div>
+    <button class="la-toast-close" type="button" aria-label="Fermer la notification">×</button>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-toast info"&gt;…&lt;/div&gt;
+&lt;div class="la-toast success"&gt;…&lt;/div&gt;
+&lt;div class="la-toast warning"&gt;…&lt;/div&gt;
+&lt;div class="la-toast error"&gt;…&lt;/div&gt;
+</code></pre>
+<p>Chaque variante pose un symbole de gravité (<code>i</code>, <code>✓</code>, <code>!</code>, <code>✕</code>) en pseudo-élément,
+de sorte que la couleur ne soit jamais le seul porteur de l'information. Ce
+symbole disparaît si vous fournissez votre propre <code>.la-toast-icon</code> :</p>
+<pre><code class="language-html">&lt;div class="la-toast success"&gt;
+    &lt;span class="la-toast-icon" aria-hidden="true"&gt;🚀&lt;/span&gt;
+    &lt;div class="la-toast-content"&gt;
+        &lt;div class="la-toast-title"&gt;Déploiement terminé&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3 id="région-d-empilement">Région d'empilement</h3>
+<p><code>.la-toast-region</code> est le conteneur fixe où les toasts s'accumulent. Il est en
+<code>position: fixed</code> et laisse passer les clics destinés au contenu situé dessous —
+seuls ses enfants directs restent cliquables. Placez-le une fois pour toute
+l'application, généralement juste avant <code>&lt;/body&gt;</code>.</p>
+<pre><code class="language-html">&lt;div class="la-toast-region bottom-end" role="region" aria-label="Notifications"&gt;
+    &lt;!-- les toasts sont insérés ici --&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Quatre coins sont disponibles : <code>top-start</code>, <code>top-end</code>, <code>bottom-start</code>,
+<code>bottom-end</code>. Sans classe, la région se place en bas / fin. Le sens
+d'empilement suit le coin : en haut la pile croît vers le bas, en bas elle croît
+vers le haut, de sorte que le dernier toast reste toujours le plus proche du bord.
+L'animation d'entrée part elle aussi du bord le plus proche.</p>
+<pre><code class="language-html">&lt;div class="la-toast-region top-end"&gt;…&lt;/div&gt;
+&lt;div class="la-toast-region bottom-start"&gt;…&lt;/div&gt;
+</code></pre>
+<h3 id="cycle-de-vie">Cycle de vie</h3>
+<p>Le CSS anime l'entrée et la sortie ; l'insertion, la temporisation et le retrait
+du nœud restent à l'application. La sortie passe par la classe <code>.leaving</code> : on la
+pose, on attend la fin de l'animation, puis on retire l'élément du DOM. Sans ce
+relais, le toast resterait figé transparent dans la région.</p>
+<pre><code class="language-js">function notifier(message, gravite = 'info', delai = 5000) {
+    const region = document.querySelector('.la-toast-region');
+    const toast = document.createElement('div');
+    toast.className = `la-toast ${gravite}`;
+    toast.setAttribute('role', gravite === 'error' ? 'alert' : 'status');
+    toast.innerHTML = `&lt;div class="la-toast-content"&gt;
+        &lt;div class="la-toast-title"&gt;${message}&lt;/div&gt;
+    &lt;/div&gt;`;
+    region.appendChild(toast);
+
+    const retirer = () =&gt; {
+        toast.classList.add('leaving');
+        // La durée doit couvrir --la-duration-base.
+        toast.addEventListener('animationend', () =&gt; toast.remove(), { once: true });
+    };
+    setTimeout(retirer, delai);
+    return retirer;
+}
+</code></pre>
+<p>Sous <code>prefers-reduced-motion</code>, le glissement est remplacé par un simple fondu,
+assez court pour que la même attente d'<code>animationend</code> reste valable.</p>
+<h2 id="barre-de-progression">Barre de progression</h2>
+<p><code>.la-progress</code> s'applique à un <code>&lt;progress&gt;</code> natif comme à un <code>&lt;div&gt;</code> porteur de
+<code>role="progressbar"</code>. Les deux formes partagent variantes et tailles.</p>
+<h3 id="élément-natif">Élément natif</h3>
+<p>C'est la forme la plus simple : la valeur vit dans les attributs, et
+l'accessibilité est offerte par le navigateur.</p>
+<div class="la-mb-4" style="max-width: 24rem;">
+<progress class="la-progress" value="68" max="100">68 %</progress>
+</div>
+<pre><code class="language-html">&lt;label for="p-index"&gt;Indexation du catalogue&lt;/label&gt;
+&lt;progress class="la-progress" id="p-index" value="68" max="100"&gt;68 %&lt;/progress&gt;
+</code></pre>
+<p>Le contenu de l'élément (<code>68 %</code>) sert de repli pour les navigateurs qui ne
+savent pas rendre <code>&lt;progress&gt;</code>.</p>
+<h3 id="div-aria">Div ARIA</h3>
+<p>Cette forme devient nécessaire dès qu'il faut des rayures animées ou un rendu
+strictement identique d'un navigateur à l'autre. La valeur passe par la variable
+<code>--la-progress-value</code>, un nombre de 0 à 100 sans unité : un attribut <code>style</code>
+généré côté serveur suffit à piloter la barre.</p>
+<div class="la-mb-4" style="max-width: 24rem;">
+<div class="la-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Indexation du catalogue : 68 %" style="--la-progress-value: 68"></div>
+</div>
+<pre><code class="language-html">&lt;div class="la-progress" role="progressbar"
+     aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"
+     aria-valuetext="Indexation du catalogue : 68 %"
+     style="--la-progress-value: 68"&gt;&lt;/div&gt;
+</code></pre>
+<p><code>--la-progress-value</code> doit rester synchronisée avec <code>aria-valuenow</code> : sinon
+l'affichage ment au lecteur d'écran. La largeur du remplissage est bornée par un
+<code>clamp</code>, ce qui protège d'une valeur hors bornes envoyée par le serveur.</p>
+<h3 id="couleurs">Couleurs</h3>
+<p>Trois variantes s'ajoutent à la couleur primaire par défaut : <code>success</code>,
+<code>warning</code>, <code>error</code>.</p>
+<div class="la-flex la-gap-3 la-mb-4" style="flex-direction: column; max-width: 24rem;">
+<div class="la-progress" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Migration : 42 %" style="--la-progress-value: 42"></div>
+<div class="la-progress success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Migration terminée" style="--la-progress-value: 100"></div>
+<div class="la-progress warning" role="progressbar" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Stockage utilisé : 81 %" style="--la-progress-value: 81"></div>
+<div class="la-progress error" role="progressbar" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Quota dépassé : 96 %" style="--la-progress-value: 96"></div>
+</div>
+<pre><code class="language-html">&lt;div class="la-progress" role="progressbar" …&gt;&lt;/div&gt;          &lt;!-- primaire --&gt;
+&lt;div class="la-progress success" role="progressbar" …&gt;&lt;/div&gt;
+&lt;div class="la-progress warning" role="progressbar" …&gt;&lt;/div&gt;
+&lt;div class="la-progress error" role="progressbar" …&gt;&lt;/div&gt;
+</code></pre>
+<h3 id="tailles">Tailles</h3>
+<p><code>sm</code> amincit la barre, <code>lg</code> l'épaissit. Sans classe, l'épaisseur est celle de la
+démonstration ci-dessus.</p>
+<div class="la-flex la-gap-3 la-mb-4" style="flex-direction: column; max-width: 24rem;">
+<div class="la-progress sm" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-valuetext="35 %" style="--la-progress-value: 35"></div>
+<div class="la-progress" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-valuetext="55 %" style="--la-progress-value: 55"></div>
+<div class="la-progress lg" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-valuetext="75 %" style="--la-progress-value: 75"></div>
+</div>
+<pre><code class="language-html">&lt;div class="la-progress sm" role="progressbar" …&gt;&lt;/div&gt;
+&lt;div class="la-progress" role="progressbar" …&gt;&lt;/div&gt;
+&lt;div class="la-progress lg" role="progressbar" …&gt;&lt;/div&gt;
+</code></pre>
+<h3 id="rayures">Rayures</h3>
+<p><code>striped</code> ajoute un motif oblique animé au remplissage. Il signale une tâche en
+cours plutôt qu'une valeur figée. Le motif fonctionne sur les deux formes.</p>
+<div class="la-mb-4" style="max-width: 24rem;">
+<div class="la-progress striped lg" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Téléversement des médias : 58 %" style="--la-progress-value: 58"></div>
+</div>
+<pre><code class="language-html">&lt;div class="la-progress striped lg" role="progressbar"
+     aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"
+     aria-valuetext="Téléversement des médias : 58 %"
+     style="--la-progress-value: 58"&gt;&lt;/div&gt;
+
+&lt;progress class="la-progress striped" value="58" max="100"&gt;58 %&lt;/progress&gt;
+</code></pre>
+<p>Les variantes se combinent : <code>class="la-progress warning striped lg"</code>.</p>
+<h2 id="accessibilité">Accessibilité</h2>
+<p>Ce que le composant prend en charge :</p>
+<ul>
+<li>le liseré et le symbole de gravité d'un toast doublent la couleur, donc
+l'information reste lisible sans perception des teintes ;</li>
+<li><code>.la-toast-close</code> respecte une cible de 32 px et affiche un anneau de focus ;</li>
+<li>la région d'empilement ne capte pas les clics destinés au contenu situé
+dessous, ce qui évite de bloquer l'interface ;</li>
+<li>sous <code>prefers-reduced-motion</code>, le glissement des toasts devient un fondu et
+les rayures de progression cessent de défiler tout en restant visibles.</li>
+</ul>
+<p>Ce qui reste à votre charge :</p>
+<ul>
+<li>poser <code>role="status"</code> sur un toast informatif, <code>role="alert"</code> sur une erreur
+qui interrompt le travail en cours ; sans rôle, rien n'est annoncé ;</li>
+<li>donner un <code>aria-label</code> explicite au bouton de fermeture (« Fermer la
+notification »), le glyphe <code>×</code> n'étant pas un libellé ;</li>
+<li>marquer <code>.la-toast-icon</code> en <code>aria-hidden="true"</code> quand vous fournissez la
+vôtre : elle double le titre, elle ne l'ajoute pas ;</li>
+<li>laisser au lecteur le temps de lire — un toast portant une action doit être
+fermable manuellement, pas seulement temporisé ;</li>
+<li>accompagner toute barre de progression d'un libellé visible ou d'un
+<code>aria-valuetext</code> explicite (« Quota dépassé : 96 % »), afin que la couleur ne
+soit pas la seule à dire ce qui se passe ;</li>
+<li>sur la forme <code>div</code>, renseigner <code>aria-valuemin</code>, <code>aria-valuemax</code> et
+<code>aria-valuenow</code>, et maintenir ce dernier synchronisé avec
+<code>--la-progress-value</code>.</li>
+</ul>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

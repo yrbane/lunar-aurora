@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar Aurora — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../dist/aurora.min.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="components/buttons.html">Boutons</a></li>
+        <li><a href="components/cards.html">Cartes</a></li>
+        <li><a href="components/forms.html">Formulaires</a></li>
+        <li><a href="components/tables.html">Tableaux</a></li>
+        <li><a href="components/data.html">Données</a></li>
+        <li><a href="components/navigation.html">Navigation</a></li>
+        <li><a href="components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="components/overlays.html">Surcouches</a></li>
+        <li><a href="components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="lunar-aurora">Lunar Aurora</h1>
+<p>Framework CSS <strong>natif d'abord</strong> : couleurs OKLCH, <code>light-dark()</code>, nesting, 30 thèmes, polices
+embarquées. Aucune dépendance, aucune requête vers un tiers, et un outil de build écrit en Rust
+avec la seule bibliothèque standard.</p>
+<p><a class="la-btn primary" href="guide/getting-started.html">Commencer</a> <a class="la-btn ghost" href="https://github.com/yrbane/lunar-aurora">Voir sur GitHub</a></p>
+<h2 id="ce-que-vous-y-trouverez">Ce que vous y trouverez</h2>
+<ul>
+<li><strong>Couleurs OKLCH</strong> : une palette perceptuellement uniforme, pour des thèmes vifs et lisibles.</li>
+<li><strong>30 thèmes</strong> : clair, sombre, et toute une série de thèmes nommés (Cyberpunk, Rétro, Mono…).</li>
+<li><strong>HTML natif</strong> : modale en <code>&lt;dialog&gt;</code>, accordéon et menu en <code>&lt;details&gt;</code>, sans JavaScript.</li>
+<li><strong>À la carte</strong> : un fichier par composant et par thème, pour ne charger que l'utile.</li>
+<li><strong>Polices embarquées</strong> : Recursive pour les titres et le code, Material Symbols pour les icônes.</li>
+</ul>
+<h2 id="par-où-commencer">Par où commencer</h2>
+<ul>
+<li><a href="guide/getting-started.html">Démarrage</a> : installer le framework et écrire une première page.</li>
+<li><a href="components/buttons.html">Boutons</a>, <a href="components/cards.html">cartes</a>, <a href="components/forms.html">formulaires</a> :
+les composants de base.</li>
+<li><a href="components/interactive.html">Composants interactifs</a> : modale, accordéon, onglets.</li>
+</ul>
+<p>Cette documentation est elle-même construite par <code>aurora site</code>, le générateur du dépôt.</p>
+
+</main>
+</div>
+<script type="module" src="../src/aurora.js"></script>
+</body>
+</html>

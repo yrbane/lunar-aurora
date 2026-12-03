@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableaux — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="tableaux">Tableaux</h1>
+<p><code>.la-table</code> habille un <code>&lt;table&gt;</code> <strong>sémantique</strong>. Aucune structure imposée, aucun
+JavaScript : le composant est purement visuel, le tri et la pagination restent à
+votre application — une recette est donnée plus bas.</p>
+<h2 id="base">Base</h2>
+<div class="la-table-wrap la-mb-4">
+<table class="la-table">
+    <thead>
+        <tr><th>Projet</th><th>Langage</th><th class="num">Étoiles</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>lunar-aurora</td><td>CSS</td><td class="num">128</td></tr>
+        <tr><td>mystical-runic</td><td>Rust</td><td class="num">64</td></tr>
+        <tr><td>potard</td><td>TypeScript</td><td class="num">32</td></tr>
+    </tbody>
+</table>
+</div>
+<pre><code class="language-html">&lt;div class="la-table-wrap"&gt;
+    &lt;table class="la-table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Projet&lt;/th&gt;&lt;th&gt;Langage&lt;/th&gt;&lt;th class="num"&gt;Étoiles&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;lunar-aurora&lt;/td&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td class="num"&gt;128&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>.la-table-wrap</code> fait défiler le tableau horizontalement sur écran étroit, plutôt
+que de laisser la page déborder. Enveloppez toujours un tableau large.</p>
+<h2 id="densité">Densité</h2>
+<div class="la-table-wrap la-mb-4">
+<table class="la-table compact">
+    <thead><tr><th>Compact</th><th>Espacement resserré</th></tr></thead>
+    <tbody>
+        <tr><td>Ligne 1</td><td>Pour les longues listes</td></tr>
+        <tr><td>Ligne 2</td><td>Plus d'informations à l'écran</td></tr>
+    </tbody>
+</table>
+</div>
+<pre><code class="language-html">&lt;table class="la-table compact"&gt;…&lt;/table&gt;      &lt;!-- resserré --&gt;
+&lt;table class="la-table"&gt;…&lt;/table&gt;              &lt;!-- par défaut --&gt;
+&lt;table class="la-table comfortable"&gt;…&lt;/table&gt;  &lt;!-- aéré --&gt;
+</code></pre>
+<h2 id="variantes">Variantes</h2>
+<div class="la-table-wrap la-mb-4">
+<table class="la-table striped">
+    <thead><tr><th>Zébré</th><th>Lecture facilitée</th></tr></thead>
+    <tbody>
+        <tr><td>Ligne 1</td><td>Fond neutre</td></tr>
+        <tr><td>Ligne 2</td><td>Fond alterné</td></tr>
+        <tr><td>Ligne 3</td><td>Fond neutre</td></tr>
+    </tbody>
+</table>
+</div>
+<pre><code class="language-html">&lt;table class="la-table striped"&gt;…&lt;/table&gt;   &lt;!-- lignes alternées --&gt;
+&lt;table class="la-table bordered"&gt;…&lt;/table&gt;  &lt;!-- grille complète --&gt;
+&lt;table class="la-table sticky"&gt;…&lt;/table&gt;    &lt;!-- en-tête figé au défilement --&gt;
+</code></pre>
+<p>Les variantes se combinent : <code>class="la-table striped compact sticky"</code>.</p>
+<h2 id="alignements">Alignements</h2>
+<p>Deux classes utilitaires sur les cellules :</p>
+<ul>
+<li><code>.num</code> — aligné à droite, chiffres à chasse fixe (les colonnes de nombres se
+comparent alors à l'œil) ;</li>
+<li><code>.center</code> — centré.</li>
+</ul>
+<h2 id="colonnes-triables">Colonnes triables</h2>
+<p>Un <code>&lt;th data-sort&gt;</code> reçoit le curseur et l'indicateur de sens. Le style expose
+l'affordance ; <strong>le tri est à vous</strong>. L'attribut <code>aria-sort</code> porte l'état — il
+est lu par les lecteurs d'écran et pilote l'indicateur visuel.</p>
+<pre><code class="language-html">&lt;th data-sort="nom"&gt;Projet&lt;/th&gt;
+&lt;th data-sort="etoiles" aria-sort="descending" class="num"&gt;Étoiles&lt;/th&gt;
+</code></pre>
+<p>Recette minimale, en JavaScript natif et sans dépendance :</p>
+<pre><code class="language-js">document.querySelectorAll('.la-table th[data-sort]').forEach(th =&gt; {
+    th.addEventListener('click', () =&gt; {
+        const table = th.closest('table');
+        const corps = table.tBodies[0];
+        const index = [...th.parentNode.children].indexOf(th);
+        const croissant = th.getAttribute('aria-sort') !== 'ascending';
+
+        // Un seul en-tête porte l'état de tri à la fois.
+        table.querySelectorAll('th[data-sort]').forEach(x =&gt; x.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', croissant ? 'ascending' : 'descending');
+
+        [...corps.rows]
+            .sort((a, b) =&gt; {
+                const [x, y] = [a.cells[index].textContent, b.cells[index].textContent];
+                const nx = parseFloat(x), ny = parseFloat(y);
+                const cmp = Number.isNaN(nx) || Number.isNaN(ny)
+                    ? x.localeCompare(y, 'fr')
+                    : nx - ny;
+                return croissant ? cmp : -cmp;
+            })
+            .forEach(tr =&gt; corps.appendChild(tr));
+    });
+});
+</code></pre>
+<h2 id="accessibilité">Accessibilité</h2>
+<ul>
+<li>Utilisez <code>&lt;caption&gt;</code> pour titrer le tableau : le composant la style déjà.</li>
+<li><code>&lt;th scope="col"&gt;</code> / <code>&lt;th scope="row"&gt;</code> restent nécessaires pour les lecteurs
+d'écran — le CSS ne les remplace pas.</li>
+<li>L'indicateur de tri repose sur <code>aria-sort</code>, donc l'information n'est jamais
+portée par la seule couleur.</li>
+<li>Les transitions de survol sont désactivées sous <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

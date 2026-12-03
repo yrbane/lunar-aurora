@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaires — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="formulaires">Formulaires</h1>
+<p>Les contrôles de formulaire s'appuient sur les éléments HTML natifs : le focus
+clavier, la validation et l'accessibilité viennent du navigateur, Aurora ne fait
+qu'habiller.</p>
+<h2 id="champ-texte">Champ texte</h2>
+<div class="la-form-group la-mb-4">
+    <label class="la-label" for="demo-nom">Nom du projet</label>
+    <input class="la-input" id="demo-nom" type="text" placeholder="lunar-aurora">
+    <p class="la-help">Visible publiquement sur votre profil.</p>
+</div>
+<pre><code class="language-html">&lt;div class="la-form-group"&gt;
+    &lt;label class="la-label" for="nom"&gt;Nom du projet&lt;/label&gt;
+    &lt;input class="la-input" id="nom" type="text" placeholder="lunar-aurora"&gt;
+    &lt;p class="la-help"&gt;Visible publiquement sur votre profil.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>.la-form-group</code> empile les éléments avec la bonne respiration ; <code>.la-label</code> et
+<code>.la-help</code> s'accordent au champ.</p>
+<h2 id="zone-de-texte-et-liste">Zone de texte et liste</h2>
+<div class="la-form-group la-mb-4">
+    <label class="la-label" for="demo-desc">Description</label>
+    <textarea class="la-textarea" id="demo-desc" rows="3"></textarea>
+</div>
+<div class="la-form-group la-mb-4">
+    <label class="la-label" for="demo-licence">Licence</label>
+    <select class="la-select" id="demo-licence">
+        <option>MIT</option>
+        <option>GPL-3.0</option>
+        <option>Apache-2.0</option>
+    </select>
+</div>
+<pre><code class="language-html">&lt;textarea class="la-textarea" rows="3"&gt;&lt;/textarea&gt;
+&lt;select class="la-select"&gt;…&lt;/select&gt;
+</code></pre>
+<h2 id="cases-et-boutons-radio">Cases et boutons radio</h2>
+<div class="la-flex la-gap-4 la-wrap la-mb-4">
+    <label class="la-flex la-gap-2"><input class="la-checkbox" type="checkbox" checked> Public</label>
+    <label class="la-flex la-gap-2"><input class="la-radio" type="radio" name="d" checked> Stable</label>
+    <label class="la-flex la-gap-2"><input class="la-radio" type="radio" name="d"> Bêta</label>
+</div>
+<pre><code class="language-html">&lt;label class="la-flex la-gap-2"&gt;
+    &lt;input class="la-checkbox" type="checkbox"&gt; Public
+&lt;/label&gt;
+&lt;label class="la-flex la-gap-2"&gt;
+    &lt;input class="la-radio" type="radio" name="canal"&gt; Stable
+&lt;/label&gt;
+</code></pre>
+<p>Enveloppez toujours le contrôle dans son <code>&lt;label&gt;</code> : la zone cliquable couvre alors
+le texte, ce qui est plus facile à viser — surtout au doigt.</p>
+<h2 id="accessibilité">Accessibilité</h2>
+<ul>
+<li>Chaque champ doit avoir un <code>&lt;label&gt;</code> associé par <code>for</code>/<code>id</code>, ou être enveloppé
+par lui. Un <code>placeholder</code> n'est <strong>pas</strong> une étiquette : il disparaît à la saisie.</li>
+<li>Reliez le texte d'aide au champ par <code>aria-describedby</code> pour qu'il soit lu.</li>
+<li>Un champ en erreur porte <code>aria-invalid="true"</code> et un message explicite — l'état
+ne doit jamais reposer sur la seule couleur du contour.</li>
+</ul>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

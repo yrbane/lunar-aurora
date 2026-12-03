@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="données">Données</h1>
+<p>Deux composants pour les écrans qui présentent des chiffres ou des listes :
+<code>.la-stat</code>, la tuile d'un indicateur clé, et <code>.la-empty</code>, le bloc affiché quand
+il n'y a rien à montrer. Le calcul, le formatage et la microcopie appartiennent
+au projet ; les composants ne fournissent que le rythme et le cadrage.</p>
+<h2 id="tuile-de-statistique">Tuile de statistique</h2>
+<p>Une tuile réunit une valeur, un libellé et, si besoin, une tendance et une
+icône. L'ordre du balisage est libre — il détermine l'ordre d'affichage.</p>
+<div class="la-mb-4" style="max-width: 16rem;">
+<div class="la-stat">
+    <span class="la-stat-icon" aria-hidden="true">📦</span>
+    <span class="la-stat-value">1 284</span>
+    <span class="la-stat-label">Commandes ce mois-ci</span>
+    <span class="la-stat-trend up">12,4 % vs mois précédent</span>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-stat"&gt;
+    &lt;span class="la-stat-icon" aria-hidden="true"&gt;📦&lt;/span&gt;
+    &lt;span class="la-stat-value"&gt;1 284&lt;/span&gt;
+    &lt;span class="la-stat-label"&gt;Commandes ce mois-ci&lt;/span&gt;
+    &lt;span class="la-stat-trend up"&gt;12,4 % vs mois précédent&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>.la-stat-value</code> utilise des chiffres à chasse fixe : les valeurs s'alignent
+d'une tuile à l'autre dans une rangée.</p>
+<h3 id="rangée-de-tuiles">Rangée de tuiles</h3>
+<p><code>.la-stat-group</code> dispose les tuiles en grille : autant de colonnes que la largeur
+en autorise, jamais moins d'une seule. Il n'y a aucun nombre de colonnes à
+déclarer.</p>
+<div class="la-stat-group la-mb-4">
+    <div class="la-stat">
+        <span class="la-stat-value">1 284</span>
+        <span class="la-stat-label">Commandes</span>
+        <span class="la-stat-trend up">12,4 %</span>
+    </div>
+    <div class="la-stat">
+        <span class="la-stat-value">48 320 €</span>
+        <span class="la-stat-label">Chiffre d'affaires</span>
+        <span class="la-stat-trend up">8,1 %</span>
+    </div>
+    <div class="la-stat">
+        <span class="la-stat-value">3,2 %</span>
+        <span class="la-stat-label">Taux de retour</span>
+        <span class="la-stat-trend down">0,7 point</span>
+    </div>
+    <div class="la-stat">
+        <span class="la-stat-value">4,6 / 5</span>
+        <span class="la-stat-label">Satisfaction client</span>
+        <span class="la-stat-trend flat">stable</span>
+    </div>
+</div>
+<pre><code class="language-html">&lt;div class="la-stat-group"&gt;
+    &lt;div class="la-stat"&gt;…&lt;/div&gt;
+    &lt;div class="la-stat"&gt;…&lt;/div&gt;
+    &lt;div class="la-stat"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>La largeur minimale d'une colonne vaut 200 px par défaut. Deux classes la
+modifient : <code>sm</code> la ramène à 150 px — donc plus de colonnes — et <code>lg</code> la porte à
+260 px.</p>
+<pre><code class="language-html">&lt;div class="la-stat-group sm"&gt;…&lt;/div&gt;   &lt;!-- colonnes plus étroites --&gt;
+&lt;div class="la-stat-group"&gt;…&lt;/div&gt;
+&lt;div class="la-stat-group lg"&gt;…&lt;/div&gt;   &lt;!-- colonnes plus larges --&gt;
+</code></pre>
+<h3 id="tendance">Tendance</h3>
+<p><code>.la-stat-trend</code> accepte trois sens. Chacun pose un signe en pseudo-élément en
+plus de la couleur : <code>up</code> affiche ▲ en vert, <code>down</code> ▼ en rouge, <code>flat</code> ▬ en gris.
+Sans classe de sens, la tendance reste neutre et sans signe.</p>
+<div class="la-flex la-gap-4 la-mb-4" style="flex-wrap: wrap;">
+    <span class="la-stat-trend up">3,1 % de conversions</span>
+    <span class="la-stat-trend down">0,4 s de temps de réponse</span>
+    <span class="la-stat-trend flat">aucun incident</span>
+</div>
+<pre><code class="language-html">&lt;span class="la-stat-trend up"&gt;3,1 % de conversions&lt;/span&gt;
+&lt;span class="la-stat-trend down"&gt;0,4 s de temps de réponse&lt;/span&gt;
+&lt;span class="la-stat-trend flat"&gt;aucun incident&lt;/span&gt;
+</code></pre>
+<p>Attention au sens réel : une baisse du temps de réponse est une bonne nouvelle,
+mais <code>down</code> la peindra en rouge. Choisissez la classe d'après la direction du
+chiffre, et laissez le libellé dire s'il s'agit d'un progrès.</p>
+<h3 id="variantes">Variantes</h3>
+<ul>
+<li><code>compact</code> resserre les marges internes et réduit la valeur et l'icône ;</li>
+<li><code>plain</code> retire fond, cadre et marges : la tuile s'efface quand elle vit déjà
+dans une carte ;</li>
+<li><code>featured</code> renforce le cadre et agrandit la valeur en couleur primaire. À
+réserver à la métrique principale d'un tableau de bord.</li>
+</ul>
+<div class="la-stat-group la-mb-4">
+    <div class="la-stat featured">
+        <span class="la-stat-value">99,98 %</span>
+        <span class="la-stat-label">Disponibilité sur 30 jours</span>
+        <span class="la-stat-trend up">0,04 point</span>
+    </div>
+    <div class="la-stat compact">
+        <span class="la-stat-value">142 ms</span>
+        <span class="la-stat-label">Latence médiane</span>
+        <span class="la-stat-trend down">18 ms</span>
+    </div>
+    <div class="la-stat plain">
+        <span class="la-stat-value">7</span>
+        <span class="la-stat-label">Incidents ouverts</span>
+        <span class="la-stat-trend flat">inchangé</span>
+    </div>
+</div>
+<pre><code class="language-html">&lt;div class="la-stat featured"&gt;…&lt;/div&gt;
+&lt;div class="la-stat compact"&gt;…&lt;/div&gt;
+&lt;div class="la-stat plain"&gt;…&lt;/div&gt;
+</code></pre>
+<p>Les variantes se combinent : <code>class="la-stat plain compact"</code>.</p>
+<h2 id="état-vide">État vide</h2>
+<p><code>.la-empty</code> occupe la place d'un contenu absent : icône, titre, explication et,
+si l'utilisateur peut y remédier, une action. L'espacement est volontairement
+généreux — le vide doit se lire comme un choix, pas comme un chargement raté.</p>
+<div class="la-mb-4">
+<div class="la-empty first">
+    <div class="la-empty-icon" aria-hidden="true">📁</div>
+    <p class="la-empty-title">Aucun projet pour l'instant</p>
+    <p class="la-empty-text">Créez un premier projet pour rassembler vos jalons, vos documents et votre équipe au même endroit.</p>
+    <div class="la-empty-action">
+        <button class="la-btn primary" type="button">Créer un projet</button>
+        <button class="la-btn" type="button">Importer depuis Trello</button>
+    </div>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-empty first"&gt;
+    &lt;div class="la-empty-icon" aria-hidden="true"&gt;📁&lt;/div&gt;
+    &lt;p class="la-empty-title"&gt;Aucun projet pour l'instant&lt;/p&gt;
+    &lt;p class="la-empty-text"&gt;
+        Créez un premier projet pour rassembler vos jalons, vos documents
+        et votre équipe au même endroit.
+    &lt;/p&gt;
+    &lt;div class="la-empty-action"&gt;
+        &lt;button class="la-btn primary" type="button"&gt;Créer un projet&lt;/button&gt;
+        &lt;button class="la-btn" type="button"&gt;Importer depuis Trello&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>.la-empty-text</code> est borné à 42 caractères de large : au-delà, une phrase centrée
+devient pénible à lire. <code>.la-empty-action</code> répartit plusieurs boutons et les fait
+passer à la ligne sur écran étroit.</p>
+<p><code>.la-empty-icon</code> accepte un emoji, un caractère ou un <code>&lt;svg&gt;</code> — dans ce dernier
+cas, il est dimensionné à 3 rem.</p>
+<h3 id="contextes">Contextes</h3>
+<p>Trois classes règlent la couleur de l'icône selon la raison du vide. Elles ne
+changent rien d'autre : c'est le titre qui doit dire ce qui se passe.</p>
+<p><code>first</code> — premier usage. L'icône prend la teinte primaire : rien n'est encore
+arrivé, et c'est normal.</p>
+<p><code>search</code> — recherche ou filtre sans résultat. L'icône s'estompe : constat neutre,
+pas d'alarme.</p>
+<div class="la-mb-4">
+<div class="la-empty search boxed">
+    <div class="la-empty-icon" aria-hidden="true">🔍</div>
+    <p class="la-empty-title">Aucune facture ne correspond</p>
+    <p class="la-empty-text">Aucun résultat pour « ferrand » entre le 1er janvier et le 31 mars. Élargissez la période ou retirez un filtre.</p>
+    <div class="la-empty-action">
+        <button class="la-btn" type="button">Réinitialiser les filtres</button>
+    </div>
+</div>
+</div>
+<p><code>error</code> — échec de chargement. L'icône passe en rouge et le titre reprend le
+contraste plein.</p>
+<div class="la-mb-4">
+<div class="la-empty error boxed">
+    <div class="la-empty-icon" aria-hidden="true">⚠️</div>
+    <p class="la-empty-title">Impossible de charger les factures</p>
+    <p class="la-empty-text">Le service de facturation n'a pas répondu. Vos données ne sont pas perdues.</p>
+    <div class="la-empty-action">
+        <button class="la-btn primary" type="button">Réessayer</button>
+    </div>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-empty first"&gt;…&lt;/div&gt;
+&lt;div class="la-empty search"&gt;…&lt;/div&gt;
+&lt;div class="la-empty error"&gt;…&lt;/div&gt;
+</code></pre>
+<h3 id="densité-et-cadre">Densité et cadre</h3>
+<p><code>compact</code> réduit les marges verticales, l'icône et le titre : à utiliser dans un
+panneau latéral ou une carte, où la version pleine occuperait trop de place.</p>
+<p><code>boxed</code> ajoute un fond et une bordure pointillée. Le vide gagne à être délimité
+quand il est posé à l'intérieur d'un tableau ou d'une carte — les deux exemples
+ci-dessus l'utilisent.</p>
+<div class="la-mb-4">
+<div class="la-empty compact boxed">
+    <div class="la-empty-icon" aria-hidden="true">🔔</div>
+    <p class="la-empty-title">Aucune notification</p>
+    <p class="la-empty-text">Vous êtes à jour.</p>
+</div>
+</div>
+<pre><code class="language-html">&lt;div class="la-empty compact boxed"&gt;
+    &lt;div class="la-empty-icon" aria-hidden="true"&gt;🔔&lt;/div&gt;
+    &lt;p class="la-empty-title"&gt;Aucune notification&lt;/p&gt;
+    &lt;p class="la-empty-text"&gt;Vous êtes à jour.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Les classes se combinent librement : <code>class="la-empty search compact boxed"</code>.</p>
+<h2 id="accessibilité">Accessibilité</h2>
+<p>Ce que les composants prennent en charge :</p>
+<ul>
+<li>la tendance d'une statistique pose un signe (▲ ▼ ▬) en plus de la couleur :
+l'information survit au daltonisme comme à une impression en noir et blanc ;</li>
+<li>la rangée de tuiles ne descend jamais sous une colonne, donc ne déborde pas
+sur mobile ;</li>
+<li>la mesure de <code>.la-empty-text</code> est bornée, ce qui garde un texte centré lisible ;</li>
+<li><code>.la-empty-action</code> fournit un anneau de focus de secours si l'action n'est pas
+un composant déjà stylé.</li>
+</ul>
+<p>Ce qui reste à votre charge :</p>
+<ul>
+<li>marquer <code>.la-stat-icon</code> et <code>.la-empty-icon</code> en <code>aria-hidden="true"</code> : ce sont
+des pictogrammes décoratifs, le sens passe par le libellé ;</li>
+<li>formuler des tendances qui se lisent seules — « 12,4 % vs mois précédent »
+plutôt que « 12,4 % », le signe visuel n'étant pas verbalisé ;</li>
+<li>lier explicitement valeur et libellé si vous utilisez des éléments génériques :
+un <code>&lt;dl&gt;</code> avec <code>&lt;dt class="la-stat-label"&gt;</code> et <code>&lt;dd class="la-stat-value"&gt;</code>
+exprime la relation, là où deux <code>&lt;span&gt;</code> frères ne l'expriment pas ;</li>
+<li>choisir un niveau de titre cohérent pour <code>.la-empty-title</code> — la classe se pose
+aussi bien sur un <code>&lt;p&gt;</code> que sur un <code>&lt;h2&gt;</code>, selon la place du bloc dans le plan
+du document ;</li>
+<li>annoncer l'arrivée d'un état vide après un filtrage asynchrone, via une région
+<code>aria-live</code> ou en déplaçant le focus, faute de quoi le changement passe
+inaperçu à la vocalisation ;</li>
+<li>pour un état <code>error</code>, dire dans le titre ce qui a échoué et laisser une action
+de reprise : la couleur rouge de l'icône n'est pas un message.</li>
+</ul>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants interactifs — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="composants-interactifs">Composants interactifs</h1>
+<p>Lunar Aurora s'appuie d'abord sur le HTML natif : la modale est un <code>&lt;dialog&gt;</code>, l'accordéon un
+<code>&lt;details&gt;</code>. Ils fonctionnent sans JavaScript. Seuls les onglets et la fermeture des alertes ont
+besoin d'un script.</p>
+<table>
+<thead>
+<tr><th>Composant</th><th>Élément natif</th><th>JavaScript</th></tr>
+</thead>
+<tbody>
+<tr><td>Modale</td><td><code>&lt;dialog&gt;</code></td><td>aucun dans les navigateurs récents ; <code>src/js/modal.js</code> en repli</td></tr>
+<tr><td>Accordéon</td><td><code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code></td><td>aucun</td></tr>
+<tr><td>Menu déroulant</td><td><code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code></td><td>aucun (voir <a href="overlays.html">Surcouches</a>)</td></tr>
+<tr><td>Onglets</td><td>rôles ARIA</td><td><code>src/js/tabs.js</code></td></tr>
+<tr><td>Alerte refermable</td><td>—</td><td><code>src/js/dismissible.js</code></td></tr>
+</tbody>
+</table>
+<h2 id="script">Script</h2>
+<pre><code class="language-html">&lt;script type="module" src="vendor/lunar-aurora/src/aurora.js"&gt;&lt;/script&gt;
+</code></pre>
+<p><code>aurora.js</code> active les onglets, les alertes refermables, le sélecteur de thème et le repli des
+modales. Chaque module de <code>src/js/</code> s'importe aussi seul.</p>
+<h2 id="modale">Modale</h2>
+<p>Le bouton désigne la modale par <code>commandfor</code> et dit quoi faire par <code>command</code>. Le navigateur gère le
+piège à focus, la touche Échap et le retour du focus sur le bouton à la fermeture.</p>
+<pre><code class="language-html">&lt;button class="la-btn primary" type="button" commandfor="ma-modale" command="show-modal"&gt;Ouvrir&lt;/button&gt;
+
+&lt;dialog id="ma-modale" class="la-modal la-card" closedby="any" aria-labelledby="ma-modale-titre"&gt;
+    &lt;div class="la-card-body"&gt;
+        &lt;h2 id="ma-modale-titre"&gt;Confirmer&lt;/h2&gt;
+        &lt;p&gt;Voulez-vous continuer ?&lt;/p&gt;
+        &lt;form method="dialog"&gt;
+            &lt;button class="la-btn ghost" value="non"&gt;Annuler&lt;/button&gt;
+            &lt;button class="la-btn primary" value="oui"&gt;Continuer&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/dialog&gt;
+</code></pre>
+<ul>
+<li><code>&lt;form method="dialog"&gt;</code> ferme la modale ; la valeur du bouton se lit dans <code>dialog.returnValue</code>.</li>
+<li><code>command="close"</code> sur un bouton ferme aussi la modale, hors formulaire.</li>
+<li><code>closedby="any"</code> ferme au clic sur le fond. Sans cet attribut, seuls Échap et les boutons ferment.</li>
+<li>La page ne défile pas derrière une modale ouverte, et l'ouverture est animée, en CSS seul.</li>
+</ul>
+<p><strong>Navigateurs</strong> : <code>commandfor</code> et <code>closedby</code> sont récents (Chrome 135, Firefox 144, Safari 26.2
+pour le premier). <code>src/js/modal.js</code> les reproduit ailleurs : chargez-le, ou <code>aurora.js</code>, tant que
+vous visez des navigateurs plus anciens. Les attributs <code>data-open-modal="id"</code> et <code>data-close-modal</code>
+des versions précédentes restent pris en charge par ce module.</p>
+<h2 id="accordéon">Accordéon</h2>
+<pre><code class="language-html">&lt;div class="la-accordion"&gt;
+    &lt;details class="la-accordion-item" name="faq" open&gt;
+        &lt;summary&gt;Première question&lt;/summary&gt;
+        &lt;div class="la-accordion-body"&gt;Réponse…&lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details class="la-accordion-item" name="faq"&gt;
+        &lt;summary&gt;Deuxième question&lt;/summary&gt;
+        &lt;div class="la-accordion-body"&gt;Réponse…&lt;/div&gt;
+    &lt;/details&gt;
+&lt;/div&gt;
+</code></pre>
+<ul>
+<li>Un même attribut <code>name</code> rend les panneaux exclusifs : en ouvrir un referme les autres. Retirez-le
+pour laisser plusieurs panneaux ouverts.</li>
+<li><code>open</code> ouvre un panneau au chargement.</li>
+<li>Le contenu replié reste trouvable par la recherche du navigateur, qui déplie le bon panneau.</li>
+<li>Le dépliage est animé là où le navigateur le permet ; ailleurs il est immédiat.</li>
+</ul>
+<p>L'ancien balisage (<code>.la-accordion-trigger</code>, <code>aria-expanded</code>, <code>src/js/accordion.js</code>) est supprimé.</p>
+<h2 id="onglets">Onglets</h2>
+<p>Il n'existe pas d'élément natif pour les onglets : la structure se décrit avec les rôles ARIA et
+<code>src/js/tabs.js</code> gère le clic et les flèches du clavier.</p>
+<pre><code class="language-html">&lt;div class="la-tabs"&gt;
+    &lt;div role="tablist" class="la-flex la-gap-2"&gt;
+        &lt;button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1"&gt;Onglet 1&lt;/button&gt;
+        &lt;button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" tabindex="-1"&gt;Onglet 2&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div role="tabpanel" id="panel-1" aria-labelledby="tab-1"&gt;Contenu 1&lt;/div&gt;
+    &lt;div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden&gt;Contenu 2&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="cartes">Cartes</h1>
+<p>La carte regroupe un contenu autonome — un projet, un article, un réglage. C'est
+le conteneur le plus courant d'une interface.</p>
+<h2 id="base">Base</h2>
+<div class="la-card la-mb-4" style="max-inline-size: 22rem;">
+    <div class="la-card-header"><strong>lunar-aurora</strong></div>
+    <div class="la-card-body">
+        Framework CSS avant-gardiste : OKLCH, cascade layers, container queries.
+    </div>
+    <div class="la-card-footer"><span class="la-badge">CSS</span></div>
+</div>
+<pre><code class="language-html">&lt;div class="la-card"&gt;
+    &lt;div class="la-card-header"&gt;&lt;strong&gt;lunar-aurora&lt;/strong&gt;&lt;/div&gt;
+    &lt;div class="la-card-body"&gt;Framework CSS avant-gardiste…&lt;/div&gt;
+    &lt;div class="la-card-footer"&gt;&lt;span class="la-badge"&gt;CSS&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Les trois zones sont facultatives : une carte peut n'avoir qu'un <code>.la-card-body</code>.</p>
+<h2 id="variantes">Variantes</h2>
+<pre><code class="language-html">&lt;div class="la-card elevated"&gt;…&lt;/div&gt;     &lt;!-- ombre portée --&gt;
+&lt;div class="la-card outlined"&gt;…&lt;/div&gt;     &lt;!-- filet seul, sans ombre --&gt;
+&lt;div class="la-card glass"&gt;…&lt;/div&gt;        &lt;!-- verre dépoli --&gt;
+&lt;div class="la-card compact"&gt;…&lt;/div&gt;      &lt;!-- densité resserrée --&gt;
+</code></pre>
+<h2 id="carte-cliquable">Carte cliquable</h2>
+<p><code>interactive</code> signale que la carte entière mène quelque part : élévation au survol
+et anneau de focus au clavier.</p>
+<pre><code class="language-html">&lt;a class="la-card interactive" href="/projets/aurora"&gt;
+    &lt;div class="la-card-body"&gt;
+        &lt;strong&gt;lunar-aurora&lt;/strong&gt;
+        &lt;p&gt;Framework CSS avant-gardiste.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/a&gt;
+</code></pre>
+<p>Utilisez un <code>&lt;a&gt;</code> ou un <code>&lt;button&gt;</code>, pas un <code>&lt;div&gt;</code> avec un gestionnaire de clic :
+la navigation clavier et les lecteurs d'écran en dépendent.</p>
+<h2 id="média">Média</h2>
+<p><code>.la-card-media</code> occupe toute la largeur, sans marge, en haut de la carte.</p>
+<pre><code class="language-html">&lt;div class="la-card"&gt;
+    &lt;img class="la-card-media" src="capture.webp" alt="Aperçu du tableau de bord"&gt;
+    &lt;div class="la-card-body"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Une image décorative prend <code>alt=""</code> ; une image porteuse d'information décrit ce
+qu'elle montre.</p>
+<h2 id="grille-de-cartes">Grille de cartes</h2>
+<p>Associez <code>.la-auto-grid</code> : les colonnes s'adaptent sans media query.</p>
+<pre><code class="language-html">&lt;div class="la-auto-grid la-gap-4"&gt;
+    &lt;div class="la-card"&gt;…&lt;/div&gt;
+    &lt;div class="la-card"&gt;…&lt;/div&gt;
+    &lt;div class="la-card"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

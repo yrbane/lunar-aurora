@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surcouches — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="surcouches">Surcouches</h1>
+<p>Deux composants qui posent du contenu par-dessus la page : <code>.la-tooltip</code>, une
+infobulle entièrement en CSS, et <code>.la-dropdown</code>, un menu bâti sur <code>&lt;details&gt;</code>.
+Ni l'un ni l'autre n'exigent de JavaScript pour s'ouvrir, mais l'un comme
+l'autre laissent une part du travail à l'intégration.</p>
+<h2 id="infobulle">Infobulle</h2>
+<p><code>.la-tooltip</code> se pose sur l'élément déclencheur lui-même. Le libellé vient de
+l'attribut <code>data-tooltip</code> et s'affiche au survol comme au focus clavier.</p>
+<div class="la-flex la-gap-4 la-mb-4" style="padding-block: 2rem;">
+    <button class="la-btn la-tooltip" data-tooltip="Relancer la synchronisation avec le CRM" aria-describedby="tip-sync">Synchroniser</button>
+    <span id="tip-sync" hidden>Relancer la synchronisation avec le CRM</span>
+    <button class="la-btn la-tooltip" data-tooltip="Archiver le projet : il restera consultable en lecture seule" aria-describedby="tip-arch">Archiver</button>
+    <span id="tip-arch" hidden>Archiver le projet : il restera consultable en lecture seule</span>
+</div>
+<pre><code class="language-html">&lt;button class="la-btn la-tooltip"
+        data-tooltip="Relancer la synchronisation avec le CRM"
+        aria-describedby="tip-sync"&gt;Synchroniser&lt;/button&gt;
+&lt;span id="tip-sync" hidden&gt;Relancer la synchronisation avec le CRM&lt;/span&gt;
+</code></pre>
+<p>La bulle ne dépasse jamais 16 rem ni la largeur du viewport : un long libellé
+passe à la ligne au lieu de sortir de l'écran. Elle ne capte pas le pointeur,
+donc elle ne vole jamais le clic à son déclencheur.</p>
+<h3 id="placements">Placements</h3>
+<p>Sans classe, la bulle s'affiche au-dessus. Trois classes déplacent l'ensemble
+bulle et flèche : <code>bottom</code>, <code>start</code> (avant, donc à gauche en écriture
+gauche-à-droite) et <code>end</code> (après).</p>
+<div class="la-flex la-gap-4 la-mb-4" style="padding-block: 3rem; flex-wrap: wrap;">
+    <button class="la-btn la-tooltip" data-tooltip="Au-dessus (défaut)">Haut</button>
+    <button class="la-btn la-tooltip bottom" data-tooltip="En dessous du déclencheur">Bas</button>
+    <button class="la-btn la-tooltip start" data-tooltip="Avant le déclencheur">Avant</button>
+    <button class="la-btn la-tooltip end" data-tooltip="Après le déclencheur">Après</button>
+</div>
+<pre><code class="language-html">&lt;button class="la-tooltip" data-tooltip="…"&gt;Haut&lt;/button&gt;          &lt;!-- défaut --&gt;
+&lt;button class="la-tooltip bottom" data-tooltip="…"&gt;Bas&lt;/button&gt;
+&lt;button class="la-tooltip start" data-tooltip="…"&gt;Avant&lt;/button&gt;
+&lt;button class="la-tooltip end" data-tooltip="…"&gt;Après&lt;/button&gt;
+</code></pre>
+<p>Sous 30 rem, <code>start</code> et <code>end</code> reviennent au-dessus du déclencheur, centrés : une
+bulle latérale déborderait presque toujours sur un écran étroit. La flèche
+latérale, qui n'aurait plus de sens, est alors retirée.</p>
+<h3 id="survol-et-focus-clavier">Survol et focus clavier</h3>
+<p>La révélation répond à trois conditions : <code>:hover</code>, <code>:focus-visible</code> sur le
+déclencheur, et <code>:has(:focus-visible)</code> sur un enfant. Sans ce dernier cas,
+l'infobulle resterait décorative pour qui navigue au clavier.</p>
+<p>Quand le déclencheur n'est pas focusable — un <code>&lt;span&gt;</code>, une icône — enveloppez
+un élément qui l'est :</p>
+<pre><code class="language-html">&lt;span class="la-tooltip" data-tooltip="Score de couverture des tests unitaires"&gt;
+    &lt;button type="button" class="la-btn sm" aria-describedby="tip-cov"&gt;Couverture 87 %&lt;/button&gt;
+&lt;/span&gt;
+&lt;span id="tip-cov" hidden&gt;Score de couverture des tests unitaires&lt;/span&gt;
+</code></pre>
+<h3 id="rattachement-sémantique">Rattachement sémantique</h3>
+<p>L'infobulle visuelle ne suffit pas aux lecteurs d'écran : ni <code>data-tooltip</code> ni le
+contenu généré d'un <code>::after</code> ne sont restitués de façon fiable. Doublez toujours
+le texte par un élément référencé en <code>aria-describedby</code>.</p>
+<pre><code class="language-html">&lt;button class="la-tooltip" data-tooltip="Supprimer la ligne"
+        aria-label="Supprimer la ligne"
+        aria-describedby="tip-suppr"&gt;🗑&lt;/button&gt;
+&lt;span id="tip-suppr" hidden&gt;Supprimer la ligne&lt;/span&gt;
+</code></pre>
+<p>Un élément porteur de <code>hidden</code> reste lisible via <code>aria-describedby</code> tout en
+restant invisible à l'écran. C'est le repli le plus sûr, sans classe utilitaire.</p>
+<p>Notez la distinction : <code>aria-label</code> nomme le bouton dont le contenu est un
+pictogramme, <code>aria-describedby</code> le décrit. Un bouton textuel n'a besoin que du
+second.</p>
+<h2 id="menu-déroulant">Menu déroulant</h2>
+<p><code>.la-dropdown</code> se pose sur un <code>&lt;details&gt;</code>. Le <code>&lt;summary&gt;</code> porte
+<code>.la-dropdown-toggle</code> et devient le déclencheur ; le panneau est un
+<code>.la-dropdown-menu</code> positionné en absolu. L'ouverture et la fermeture au clavier
+comme à la souris viennent de l'élément natif, sans une ligne de JavaScript.</p>
+<p>Le style du déclencheur vise <code>.la-dropdown &gt; summary</code> : la classe
+<code>.la-dropdown-toggle</code> n'ajoute rien d'elle-même, elle nomme le rôle de l'élément
+et sert de point d'accroche à votre propre feuille ou à vos scripts.</p>
+<div class="la-mb-4" style="padding-block-end: 12rem;">
+<details class="la-dropdown">
+    <summary class="la-dropdown-toggle">Actions sur le déploiement</summary>
+    <div class="la-dropdown-menu">
+        <a class="la-dropdown-item" href="#">Voir les journaux</a>
+        <a class="la-dropdown-item" href="#">Relancer la construction</a>
+        <a class="la-dropdown-item" href="#">Promouvoir en production</a>
+        <hr class="la-dropdown-divider">
+        <a class="la-dropdown-item danger" href="#">Annuler le déploiement</a>
+    </div>
+</details>
+</div>
+<pre><code class="language-html">&lt;details class="la-dropdown"&gt;
+    &lt;summary class="la-dropdown-toggle"&gt;Actions sur le déploiement&lt;/summary&gt;
+    &lt;div class="la-dropdown-menu"&gt;
+        &lt;a class="la-dropdown-item" href="/deploiements/4812/journaux"&gt;Voir les journaux&lt;/a&gt;
+        &lt;a class="la-dropdown-item" href="/deploiements/4812/relancer"&gt;Relancer la construction&lt;/a&gt;
+        &lt;a class="la-dropdown-item" href="/deploiements/4812/promouvoir"&gt;Promouvoir en production&lt;/a&gt;
+        &lt;hr class="la-dropdown-divider"&gt;
+        &lt;a class="la-dropdown-item danger" href="/deploiements/4812/annuler"&gt;Annuler le déploiement&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/details&gt;
+</code></pre>
+<p>Le triangle natif du <code>&lt;summary&gt;</code> est remplacé par un chevron qui pivote quand
+l'attribut <code>open</code> apparaît : l'état ouvert ou fermé se lit sans recourir à la
+couleur. Le panneau ne déborde jamais de l'écran, et une liste longue défile à
+l'intérieur plutôt que de sortir de la fenêtre.</p>
+<h3 id="contenu-du-panneau">Contenu du panneau</h3>
+<p>Quatre éléments composent un menu : <code>.la-dropdown-item</code> pour les entrées,
+<code>.la-dropdown-divider</code> pour un trait de séparation, <code>.la-dropdown-label</code> pour un
+intitulé de section, et rien d'autre n'est imposé.</p>
+<div class="la-mb-4" style="padding-block-end: 18rem;">
+<details class="la-dropdown">
+    <summary class="la-dropdown-toggle">Filtrer par statut</summary>
+    <div class="la-dropdown-menu">
+        <span class="la-dropdown-label">Cycle de vie</span>
+        <button class="la-dropdown-item active" type="button">En cours</button>
+        <button class="la-dropdown-item" type="button">En attente de validation</button>
+        <button class="la-dropdown-item" type="button">Terminé</button>
+        <hr class="la-dropdown-divider">
+        <span class="la-dropdown-label">Archives</span>
+        <button class="la-dropdown-item" type="button">Archivé cette année</button>
+        <button class="la-dropdown-item" type="button" aria-disabled="true">Corbeille (vide)</button>
+    </div>
+</details>
+</div>
+<pre><code class="language-html">&lt;div class="la-dropdown-menu"&gt;
+    &lt;span class="la-dropdown-label"&gt;Cycle de vie&lt;/span&gt;
+    &lt;button class="la-dropdown-item active" type="button"&gt;En cours&lt;/button&gt;
+    &lt;button class="la-dropdown-item" type="button"&gt;En attente de validation&lt;/button&gt;
+    &lt;hr class="la-dropdown-divider"&gt;
+    &lt;span class="la-dropdown-label"&gt;Archives&lt;/span&gt;
+    &lt;button class="la-dropdown-item" type="button" aria-disabled="true"&gt;Corbeille (vide)&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>.la-dropdown-divider</code> fonctionne sur un <code>&lt;hr&gt;</code> comme sur un
+<code>&lt;div role="separator"&gt;</code>.</p>
+<h3 id="états-d-une-entrée">États d'une entrée</h3>
+<ul>
+<li><code>.active</code>, ou <code>[aria-current="true"]</code>, marque l'entrée sélectionnée : couleur
+primaire, graisse renforcée et liseré interne — la couleur n'est donc pas
+seule à porter l'information ;</li>
+<li><code>.danger</code> colore une action destructrice. Le libellé doit le dire aussi
+(« Supprimer », « Annuler le déploiement ») ;</li>
+<li><code>[aria-disabled="true"]</code> éteint une entrée sans la retirer : l'utilisateur sait
+qu'elle existe, ce qui est préférable à <code>disabled</code> dans un menu.</li>
+</ul>
+<pre><code class="language-html">&lt;a class="la-dropdown-item" aria-current="true" href="#"&gt;En cours&lt;/a&gt;
+&lt;button class="la-dropdown-item danger" type="button"&gt;Supprimer le projet&lt;/button&gt;
+&lt;button class="la-dropdown-item" type="button" aria-disabled="true"&gt;Restaurer&lt;/button&gt;
+</code></pre>
+<h3 id="alignements">Alignements</h3>
+<p>Trois classes se posent sur le <code>&lt;details&gt;</code> :</p>
+<ul>
+<li><code>start</code> — le panneau s'aligne sur le bord de début du déclencheur. C'est le
+comportement par défaut ; la classe existe pour l'écrire explicitement ;</li>
+<li><code>end</code> — le panneau s'aligne sur le bord de fin. À utiliser quand le
+déclencheur est en bout de ligne, par exemple dans un en-tête ;</li>
+<li><code>up</code> — le panneau s'ouvre vers le haut. À poser quand le déclencheur se trouve
+en bas de page.</li>
+</ul>
+<div class="la-flex la-gap-4 la-mb-4" style="justify-content: space-between; padding-block-end: 12rem;">
+<details class="la-dropdown start">
+    <summary class="la-dropdown-toggle">Aligné au début</summary>
+    <div class="la-dropdown-menu">
+        <a class="la-dropdown-item" href="#">Exporter en CSV</a>
+        <a class="la-dropdown-item" href="#">Exporter en PDF</a>
+    </div>
+</details>
+<details class="la-dropdown end">
+    <summary class="la-dropdown-toggle">Aligné à la fin</summary>
+    <div class="la-dropdown-menu">
+        <a class="la-dropdown-item" href="#">Mon profil</a>
+        <a class="la-dropdown-item" href="#">Préférences</a>
+        <hr class="la-dropdown-divider">
+        <a class="la-dropdown-item" href="#">Se déconnecter</a>
+    </div>
+</details>
+</div>
+<pre><code class="language-html">&lt;details class="la-dropdown start"&gt;…&lt;/details&gt;
+&lt;details class="la-dropdown end"&gt;…&lt;/details&gt;
+&lt;details class="la-dropdown up"&gt;…&lt;/details&gt;
+</code></pre>
+<h3 id="ce-qui-reste-à-l-application">Ce qui reste à l'application</h3>
+<p>Le composant est honnête sur ses limites. <code>&lt;details&gt;</code> donne l'ouverture, la
+fermeture et le parcours à la tabulation ; il ne donne rien de plus.</p>
+<ul>
+<li><strong>Fermeture au clic extérieur</strong> : elle n'existe pas. Il faut un écouteur sur
+<code>document</code> qui retire l'attribut <code>open</code>.</li>
+<li><strong>Fermeture sur Échap</strong> : Chrome et Firefox referment déjà le <code>&lt;details&gt;</code>
+quand le focus est à l'intérieur du menu. Ailleurs, prévoyez un écouteur.</li>
+<li><strong>Flèches haut et bas entre les entrées</strong> : c'est ce qu'un utilisateur attend
+d'un véritable <code>role="menu"</code>, et le CSS ne peut pas le fournir.</li>
+</ul>
+<pre><code class="language-js">// Fermeture au clic extérieur et sur Échap.
+document.addEventListener('click', (e) =&gt; {
+    document.querySelectorAll('.la-dropdown[open]').forEach((d) =&gt; {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+});
+
+document.addEventListener('keydown', (e) =&gt; {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.la-dropdown[open]').forEach((d) =&gt; {
+        d.removeAttribute('open');
+        d.querySelector('summary')?.focus();
+    });
+});
+</code></pre>
+<p>Tant que ce complément n'est pas en place, <strong>restez sur des liens et des boutons
+ordinaires, sans <code>role="menu"</code> ni <code>role="menuitem"</code></strong> : la tabulation suffit
+alors, et le balisage ne promet pas un comportement qu'il ne tient pas. Ce n'est
+qu'une fois la navigation aux flèches implémentée que les rôles deviennent
+légitimes :</p>
+<pre><code class="language-html">&lt;div class="la-dropdown-menu" role="menu"&gt;
+    &lt;a class="la-dropdown-item" role="menuitem" href="/modifier"&gt;Modifier&lt;/a&gt;
+    &lt;a class="la-dropdown-item" role="menuitem" href="/dupliquer"&gt;Dupliquer&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<h2 id="accessibilité">Accessibilité</h2>
+<p>Ce que les composants prennent en charge :</p>
+<ul>
+<li>l'infobulle apparaît au focus clavier autant qu'au survol, y compris lorsque
+c'est un enfant du déclencheur qui reçoit le focus ;</li>
+<li>la bulle ne capte pas le pointeur et ne peut pas masquer sa propre cible ;</li>
+<li>le repli sous 30 rem empêche une bulle latérale de sortir de l'écran ;</li>
+<li>le chevron du menu indique l'état ouvert ou fermé par son orientation, pas par
+une couleur ;</li>
+<li>l'entrée active du menu ajoute graisse et liseré à la teinte primaire ;</li>
+<li><code>&lt;summary&gt;</code> et <code>.la-dropdown-item</code> affichent un anneau de focus visible ;</li>
+<li><code>[aria-disabled="true"]</code> éteint une entrée tout en la laissant présente dans
+le flux, contrairement à un retrait pur et simple ;</li>
+<li>sous <code>prefers-reduced-motion</code>, le glissement d'apparition de l'infobulle est
+annulé sans que son centrage en souffre, et le fondu du menu disparaît.</li>
+</ul>
+<p>Ce qui reste à votre charge :</p>
+<ul>
+<li>doubler systématiquement <code>data-tooltip</code> par un élément référencé en
+<code>aria-describedby</code> : le contenu généré n'est pas restitué de façon fiable ;</li>
+<li>nommer les déclencheurs purement iconographiques avec <code>aria-label</code> ;</li>
+<li>ne jamais mettre dans une infobulle une information indispensable à l'action —
+elle est invisible au tactile ;</li>
+<li>décider entre menu sémantique et simple liste de liens : <code>role="menu"</code> engage
+la navigation aux flèches, qu'il faut alors écrire ;</li>
+<li>restituer le focus au <code>&lt;summary&gt;</code> lorsque le menu se ferme au clavier ;</li>
+<li>écrire des libellés d'entrée qui se suffisent à eux-mêmes, en particulier pour
+les actions <code>danger</code>, dont la couleur ne doit pas être le seul avertissement.</li>
+</ul>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>

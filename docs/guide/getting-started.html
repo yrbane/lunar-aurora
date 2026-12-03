@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started — Lunar Aurora</title>
+<meta name="description" content="Documentation de Lunar Aurora, framework CSS natif sans dépendance.">
+<link rel="stylesheet" href="../../dist/aurora.min.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="doc-skip" href="#contenu">Aller au contenu</a>
+<div class="doc-shell">
+<nav class="doc-nav" aria-label="Documentation">
+    <a class="doc-brand" href="../index.html">🌘 Lunar Aurora</a>
+    <p class="doc-nav-title">Guide</p>
+    <ul>
+        <li><a href="../guide/getting-started.html">Démarrage</a></li>
+    </ul>
+    <p class="doc-nav-title">Composants</p>
+    <ul>
+        <li><a href="../components/buttons.html">Boutons</a></li>
+        <li><a href="../components/cards.html">Cartes</a></li>
+        <li><a href="../components/forms.html">Formulaires</a></li>
+        <li><a href="../components/tables.html">Tableaux</a></li>
+        <li><a href="../components/data.html">Données</a></li>
+        <li><a href="../components/navigation.html">Navigation</a></li>
+        <li><a href="../components/feedback.html">Retours utilisateur</a></li>
+        <li><a href="../components/overlays.html">Surcouches</a></li>
+        <li><a href="../components/interactive.html">Composants interactifs</a></li>
+    </ul>
+    <p class="doc-nav-title">Projet</p>
+    <ul>
+        <li><a href="https://github.com/yrbane/lunar-aurora">GitHub</a></li>
+    </ul>
+</nav>
+<main id="contenu" class="doc-content">
+<h1 id="getting-started">Getting Started</h1>
+<p>Bienvenue dans la documentation de <strong>Lunar Aurora</strong>.</p>
+<h2 id="installation">Installation</h2>
+<p>En sous-module git (recommandé : tout est servi par votre site, polices comprises) :</p>
+<pre><code class="language-bash">git submodule add https://github.com/yrbane/lunar-aurora vendor/lunar-aurora
+</code></pre>
+<pre><code class="language-html">&lt;link rel="stylesheet" href="vendor/lunar-aurora/dist/aurora.min.css"&gt;
+</code></pre>
+<p>Le dossier <code>fonts/</code> doit rester à côté de <code>dist/</code>.</p>
+<p>Via CDN (pour le prototypage rapide), en épinglant une version :</p>
+<pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/dist/aurora.min.css"&gt;
+</code></pre>
+<h2 id="utilisation-de-base">Utilisation de base</h2>
+<p>Lunar Aurora utilise des classes utilitaires et des composants sémantiques.</p>
+<pre><code class="language-html">&lt;button class="la-btn primary"&gt;Click me&lt;/button&gt;
+</code></pre>
+
+</main>
+</div>
+<script type="module" src="../../src/aurora.js"></script>
+</body>
+</html>
