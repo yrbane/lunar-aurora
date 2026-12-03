@@ -6,6 +6,11 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.6.0 — 2026-12-03 · « Adresse du site »
+
+### Ajouté
+- Variable `site_url` dans les gabarits : l'adresse du site donnée par `url` dans `site.conf`, toujours terminée par `/`. La variable `url` d'une page reste son chemin dans le site.
+
 ## 2.5.0 — 2026-12-03 · « Page 404 et JSON »
 
 ### Ajouté

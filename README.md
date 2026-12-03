@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.5.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.5.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.6.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.6.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.5.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.6.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -196,8 +196,8 @@ cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
   structurées JSON-LD) : `"name": "{{ name | json }}"`.
 - `site.conf` centralise ce qui décrit le site (nom, langue, éditeur…) : chaque ligne `clé: valeur`
   devient une variable, que l'en-tête d'une page peut redéfinir.
-- Si `site.conf` contient `url: https://exemple.org`, chaque page reçoit la variable `canonical`
-  (son adresse complète) et un `sitemap.xml` est écrit. `sitemap: false` dans l'en-tête d'une page
+- Si `site.conf` contient `url: https://exemple.org`, chaque page reçoit les variables `site_url`
+  (l'adresse du site, terminée par `/`) et `canonical` (son adresse complète) et un `sitemap.xml` est écrit. `sitemap: false` dans l'en-tête d'une page
   l'en exclut ; un `pages/sitemap.xml` écrit à la main garde la priorité.
 - Le corps d'une page Markdown n'est un gabarit que si son en-tête contient `template: true`. Ses
   liens vers d'autres pages `.md` pointent sur leur version `.html`.
