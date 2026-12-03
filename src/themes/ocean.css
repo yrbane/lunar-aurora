@@ -1,0 +1,25 @@
+/**
+ * Lunar Aurora — Thème ocean
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   OCEAN - Deep Blue
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="ocean"] {
+    /* Thème de teinte : il suit le mode clair ou sombre du système */
+    --la-hue-primary: 210;
+    --la-hue-secondary: 180;
+    --la-hue-accent: 45;
+
+    --la-primary: light-dark(oklch(55% 0.2 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
+    --la-primary-light: oklch(68% 0.18 var(--la-hue-primary));
+    --la-primary-dark: oklch(42% 0.22 var(--la-hue-primary));
+    --la-secondary: oklch(60% 0.15 var(--la-hue-secondary));
+    --la-accent: oklch(75% 0.18 var(--la-hue-accent));
+
+    --la-gradient-primary: linear-gradient(135deg, var(--la-primary) 0%, var(--la-secondary) 100%);
+    --la-gradient-hero: linear-gradient(135deg,
+        light-dark(oklch(20% 0.12 var(--la-hue-primary)), oklch(12% 0.1 var(--la-hue-primary))) 0%,
+        light-dark(oklch(25% 0.1 var(--la-hue-secondary)), oklch(15% 0.08 calc(var(--la-hue-primary) + 20))) 50%,
+        light-dark(oklch(22% 0.15 var(--la-hue-primary)), oklch(14% 0.12 var(--la-hue-secondary))) 100%);
+}

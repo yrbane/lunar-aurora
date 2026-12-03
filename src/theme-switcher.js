@@ -290,7 +290,7 @@ if (document.readyState === 'loading') {
     LunarThemes.init();
 }
 
-// Export for module usage
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = LunarThemes;
-}
+// Module ES ; `window.LunarThemes` reste disponible pour les scripts classiques de la page.
+window.LunarThemes = LunarThemes;
+
+export default LunarThemes;

@@ -26,7 +26,7 @@
  * ║   • Modern selectors (:has, :is, :where)                                 ║
  * ║   • Logical properties for RTL support                                   ║
  * ║                                                                           ║
- * ║   Version: 1.2.2                                                         ║
+ * ║   Version: 2.0.0                                                         ║
  * ║   License: MIT                                                           ║
  * ║   https://github.com/yrbane/lunar-aurora                                 ║
  * ╚═══════════════════════════════════════════════════════════════════════════╝
@@ -51,7 +51,8 @@
 
 /* Typography - fonts, headings, prose */
 @import url('./typography.css') layer(typography);
-/* Police d'icônes Material Symbols depuis Google Fonts — retirer cet import pour l'auto-héberger */
+/* Polices embarquées : Recursive (titres, code) et Material Symbols (icônes) */
+@import url('./fonts.css') layer(typography);
 @import url('./icons-font.css') layer(typography);
 
 /* Layout - grid, flexbox, containers */
@@ -59,18 +60,6 @@
 
 /* Components - buttons, cards, forms, etc. */
 @import url('./components.css') layer(components);
-@import url('./modal.css') layer(components);
-@import url('./components/table.css') layer(components);
-@import url('./components/card.css') layer(components);
-@import url('./components/stat.css') layer(components);
-@import url('./components/empty.css') layer(components);
-@import url('./components/pagination.css') layer(components);
-@import url('./components/breadcrumb.css') layer(components);
-@import url('./components/toast.css') layer(components);
-@import url('./components/tooltip.css') layer(components);
-@import url('./components/progress.css') layer(components);
-@import url('./components/switch.css') layer(components);
-@import url('./components/dropdown.css') layer(components);
 
 /* Icons - SVG mask icons */
 @import url('./icons.css') layer(icons);

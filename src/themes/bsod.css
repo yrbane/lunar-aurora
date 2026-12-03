@@ -1,0 +1,67 @@
+/**
+ * Lunar Aurora — Thème bsod / bsod-light
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BSOD - Blue Screen of Death
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="bsod"],
+[data-theme="bsod-light"] {
+    --la-hue-primary: 220;
+    --la-hue-secondary: 220;
+    --la-hue-accent: 0;
+    --la-radius-factor: 0;
+
+    --la-icon-logo: 'error';
+    --la-font-sans: 'Lucida Console', 'Consolas', monospace;
+    --la-font-display: 'Lucida Console', 'Consolas', monospace;
+    --la-font-body: 'Lucida Console', 'Consolas', monospace;
+}
+
+[data-theme="bsod"] {
+    color-scheme: dark;
+
+    --la-primary: oklch(40% 0.2 var(--la-hue-primary));
+    --la-primary-light: oklch(50% 0.18 var(--la-hue-primary));
+    --la-primary-dark: oklch(30% 0.22 var(--la-hue-primary));
+    --la-secondary: oklch(45% 0.18 var(--la-hue-secondary));
+    --la-accent: oklch(100% 0 0);
+
+    --la-surface-0: oklch(30% 0.18 var(--la-hue-primary));
+    --la-surface-1: oklch(35% 0.16 var(--la-hue-primary));
+    --la-surface-2: oklch(40% 0.14 var(--la-hue-primary));
+    --la-surface-3: oklch(45% 0.12 var(--la-hue-primary));
+
+    --la-text: oklch(100% 0 0);
+    --la-text-secondary: oklch(90% 0.02 var(--la-hue-primary));
+    --la-text-muted: oklch(75% 0.03 var(--la-hue-primary));
+
+    --la-border: oklch(50% 0.1 var(--la-hue-primary));
+    --la-border-strong: oklch(60% 0.08 var(--la-hue-primary));
+
+    --la-gradient-primary: linear-gradient(180deg, oklch(35% 0.2 220) 0%, oklch(30% 0.22 220) 100%);
+    --la-gradient-hero: oklch(30% 0.18 220);
+}
+
+[data-theme="bsod-light"] {
+    color-scheme: light;
+
+    --la-primary: oklch(50% 0.2 var(--la-hue-primary));
+    --la-primary-light: oklch(60% 0.18 var(--la-hue-primary));
+    --la-secondary: oklch(55% 0.18 var(--la-hue-secondary));
+    --la-accent: oklch(45% 0.22 var(--la-hue-accent));
+
+    --la-surface-0: oklch(95% 0.02 var(--la-hue-primary));
+    --la-surface-1: oklch(92% 0.03 var(--la-hue-primary));
+    --la-surface-2: oklch(88% 0.04 var(--la-hue-primary));
+    --la-surface-3: oklch(84% 0.05 var(--la-hue-primary));
+
+    --la-text: oklch(25% 0.1 var(--la-hue-primary));
+    --la-text-secondary: oklch(40% 0.08 var(--la-hue-primary));
+    --la-text-muted: oklch(55% 0.05 var(--la-hue-primary));
+
+    --la-border: oklch(80% 0.05 var(--la-hue-primary));
+    --la-border-strong: oklch(65% 0.08 var(--la-hue-primary));
+
+    --la-gradient-hero: linear-gradient(180deg, oklch(50% 0.15 220) 0%, oklch(40% 0.18 220) 100%);
+}

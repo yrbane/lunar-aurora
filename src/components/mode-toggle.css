@@ -1,0 +1,77 @@
+/**
+ * Lunar Aurora — Bascule clair / sombre
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODE TOGGLE (Dark/Light switch)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-mode-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: var(--la-radius-full);
+    background: var(--la-surface-2);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--la-transition-fast);
+
+    &:hover {
+        background: var(--la-surface-3);
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+
+    & .la-icon {
+        position: absolute;
+        font-size: 1.25rem;
+        transition: all 0.3s ease;
+    }
+
+    /* Light mode icon (sun) - visible in dark mode */
+    & .la-mode-icon-light {
+        color: #fbbf24;
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+    /* Dark mode icon (moon) - hidden in dark mode */
+    & .la-mode-icon-dark {
+        color: #6366f1;
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    /* When in light mode */
+    &.is-light {
+        background: var(--la-surface-1);
+
+        & .la-mode-icon-light {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+
+        & .la-mode-icon-dark {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+    }
+}
+
+/* Animation keyframes for sun rays */
+@keyframes sun-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.la-mode-toggle:hover .la-mode-icon-light {
+    animation: sun-spin 4s linear infinite;
+}

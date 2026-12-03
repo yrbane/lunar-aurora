@@ -30,98 +30,159 @@
 
 - **Espace colorimétrique OKLCH** - Couleurs perceptuellement uniformes et syntaxe relative
 - **30+ Thèmes** - Dark, Cyberpunk, Aurora, Hacker, 8-bits, et bien plus
-- **Build System Moderne** - Vite + PostCSS pour une expérience développeur optimale
-- **Icônes SVG Autonomes** - Aucune dépendance à Google Fonts, icônes stylisables via CSS
-- **Composants JS Headless** - Tabs, Accordéons, Modales accessibles et légers
+- **Outil `aurora` en Rust** - Bundle, minification et serveur de dev, sans aucune dépendance (ni Node, ni crate)
+- **Icônes SVG Autonomes** - Icônes en masques CSS (`icons.css`), stylisables et sans requête tierce
+- **HTML natif d'abord** - modale en `<dialog>`, accordéon et menu en `<details>`, sans JavaScript ; un script léger pour les onglets
 - **CSS Nesting & Layers** - Architecture propre et sans conflits
 - **Container Queries** - Responsivité au niveau des composants
 - **Propriétés Logiques** - Support RTL (Right-to-Left) natif
 
 ## 🚀 Démarrage
 
-### Installation via NPM
-
-```bash
-npm install lunar-aurora
-```
-
-### Import dans votre projet
-
-Si vous utilisez un bundler (Vite, Webpack...) :
-
-```js
-// Dans votre point d'entrée JS (main.js)
-import 'lunar-aurora/dist/aurora.min.css';
-import LunarAurora from 'lunar-aurora';
-
-// Initialise les composants interactifs
-LunarAurora.init();
-```
-
-### Auto-héberger la police d'icônes
-
-`aurora.css` charge « Material Symbols Outlined » depuis Google Fonts via `src/icons-font.css`.
-Avec une CSP stricte ou pour éviter toute requête tierce, importez les couches sans ce fichier
-et déclarez votre propre `@font-face` (police auto-hébergée) :
-
-```css
-@import 'lunar-aurora/src/tokens.css' layer(tokens);
-@import 'lunar-aurora/src/themes.css' layer(themes);
-@import 'lunar-aurora/src/reset.css' layer(reset);
-@import 'lunar-aurora/src/typography.css' layer(typography);
-/* pas de icons-font.css : votre @font-face « Material Symbols Outlined » ici */
-@import 'lunar-aurora/src/layout.css' layer(layout);
-@import 'lunar-aurora/src/components.css' layer(components);
-```
-
-### Utilisation via CDN (Prototypage)
+### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/lunar-aurora@latest/dist/aurora.min.css">
-<script type="module" src="https://unpkg.com/lunar-aurora@latest/dist/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/aurora.js"></script>
 ```
+
+Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
+sélecteur de thème). Épinglez toujours une version (`@v2.0.0`) plutôt que `@main`.
+
+### Auto-hébergement
+
+Copiez `dist/aurora.min.css` (et `src/aurora.js` avec le dossier `src/js/` si vous utilisez les
+composants interactifs) dans votre projet, ou ajoutez le dépôt en sous-module git :
+
+```bash
+git submodule add https://github.com/yrbane/lunar-aurora.git vendor/lunar-aurora
+```
+
+Lunar Aurora n'est pas publié sur npm.
+
+### Polices embarquées, aucune requête tierce
+
+Lunar Aurora ne charge rien depuis un service tiers : les polices sont dans `fonts/` et la
+feuille de style les référence par un chemin relatif (`../fonts/…`). Copiez donc `fonts/` à côté
+de `dist/` (ou de `src/`) quand vous hébergez le framework vous-même.
+
+| Police | Rôle | Poids | Chargée |
+|---|---|---|---|
+| Recursive (variable) | Titres et code, un seul fichier | 305 Ko (latin) | si la page a un titre ou du code |
+| Material Symbols Outlined | Icônes `.la-icon`, graisse 400 | 325 Ko | si la page affiche une icône |
+| Noto Color Emoji | Émojis identiques partout | 2 Mo en 11 tranches | seulement avec `src/emoji.css` |
+
+Le texte courant utilise la police du système (`system-ui`) : il s'affiche sans téléchargement.
+
+Recursive passe du sans au monospace par l'axe `MONO` ; les réglages vivent dans des tokens :
+
+```css
+:root {
+    --la-font-display-settings: 'MONO' 0, 'CASL' 0.5; /* titres un peu plus décontractés */
+}
+.mon-bloc {
+    font-family: var(--la-font-mono);
+    font-variation-settings: var(--la-font-mono-settings);
+}
+```
+
+Par défaut, les émojis sont ceux du système. Pour le même rendu sur tous les appareils, ajoutez
+le module optionnel :
+
+```html
+<link rel="stylesheet" href="vendor/lunar-aurora/src/emoji.css">
+```
+
+Licences et provenance : [`fonts/README.md`](fonts/README.md).
+
+### À la carte
+
+`aurora.css` embarque tout. Pour un site, écrivez plutôt votre propre entrée avec les seules
+briques utilisées : chaque thème (`src/themes/`) et chaque composant (`src/components/`) est un
+fichier indépendant.
+
+```css
+/* site.css */
+@layer reset, tokens, themes, typography, layout, components, utilities;
+
+@import url('vendor/lunar-aurora/src/tokens.css') layer(tokens);
+@import url('vendor/lunar-aurora/src/themes/base.css') layer(themes);        /* clair + sombre */
+@import url('vendor/lunar-aurora/src/themes/ocean.css') layer(themes);       /* un thème en plus */
+@import url('vendor/lunar-aurora/src/themes/preferences.css') layer(themes); /* contraste, mouvement */
+@import url('vendor/lunar-aurora/src/reset.css') layer(reset);
+@import url('vendor/lunar-aurora/src/typography.css') layer(typography);
+@import url('vendor/lunar-aurora/src/fonts.css') layer(typography);
+@import url('vendor/lunar-aurora/src/layout.css') layer(layout);
+@import url('vendor/lunar-aurora/src/components/button.css') layer(components);
+@import url('vendor/lunar-aurora/src/components/card.css') layer(components);
+```
+
+```bash
+aurora css site.css -o public/site.min.css
+```
+
+Tokens, thème de base, reset et boutons pèsent moins du quart du bundle complet. Dans `themes/`,
+gardez `base.css` en premier et `preferences.css` en dernier. Les `url()` des polices ne sont pas
+réécrites : placez la sortie de façon que `../fonts/` pointe vers le dossier `fonts/`.
 
 ## 🛠️ Développement
 
-Cloner le dépôt et installer les dépendances :
+Seul prérequis : une toolchain Rust récente (edition 2024). L'outil `aurora` vit dans
+`tools/aurora/` et n'utilise que la bibliothèque standard.
 
 ```bash
 git clone https://github.com/yrbane/lunar-aurora.git
 cd lunar-aurora
-npm install
 ```
 
-Lancer le serveur de développement (avec Hot Reload) :
+Servir le dépôt en local, puis ouvrir http://127.0.0.1:3001/examples/index.html :
 
 ```bash
-npm run dev
+cargo run -p aurora -- serve .
 ```
 
-Construire pour la production :
+Régénérer `dist/aurora.min.css` (à faire après toute modification de `src/`) :
 
 ```bash
-npm run build
+cargo run --release -p aurora -- css src/aurora.css -o dist/aurora.min.css
 ```
 
-Lancer la documentation :
+Lancer les tests ; ils vérifient aussi que `dist/` est à jour :
 
 ```bash
-npm run docs:dev
+cargo test
 ```
+
+Comparer le rendu des sources et du bundle par captures d'écran (Chromium requis) :
+
+```bash
+cargo test -p aurora --test e2e_screenshots -- --ignored
+```
+
+`aurora css` résout les `@import` (layers, `supports()`, requêtes média) et retire espaces et
+commentaires inutiles. Il ne transpile rien et ne réécrit aucune valeur. Il refuse un fichier importé
+dont les blocs ne sont pas fermés, et n'écrase jamais un fichier source.
+
+`aurora serve` est un serveur de développement : il n'écoute que sur `127.0.0.1`, ne sert aucun
+fichier caché (`.git`, `.env`) et rejette les requêtes dont l'en-tête `Host` n'est pas local.
+
+La documentation utilise encore VitePress, seul reste de Node dans le dépôt, en attendant son
+remplacement : `npm install` puis `npm run docs:dev`.
 
 ## 📦 Structure
 
 ```
 lunar-aurora/
-├── dist/                   # Fichiers de production
-│   ├── aurora.min.css      # Bundle CSS minifié
-│   └── aurora.js           # Bundle JS (ESM)
+├── dist/
+│   └── aurora.min.css      # Bundle CSS minifié, généré par `aurora css`
 ├── src/                    # Code source
 │   ├── themes/             # Définitions des thèmes
-│   ├── js/                 # Composants JS (Tabs, Modal...)
+│   ├── js/                 # Onglets, alertes refermables, repli des modales
 │   ├── aurora.css          # Point d'entrée CSS
+│   ├── aurora.js           # Point d'entrée JS (modules ES natifs)
 │   ├── icons.css           # Système d'icônes SVG
 │   └── ...
+├── tools/aurora/           # Outil Rust : bundle, minification, serveur de dev
 ├── examples/               # Page de démo
 └── docs/                   # Documentation (VitePress)
 ```
@@ -129,6 +190,16 @@ lunar-aurora/
 ## 🎨 Thèmes
 
 Changez de thème via l'attribut `data-theme` sur `<html>` ou via JavaScript.
+
+Sans attribut, la page suit le mode clair ou sombre du système. `data-theme="light"` et
+`data-theme="dark"` forcent un mode, sur la page entière ou sur un simple bloc
+(`<section data-theme="dark">`). Chaque couleur est écrite une seule fois avec
+`light-dark(clair, sombre)` ; pour vos propres couleurs :
+
+```css
+.mon-bloc { background: light-dark(oklch(98% 0 0), oklch(18% 0 0)); }
+```
+
 
 ```html
 <html data-theme="cyberpunk">
@@ -157,21 +228,24 @@ Le framework inclut des composants purement CSS et des composants interactifs (J
 - **Retours utilisateur** — alertes, notifications éphémères, barres de progression (CSS pur)
 - **Surcouches** — infobulles, menus déroulants sur `<details>` natif (CSS pur)
 - **Tabs** (JS + Accessibilité)
-- **Accordéons** (JS + Accessibilité)
-- **Modales** (JS + `<dialog>` natif)
+- **Accordéons** (`<details>` natif, sans JavaScript)
+- **Modales** (`<dialog>` natif, ouvertes par `commandfor`)
 
 Voir la [documentation complète](https://yrbane.github.io/lunar-aurora/) pour plus de détails.
 
 ## 🌍 Navigateurs Supportés
 
-Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH).
+Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH, `light-dark()`).
+Depuis la 2.0.0, `dist/aurora.min.css` n'est plus transpilé : ces fonctionnalités doivent être
+prises en charge nativement par le navigateur. `light-dark()` fixe le
+plancher (« Baseline » depuis mai 2024).
 
 | Navigateur | Version minimum |
 |------------|-----------------|
-| Chrome     | 112+            |
-| Firefox    | 117+            |
-| Safari     | 16.5+           |
-| Edge       | 112+            |
+| Chrome     | 123+            |
+| Firefox    | 120+            |
+| Safari     | 17.5+           |
+| Edge       | 123+            |
 
 ## 📐 Conventions
 

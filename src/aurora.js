@@ -8,22 +8,19 @@
 
 import LunarThemes from './theme-switcher.js';
 import Tabs from './js/tabs.js';
-import Accordion from './js/accordion.js';
 import Modal from './js/modal.js';
 import Dismissible from './js/dismissible.js';
 
 const LunarAurora = {
     Themes: LunarThemes,
     Tabs,
-    Accordion,
     Modal,
     Dismissible,
 
     init() {
         LunarThemes.init();
         Tabs.initAll();
-        Accordion.initAll();
-        Modal.initAll();
+        Modal.init();
         Dismissible.init();
     }
 };

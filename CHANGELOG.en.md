@@ -6,6 +6,56 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.0.0 — 2026-12-03 · "Node-free, third-party-free"
+
+Full overhaul: no Node to build, no request to any third party, a framework split into modules and built on native CSS and HTML.
+
+### Breaking
+- **Browsers**: Chrome/Edge 123, Firefox 120, Safari 17.5 at least. `dist/aurora.min.css` is no longer transpiled: CSS nesting, `@layer` and `light-dark()` ship as written. The file goes from 231 KB to 144 KB.
+- The Vite + PostCSS build is removed; the `npm run dev`, `build` and `preview` scripts no longer exist.
+- `dist/aurora.min.css` references fonts through `../fonts/…`: the `fonts/` folder must be deployed next to `dist/`.
+- **Material Symbols Outlined** ships in weight 400 only (weights 100 to 700 are no longer available).
+- Fonts: `--la-font-display` and `--la-font-mono` point to Recursive; `--la-font-sans` uses the system font (Inter, Special Gothic Expanded One and JetBrains Mono were never shipped).
+- The 24 Unsplash theme photos (`--la-hero-image`) are removed. The variable is still read by `blog.css`, falling back to the theme gradient; define it yourself with an image you host.
+- Accordion: `src/js/accordion.js` and the `.la-accordion-trigger` / `aria-expanded` markup are replaced by `<details>`.
+- Modal: the `new Modal(element)`, `open()`, `close()` and `Modal.initAll()` API is gone; use `dialog.showModal()` and `dialog.close()`. No more `is-open` or `la-modal-open` classes.
+- `src/theme-switcher.js` is an ES module; load it with `<script type="module">`. `window.LunarThemes` remains available.
+- `src/modal.css` becomes `src/components/modal.css`.
+
+### Added
+- `aurora` tool (`tools/aurora/`), written in Rust with the standard library only, no crate at all.
+- `aurora css`: `@import` resolution (layers, `supports()`, media queries, nesting, cycle detection, errors positioned as `file:line:column`) and token-based minification, without rewriting values. Safeguards: imported file with unclosed blocks rejected, remote `@import` placed after local content rejected, output that would overwrite a source file rejected.
+- `aurora serve`: local static server to open the examples. It only listens on `127.0.0.1`, serves no hidden file and rejects any non-local `Host` header.
+- Embedded **Recursive** font (`fonts/`, `src/fonts.css`): a single variable file for headings and code, from sans to monospace through the `MONO` axis. New tokens `--la-font-display-settings` and `--la-font-mono-settings`.
+- Optional `src/emoji.css` module: Noto Color Emoji in 11 slices loaded on demand. Without it, emojis stay those of the system. New token `--la-font-emoji`.
+- Font licenses and provenance in `fonts/README.md` and `fonts/licenses/`.
+- **À la carte**: one file per theme in `src/themes/` and one file per component in `src/components/`, to build your own entry with only the bricks you use (see the README).
+- **Accordion** component (`src/components/accordion.css`) built on `<details>` / `<summary>`: no JavaScript, exclusive panels through the `name` attribute, animated opening where the browser allows it.
+- HTML-driven modal: `commandfor` + `command="show-modal"` to open, `<form method="dialog">` or `command="close"` to close, `closedby="any"` to close on backdrop click.
+- Tests: identical tokens before and after minification, idempotence, `dist/` up to date and under the size budget, no remote `url()`, every referenced font present in the repository, example pages loading nothing from a third party, complete module indexes, every module compiling on its own; in Chromium, screenshot comparison between sources and bundle, native modal and accordion.
+- GitHub Actions continuous integration: format, clippy, tests, build, "zero dependency" check.
+
+### Changed
+- Light and dark colours are written once with `light-dark(light, dark)`. The mode follows `color-scheme`: the system's by default, `data-theme="light"` or `"dark"` to force it, on the page or on a single block.
+- **Material Symbols Outlined** is served from `fonts/` instead of Google Fonts; the file goes from 3.5 MB to 325 KB, and `font-display` becomes `block` so the icon name never shows while loading.
+- Headings `.la-h1` to `.la-h6` use `--la-font-display` (Recursive).
+- `src/themes.css` and `src/components.css` become indexes importing their modules; rule order is unchanged.
+- `src/js/modal.js` is now only a fallback for browsers without `commandfor` or `closedby`. The `data-open-modal` and `data-close-modal` attributes are still supported.
+- Modal animation in CSS only (`@starting-style`), page scroll lock through `:has()`.
+- Example pages: no more calls to Google Fonts, jsDelivr or unpkg; they load `dist/` and `src/` through relative paths.
+- README: the `npm install lunar-aurora` command and the unpkg links, which did not work (package never published), are replaced by jsDelivr and self-hosting. `docs/components/interactive.md` rewritten.
+
+### Fixed
+- On a dark-mode system, the base dark colours overrode those of named themes: a light theme (`8bits`, `mono`, `win95`…) rendered with dark backgrounds, and a dark theme (`cyberpunk`…) lost its own surfaces. Every named theme now declares its mode and renders the same whatever the system.
+- `data-theme="light"` on a block of a dark page really turns that block light, and `data-theme` also drives native elements (fields, scrollbars).
+- Reduced contrast (`prefers-contrast: less`): light colours no longer apply to a page forced to dark.
+- `src/aurora.js` failed to load: it imported a default export that `theme-switcher.js` did not provide. Tabs, modals and dismissible alerts therefore did not react.
+- The modal was transparent: `dialog.la-modal` cancelled the `.la-card` background. It now has its own surface (background, border, shadow, maximum width).
+
+### Removed
+- `vite.config.js`, `postcss.config.cjs` and the `vite`, `postcss`, `postcss-cli`, `postcss-import`, `postcss-preset-env`, `cssnano`, `autoprefixer` dependencies. Only VitePress remains, for the documentation.
+- `src/themes/_dark-vars.css`, which was imported nowhere.
+
 ## 1.2.2 — 2026-08-22 · "First conventions"
 
 ### Added

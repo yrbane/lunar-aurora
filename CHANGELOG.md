@@ -6,6 +6,56 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.0.0 — 2026-12-03 · « Sans Node, sans tiers »
+
+Refonte complète : plus de Node pour construire, plus aucune requête vers un tiers, un framework découpé en modules et bâti sur le CSS et le HTML natifs.
+
+### Rupture
+- **Navigateurs** : Chrome/Edge 123, Firefox 120, Safari 17.5 au minimum. `dist/aurora.min.css` n'est plus transpilé : le nesting CSS, les `@layer` et `light-dark()` sont livrés tels quels. Le fichier passe de 231 Ko à 144 Ko.
+- Le build Vite + PostCSS est supprimé ; les scripts `npm run dev`, `build` et `preview` n'existent plus.
+- `dist/aurora.min.css` référence les polices par `../fonts/…` : le dossier `fonts/` doit être déployé à côté de `dist/`.
+- **Material Symbols Outlined** n'est fournie qu'en graisse 400 (les graisses 100 à 700 ne sont plus disponibles).
+- Polices : `--la-font-display` et `--la-font-mono` désignent Recursive ; `--la-font-sans` utilise la police du système (Inter, Special Gothic Expanded One et JetBrains Mono n'étaient pas fournies).
+- Les 24 photos Unsplash des thèmes (`--la-hero-image`) sont supprimées. La variable reste lue par `blog.css`, avec le dégradé du thème en repli ; à vous de la définir avec une image que vous hébergez.
+- Accordéon : `src/js/accordion.js` et le balisage `.la-accordion-trigger` / `aria-expanded` sont remplacés par `<details>`.
+- Modale : l'API `new Modal(element)`, `open()`, `close()` et `Modal.initAll()` disparaît ; utilisez `dialog.showModal()` et `dialog.close()`. Plus de classes `is-open` ni `la-modal-open`.
+- `src/theme-switcher.js` est un module ES ; il se charge avec `<script type="module">`. `window.LunarThemes` reste disponible.
+- `src/modal.css` devient `src/components/modal.css`.
+
+### Ajouté
+- Outil `aurora` (`tools/aurora/`), écrit en Rust avec la seule bibliothèque standard, sans aucune crate.
+- `aurora css` : résolution des `@import` (layers, `supports()`, requêtes média, imbrication, détection de cycles, erreurs positionnées `fichier:ligne:colonne`) et minification par jetons, sans réécriture des valeurs. Garde-fous : fichier importé aux blocs non fermés refusé, `@import` distant placé après du contenu local refusé, sortie qui écraserait un fichier source refusée.
+- `aurora serve` : serveur statique local pour ouvrir les exemples. Il n'écoute que sur `127.0.0.1`, ne sert aucun fichier caché et rejette tout en-tête `Host` non local.
+- Police **Recursive** embarquée (`fonts/`, `src/fonts.css`) : un seul fichier variable pour les titres et le code, du sans au monospace par l'axe `MONO`. Nouveaux tokens `--la-font-display-settings` et `--la-font-mono-settings`.
+- Module optionnel `src/emoji.css` : Noto Color Emoji en 11 tranches chargées à la demande. Sans lui, les émojis restent ceux du système. Nouveau token `--la-font-emoji`.
+- Licences et provenance des polices dans `fonts/README.md` et `fonts/licenses/`.
+- **À la carte** : un fichier par thème dans `src/themes/` et un fichier par composant dans `src/components/`, pour composer sa propre entrée avec les seules briques utilisées (voir le README).
+- Composant **accordéon** (`src/components/accordion.css`) bâti sur `<details>` / `<summary>` : aucun JavaScript, panneaux exclusifs par l'attribut `name`, dépliage animé là où le navigateur le permet.
+- Modale pilotée par le HTML : `commandfor` + `command="show-modal"` pour ouvrir, `<form method="dialog">` ou `command="close"` pour fermer, `closedby="any"` pour fermer au clic sur le fond.
+- Tests : jetons identiques avant et après minification, idempotence, `dist/` à jour et sous le budget de poids, aucune `url()` distante, chaque police référencée présente dans le dépôt, pages d'exemple sans chargement tiers, index de modules complets, chaque module compilable seul ; dans Chromium, comparaison par captures entre sources et bundle, modale et accordéon natifs.
+- Intégration continue GitHub Actions : format, clippy, tests, build, contrôle « zéro dépendance ».
+
+### Modifié
+- Les couleurs des modes clair et sombre sont écrites une seule fois avec `light-dark(clair, sombre)`. Le mode se choisit par `color-scheme` : celui du système par défaut, `data-theme="light"` ou `"dark"` pour le forcer, sur la page comme sur un simple bloc.
+- **Material Symbols Outlined** est servie depuis `fonts/` et non plus depuis Google Fonts ; le fichier passe de 3,5 Mo à 325 Ko, et `font-display` passe à `block` pour ne pas afficher le nom de l'icône pendant le chargement.
+- Les titres `.la-h1` à `.la-h6` utilisent `--la-font-display` (Recursive).
+- `src/themes.css` et `src/components.css` deviennent des index qui importent leurs modules ; l'ordre des règles est inchangé.
+- `src/js/modal.js` n'est plus qu'un repli pour les navigateurs sans `commandfor` ni `closedby`. Les attributs `data-open-modal` et `data-close-modal` restent pris en charge.
+- Animation de la modale en CSS seul (`@starting-style`), blocage du défilement de la page par `:has()`.
+- Pages d'exemple : plus aucun appel à Google Fonts, jsDelivr ni unpkg ; elles chargent `dist/` et `src/` par chemins relatifs.
+- README : la commande `npm install lunar-aurora` et les liens unpkg, qui ne fonctionnaient pas (paquet non publié), sont remplacés par jsDelivr et l'auto-hébergement. `docs/components/interactive.md` réécrit.
+
+### Corrigé
+- Sur un système en mode sombre, les couleurs sombres de base écrasaient celles des thèmes nommés : un thème clair (`8bits`, `mono`, `win95`…) s'affichait avec des fonds sombres, et un thème sombre (`cyberpunk`…) perdait ses propres surfaces. Chaque thème nommé déclare maintenant son mode et rend de la même façon quel que soit le système.
+- `data-theme="light"` sur un bloc d'une page sombre repasse réellement ce bloc en clair, et `data-theme` règle aussi le rendu des éléments natifs (champs, barres de défilement).
+- Contraste réduit (`prefers-contrast: less`) : les couleurs claires ne s'appliquent plus à une page forcée en sombre.
+- `src/aurora.js` ne se chargeait pas : il importait un export par défaut que `theme-switcher.js` ne fournissait pas. Les onglets, les modales et les alertes refermables ne réagissaient donc pas.
+- La modale était transparente : `dialog.la-modal` annulait le fond de `.la-card`. Elle a maintenant sa propre surface (fond, bordure, ombre, largeur maximale).
+
+### Supprimé
+- `vite.config.js`, `postcss.config.cjs` et les dépendances `vite`, `postcss`, `postcss-cli`, `postcss-import`, `postcss-preset-env`, `cssnano`, `autoprefixer`. Seul VitePress subsiste, pour la documentation.
+- `src/themes/_dark-vars.css`, qui n'était importé nulle part.
+
 ## 1.2.2 — 2026-08-22 · « Premières conventions »
 
 ### Ajouté

@@ -1,11 +1,25 @@
-# Roadmap: Lunar Aurora v1.1.0 "Aurora Ascending"
+# Roadmap
+
+## 🦀 Après la 2.0.0 « Sans Node »
+
+La 2.0.0 a remplacé Vite et PostCSS par l'outil `aurora`, écrit en Rust sans dépendance. Suite prévue :
+
+- **Framework modulaire** : un fichier par composant et par thème,
+  `light-dark()`, modale et accordéon en HTML natif : fait en 2.0.0.
+- **Polices embarquées** : fait en 2.0.0 (Recursive, Material Symbols, module Noto Color Emoji).
+- **Générateur de site** dans l'outil `aurora` (pages, Markdown, rechargement à chaud, contrôles),
+  qui remplacera VitePress pour la documentation.
+
+---
+
+# Historique : Lunar Aurora v1.1.0 "Aurora Ascending"
 
 Ce document trace la feuille de route pour la version 1.1.0 du framework. L'objectif est de moderniser la stack technique, améliorer l'accessibilité native (RTL), l'indépendance (Icônes) et l'expérience développeur (Build system).
 
 ## 📅 Milestone: v1.1.0 Modernization & Scalability
 
 ### 🏗️ 1. Infrastructure & Build System
-**Priorité : Haute** | **Statut : À faire**
+**Priorité : Haute** | **Statut : Fait en 1.0.0 avec Vite + PostCSS, remplacé en 2.0.0 par l'outil Rust `aurora`**
 
 Actuellement, le projet sert des fichiers CSS bruts. Nous devons introduire une étape de build pour la minification, le pré-traitement et l'optimisation.
 
@@ -36,7 +50,7 @@ Supprimer la dépendance à Google Fonts (Material Icons) pour améliorer la per
 - [ ] Choisir un set d'icônes SVG Open Source (Recommandé : **Lucide** ou **Phosphor**).
 - [ ] Intégrer les SVGs via un sprite ou une solution CSS in-line optimisée.
 - [ ] Mettre à jour `examples/index.html` pour utiliser la nouvelle syntaxe d'icônes.
-- [ ] Supprimer le lien `<link>` vers Google Fonts.
+- [x] Supprimer tout appel à Google Fonts (2.0.0 : Material Symbols est embarqué dans `fonts/`).
 
 ### ⚡ 4. Refactoring des Animations
 **Priorité : Faible** | **Statut : À faire**
