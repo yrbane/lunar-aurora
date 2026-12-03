@@ -6,6 +6,27 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.2.0 — 2026-12-03 · « Générateur de site »
+
+### Ajouté
+- Commande `aurora site <src> -o <out>` : générateur de site statique, toujours sans aucune crate. Pages Markdown et HTML dans `pages/`, gabarits dans `layouts/`, fragments dans `partials/`, tout autre fichier copié tel quel.
+- Gabarits : `{{ nom }}` (variable échappée), `{{ content }}`, `{{> fragment }}`, `\{{` littéral ; variables `title`, `content`, `url` et `root` (préfixe relatif vers la racine du site).
+- En-tête de page `clé: valeur` entre deux lignes `---` : `title`, `layout` (`none` pour s'en passer) et variables libres.
+- Les liens d'une page Markdown vers d'autres pages `.md` pointent sur leur version `.html`.
+- Erreurs positionnées `fichier:ligne` : variable inconnue, gabarit ou fragment absent, fragment qui s'inclut lui-même, `{{` non fermé, en-tête mal formé, deux sources pour une même page, dossier de sortie placé dans les sources.
+- La documentation du dépôt a son gabarit, son menu et sa feuille de style (`docs/layouts/`, `docs/partials/`, `docs/pages/docs.css`), et une nouvelle page d'accueil.
+
+### Modifié
+- La documentation est construite par `aurora site docs -o site`. Ses pages passent de `docs/` à `docs/pages/`.
+- Guide de démarrage : l'installation par npm et unpkg, qui ne fonctionnait pas, est remplacée par le sous-module git et jsDelivr.
+- `package.json` n'est plus qu'une fiche d'identité : plus de scripts ni de `devDependencies`.
+
+### Corrigé
+- Markdown : l'ancre d'un titre contenant `&` ou `<` ne reprend plus le nom de l'entité (`clair-amp-sombre` devient `clair-sombre`).
+
+### Supprimé
+- VitePress, Vue et `package-lock.json` : il ne reste plus aucun paquet npm dans le dépôt. Les scripts `npm run docs:dev`, `docs:build` et `docs:preview` disparaissent.
+
 ## 2.1.0 — 2026-12-03 · « Markdown »
 
 ### Ajouté

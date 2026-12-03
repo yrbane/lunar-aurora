@@ -1,19 +1,15 @@
 {
   "name": "lunar-aurora",
-  "version": "2.1.0",
-  "description": "A disruptive CSS framework using avant-garde techniques: OKLCH, @property, CSS nesting, container queries, and more.",
+  "version": "2.2.0",
+  "description": "A native-first CSS framework: OKLCH, light-dark(), CSS nesting, container queries, 30 themes, embedded fonts. No dependency.",
   "main": "src/aurora.css",
   "style": "src/aurora.css",
   "files": [
-    "src/**/*.css",
-    "dist/**/*.css"
+    "src/**",
+    "dist/**",
+    "fonts/**"
   ],
   "type": "module",
-  "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yrbane/lunar-aurora.git"
@@ -34,9 +30,5 @@
   "bugs": {
     "url": "https://github.com/yrbane/lunar-aurora/issues"
   },
-  "homepage": "https://github.com/yrbane/lunar-aurora#readme",
-  "devDependencies": {
-    "vitepress": "^1.6.4",
-    "vue": "^3.5.25"
-  }
+  "homepage": "https://github.com/yrbane/lunar-aurora#readme"
 }

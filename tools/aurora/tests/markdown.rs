@@ -48,6 +48,14 @@ fn heading_anchor_ignores_inline_markup() {
 }
 
 #[test]
+fn heading_anchor_ignores_entities() {
+    assert_eq!(
+        to_html("## Clair & sombre&nbsp;: A < B"),
+        "<h2 id=\"clair-sombre-a-b\">Clair &amp; sombre&nbsp;: A &lt; B</h2>\n"
+    );
+}
+
+#[test]
 fn text_is_escaped() {
     assert_eq!(
         to_html("a < b & c > d \"e\""),
@@ -240,7 +248,7 @@ fn windows_line_endings_are_accepted() {
 /// ressortent tous : aucun n'est avalé par un autre bloc.
 #[test]
 fn real_documentation_converts() {
-    let docs = repo_root().join("docs/components");
+    let docs = repo_root().join("docs/pages/components");
     let mut checked = 0;
     for entry in std::fs::read_dir(docs).unwrap() {
         let path = entry.unwrap().path();
@@ -282,7 +290,7 @@ fn truncated_documents_never_panic() {
         std::fs::read_to_string(root.join("README.md")).unwrap(),
         std::fs::read_to_string(root.join("CHANGELOG.md")).unwrap(),
     ];
-    for entry in std::fs::read_dir(root.join("docs/components")).unwrap() {
+    for entry in std::fs::read_dir(root.join("docs/pages/components")).unwrap() {
         sources.push(std::fs::read_to_string(entry.unwrap().path()).unwrap());
     }
     for source in &sources {

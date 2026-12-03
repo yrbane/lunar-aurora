@@ -334,15 +334,24 @@ fn table(lines: &[&str], start: usize, out: &mut String) -> usize {
 /// Ancre d'un titre : lettres et chiffres en minuscules, séparés par des tirets.
 fn slugify(html: &str) -> String {
     let mut slug = String::new();
-    let mut in_tag = false;
+    // Balises et entités (`&amp;`) séparent les mots sans en faire partie.
+    let (mut in_tag, mut in_entity) = (false, false);
     for c in html.chars() {
         match c {
             '<' => in_tag = true,
             '>' => in_tag = false,
             _ if in_tag => {}
-            _ if c.is_alphanumeric() => slug.extend(c.to_lowercase()),
-            _ if !slug.ends_with('-') && !slug.is_empty() => slug.push('-'),
-            _ => {}
+            '&' => in_entity = true,
+            ';' if in_entity => in_entity = false,
+            _ if in_entity && (c.is_ascii_alphanumeric() || c == '#') => {}
+            _ if c.is_alphanumeric() => {
+                in_entity = false;
+                slug.extend(c.to_lowercase());
+            }
+            _ => in_entity = false,
+        }
+        if !c.is_alphanumeric() && !slug.ends_with('-') && !slug.is_empty() {
+            slug.push('-');
         }
     }
     let slug = slug.trim_end_matches('-');

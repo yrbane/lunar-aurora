@@ -27,3 +27,6 @@ coverage/
 
 # Rust
 target/
+
+# Documentation construite par `aurora site docs -o site`
+/site/

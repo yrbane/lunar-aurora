@@ -4,3 +4,4 @@ pub mod cli;
 pub mod css;
 pub mod markdown;
 pub mod serve;
+pub mod site;

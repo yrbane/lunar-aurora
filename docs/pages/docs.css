@@ -1,0 +1,133 @@
+/* Habillage de la documentation : uniquement des tokens de Lunar Aurora. */
+
+.doc-skip {
+    position: absolute;
+    inset-block-start: var(--la-space-2);
+    inset-inline-start: var(--la-space-2);
+    padding: var(--la-space-2) var(--la-space-4);
+    background: var(--la-surface-1);
+    border-radius: var(--la-radius-md);
+    translate: 0 -200%;
+
+    &:focus { translate: 0; }
+}
+
+.doc-shell {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: var(--la-space-8);
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    padding: var(--la-space-6);
+}
+
+.doc-nav {
+    position: sticky;
+    inset-block-start: var(--la-space-6);
+    align-self: start;
+    max-block-size: calc(100vh - 2 * var(--la-space-6));
+    overflow-y: auto;
+
+    & ul {
+        list-style: none;
+        margin: 0 0 var(--la-space-4);
+        padding: 0;
+    }
+
+    & a {
+        display: block;
+        padding: var(--la-space-1) var(--la-space-2);
+        border-radius: var(--la-radius-md);
+        color: var(--la-text-secondary);
+        text-decoration: none;
+
+        &:hover { background: var(--la-surface-2); color: var(--la-text); }
+        &:focus-visible { outline: 2px solid var(--la-border-focus); outline-offset: 2px; }
+    }
+}
+
+.doc-brand {
+    font-family: var(--la-font-display);
+    font-variation-settings: var(--la-font-display-settings);
+    font-weight: var(--la-weight-semibold);
+    margin-block-end: var(--la-space-4);
+}
+
+.doc-nav-title {
+    margin: 0 0 var(--la-space-1);
+    padding-inline: var(--la-space-2);
+    font-size: var(--la-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--la-text-muted);
+}
+
+.doc-content {
+    min-inline-size: 0;
+    line-height: 1.65;
+
+    & > :is(h1, h2, h3) {
+        font-family: var(--la-font-display);
+        font-variation-settings: var(--la-font-display-settings);
+        line-height: 1.2;
+        margin-block: var(--la-space-8) var(--la-space-3);
+        scroll-margin-block-start: var(--la-space-6);
+    }
+    & > h1 { font-size: var(--la-text-4xl); margin-block-start: 0; }
+    & > h2 { font-size: var(--la-text-2xl); padding-block-end: var(--la-space-2); border-block-end: 1px solid var(--la-border); }
+    & > h3 { font-size: var(--la-text-xl); }
+
+    & > :is(p, ul, ol, table, pre, blockquote) { margin-block: 0 var(--la-space-4); }
+    & > :is(ul, ol) { padding-inline-start: var(--la-space-6); }
+    & > ul { list-style: disc; }
+    & > ol { list-style: decimal; }
+    /* Les liens du texte seulement : pas les composants montrés en démonstration. */
+    & > p > a:not([class]), & li > a:not([class]) { color: var(--la-primary); }
+
+    & :not(pre) > code {
+        font-family: var(--la-font-mono);
+        font-variation-settings: var(--la-font-mono-settings);
+        font-size: 0.9em;
+        padding: 0.1em 0.35em;
+        border-radius: var(--la-radius-sm);
+        background: var(--la-code-inline-bg);
+    }
+
+    & > pre {
+        padding: var(--la-space-4);
+        overflow-x: auto;
+        border: 1px solid var(--la-code-border);
+        border-radius: var(--la-radius-md);
+        background: var(--la-code-bg);
+        color: var(--la-code-text);
+        font-family: var(--la-font-mono);
+        font-variation-settings: var(--la-font-mono-settings);
+        font-size: var(--la-text-sm);
+        line-height: 1.5;
+    }
+
+    & > blockquote {
+        padding: var(--la-space-3) var(--la-space-4);
+        border-inline-start: 3px solid var(--la-primary);
+        background: var(--la-surface-1);
+        border-radius: var(--la-radius-md);
+
+        & > :last-child { margin-block-end: 0; }
+    }
+
+    & > table {
+        inline-size: 100%;
+        border-collapse: collapse;
+
+        & :is(th, td) {
+            padding: var(--la-space-2) var(--la-space-3);
+            border-block-end: 1px solid var(--la-border);
+            text-align: start;
+        }
+    }
+}
+
+@media (max-width: 48rem) {
+    .doc-shell { grid-template-columns: minmax(0, 1fr); }
+    .doc-nav { position: static; max-block-size: none; }
+}
