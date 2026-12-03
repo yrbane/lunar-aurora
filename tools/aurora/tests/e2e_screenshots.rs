@@ -46,6 +46,23 @@ fn capture(work: &Path, addr: SocketAddr, name: &str) -> Vec<u8> {
     })
 }
 
+/// Retire les éléments `<script>` : le test compare deux feuilles de style, et
+/// sans script aucune transition déclenchée au chargement ne peut être saisie
+/// en cours de route.
+fn without_scripts(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut rest = html;
+    while let Some(start) = rest.find("<script") {
+        out.push_str(&rest[..start]);
+        let end = rest[start..]
+            .find("</script>")
+            .expect("balise <script> non fermée");
+        rest = &rest[start + end + "</script>".len()..];
+    }
+    out.push_str(rest);
+    out
+}
+
 #[test]
 #[ignore = "needs a local Chromium; run with --ignored"]
 fn sources_and_bundle_render_identically() {
@@ -60,7 +77,7 @@ fn sources_and_bundle_render_identically() {
     let committed = std::fs::read_to_string(root.join("dist/aurora.min.css")).unwrap();
     assert!(committed == css, "dist/aurora.min.css n'est pas à jour");
 
-    let page = std::fs::read_to_string(root.join("examples/index.html")).unwrap();
+    let page = without_scripts(&std::fs::read_to_string(root.join("examples/index.html")).unwrap());
     assert_eq!(page.matches("<head>").count(), 1);
     assert_eq!(page.matches(SOURCE_LINK).count(), 1);
     let source_page = page.replacen("<head>", "<head><base href=\"/examples/\">", 1);

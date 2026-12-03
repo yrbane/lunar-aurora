@@ -6,6 +6,28 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.4.0 — 2026-12-03 · « HTML natif »
+
+### Ajouté
+- Composant **accordéon** (`src/components/accordion.css`) bâti sur `<details>` / `<summary>` : aucun JavaScript, panneaux exclusifs par l'attribut `name`, dépliage animé là où le navigateur le permet.
+- Modale pilotée par le HTML : `commandfor` + `command="show-modal"` pour ouvrir, `<form method="dialog">` ou `command="close"` pour fermer, `closedby="any"` pour fermer au clic sur le fond.
+- Test de bout en bout dans Chromium (`e2e_interactive`) : modale native, repli JavaScript, anciens attributs, accordéon exclusif.
+
+### Modifié
+- `src/js/modal.js` n'est plus qu'un repli pour les navigateurs sans `commandfor` ni `closedby` : un seul écouteur sur le document, plus de classe à instancier. Les attributs `data-open-modal` et `data-close-modal` restent pris en charge.
+- Animation d'ouverture et de fermeture de la modale en CSS seul (`@starting-style`), blocage du défilement de la page par `:has()` : plus de classe `is-open` ni `la-modal-open`, plus de délai en JavaScript.
+- `src/theme-switcher.js` est un module ES ; il se charge avec `<script type="module">`. `window.LunarThemes` reste disponible.
+- `docs/components/interactive.md` réécrit.
+
+### Corrigé
+- La modale était transparente : `dialog.la-modal` annulait le fond de `.la-card`. Elle a maintenant sa propre surface (fond, bordure, ombre, largeur maximale).
+- La comparaison par captures entre sources et bundle ne dépend plus des scripts de la page.
+- `src/aurora.js` ne se chargeait pas : il importait un export par défaut que `theme-switcher.js` ne fournissait pas. Les onglets, les modales et les alertes refermables de la page d'exemple ne réagissaient donc pas.
+
+### Supprimé
+- `src/js/accordion.js` et le balisage `.la-accordion-trigger` / `aria-expanded` : remplacés par `<details>`.
+- L'API `new Modal(element)`, `open()`, `close()` et `Modal.initAll()` : utilisez `dialog.showModal()` et `dialog.close()`.
+
 ## 2.3.0 — 2026-12-03 · « light-dark() »
 
 ### Modifié

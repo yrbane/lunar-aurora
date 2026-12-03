@@ -941,40 +941,34 @@
                 <!-- Accordion -->
                 <div class="component-box">
                     <h3>Accordéon</h3>
-                    <div class="la-accordion la-stack gap-2">
-                        <div class="la-card flat la-p-0">
-                            <button class="la-accordion-trigger la-btn ghost full la-justify-between" aria-expanded="false" aria-controls="acc-1">
-                                <span>Section 1</span>
-                                <span class="la-icon la-icon-chevron-down sm"></span>
-                            </button>
-                            <div id="acc-1" hidden class="la-p-4 la-text-sm la-border-t la-border-subtle">
-                                Contenu dépliable. Cliquez pour afficher/masquer.
+                    <div class="la-accordion">
+                        <details class="la-accordion-item" name="demo-accordion">
+                            <summary>Section 1</summary>
+                            <div class="la-accordion-body la-text-sm">
+                                Contenu dépliable, sans JavaScript : c'est un <code>&lt;details&gt;</code> natif.
                             </div>
-                        </div>
-                        <div class="la-card flat la-p-0">
-                            <button class="la-accordion-trigger la-btn ghost full la-justify-between" aria-expanded="false" aria-controls="acc-2">
-                                <span>Section 2</span>
-                                <span class="la-icon la-icon-chevron-down sm"></span>
-                            </button>
-                            <div id="acc-2" hidden class="la-p-4 la-text-sm la-border-t la-border-subtle">
-                                Un autre contenu dépliable.
+                        </details>
+                        <details class="la-accordion-item" name="demo-accordion">
+                            <summary>Section 2</summary>
+                            <div class="la-accordion-body la-text-sm">
+                                Le même attribut <code>name</code> referme la section 1 quand celle-ci s'ouvre.
                             </div>
-                        </div>
+                        </details>
                     </div>
                 </div>
 
                 <!-- Modals -->
                 <div class="component-box">
                     <h3>Modales</h3>
-                    <p class="la-mb-4">Utilise l'élément natif <code>&lt;dialog&gt;</code>.</p>
-                    <button class="la-btn primary" data-open-modal="demo-modal">
+                    <p class="la-mb-4">Élément natif <code>&lt;dialog&gt;</code>, ouvert et fermé par les attributs <code>commandfor</code> et <code>command</code>.</p>
+                    <button class="la-btn primary" type="button" commandfor="demo-modal" command="show-modal">
                         Ouvrir la modale
                     </button>
 
-                    <dialog id="demo-modal" class="la-modal la-card la-p-0" style="max-width: 500px; width: 90%;">
+                    <dialog id="demo-modal" class="la-modal la-card la-p-0" closedby="any" aria-labelledby="demo-modal-title" style="max-width: 500px; width: 90%;">
                         <div class="la-card-header la-flex la-justify-between la-items-center">
-                            <h3 class="la-card-title la-m-0">Titre de la modale</h3>
-                            <button class="la-btn ghost icon-only sm" data-close-modal aria-label="Fermer">
+                            <h3 class="la-card-title la-m-0" id="demo-modal-title">Titre de la modale</h3>
+                            <button class="la-btn ghost icon-only sm" type="button" commandfor="demo-modal" command="close" aria-label="Fermer">
                                 <span class="la-icon la-icon-close"></span>
                             </button>
                         </div>
@@ -982,8 +976,8 @@
                             <p>Ceci est une fenêtre modale accessible. Elle capture le focus et se ferme avec Echap ou en cliquant en dehors.</p>
                         </div>
                         <div class="la-card-footer la-flex la-justify-end la-gap-2">
-                            <button class="la-btn ghost" data-close-modal>Annuler</button>
-                            <button class="la-btn primary" data-close-modal>Confirmer</button>
+                            <button class="la-btn ghost" type="button" commandfor="demo-modal" command="close">Annuler</button>
+                            <button class="la-btn primary" type="button" commandfor="demo-modal" command="close">Confirmer</button>
                         </div>
                     </dialog>
                 </div>

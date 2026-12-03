@@ -6,6 +6,28 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.4.0 — 2026-12-03 · "Native HTML"
+
+### Added
+- **Accordion** component (`src/components/accordion.css`) built on `<details>` / `<summary>`: no JavaScript, exclusive panels through the `name` attribute, animated opening where the browser allows it.
+- HTML-driven modal: `commandfor` + `command="show-modal"` to open, `<form method="dialog">` or `command="close"` to close, `closedby="any"` to close on backdrop click.
+- End-to-end test in Chromium (`e2e_interactive`): native modal, JavaScript fallback, legacy attributes, exclusive accordion.
+
+### Changed
+- `src/js/modal.js` is now only a fallback for browsers without `commandfor` or `closedby`: a single document listener, no class to instantiate. The `data-open-modal` and `data-close-modal` attributes are still supported.
+- Modal open and close animation in CSS only (`@starting-style`), page scroll lock through `:has()`: no more `is-open` or `la-modal-open` class, no more JavaScript delay.
+- `src/theme-switcher.js` is an ES module; load it with `<script type="module">`. `window.LunarThemes` remains available.
+- `docs/components/interactive.md` rewritten.
+
+### Fixed
+- The modal was transparent: `dialog.la-modal` cancelled the `.la-card` background. It now has its own surface (background, border, shadow, maximum width).
+- The screenshot comparison between sources and bundle no longer depends on the page scripts.
+- `src/aurora.js` failed to load: it imported a default export that `theme-switcher.js` did not provide. Tabs, modals and dismissible alerts of the example page therefore did not react.
+
+### Removed
+- `src/js/accordion.js` and the `.la-accordion-trigger` / `aria-expanded` markup: replaced by `<details>`.
+- The `new Modal(element)`, `open()`, `close()` and `Modal.initAll()` API: use `dialog.showModal()` and `dialog.close()`.
+
 ## 2.3.0 — 2026-12-03 · "light-dark()"
 
 ### Changed

@@ -32,7 +32,7 @@
 - **30+ Thèmes** - Dark, Cyberpunk, Aurora, Hacker, 8-bits, et bien plus
 - **Outil `aurora` en Rust** - Bundle, minification et serveur de dev, sans aucune dépendance (ni Node, ni crate)
 - **Icônes SVG Autonomes** - Icônes en masques CSS (`icons.css`), stylisables et sans requête tierce
-- **Composants JS Headless** - Tabs, Accordéons, Modales accessibles et légers
+- **HTML natif d'abord** - modale en `<dialog>`, accordéon et menu en `<details>`, sans JavaScript ; un script léger pour les onglets
 - **CSS Nesting & Layers** - Architecture propre et sans conflits
 - **Container Queries** - Responsivité au niveau des composants
 - **Propriétés Logiques** - Support RTL (Right-to-Left) natif
@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.3.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.4.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -177,7 +177,7 @@ lunar-aurora/
 │   └── aurora.min.css      # Bundle CSS minifié, généré par `aurora css`
 ├── src/                    # Code source
 │   ├── themes/             # Définitions des thèmes
-│   ├── js/                 # Composants JS (Tabs, Modal...)
+│   ├── js/                 # Onglets, alertes refermables, repli des modales
 │   ├── aurora.css          # Point d'entrée CSS
 │   ├── aurora.js           # Point d'entrée JS (modules ES natifs)
 │   ├── icons.css           # Système d'icônes SVG
@@ -228,8 +228,8 @@ Le framework inclut des composants purement CSS et des composants interactifs (J
 - **Retours utilisateur** — alertes, notifications éphémères, barres de progression (CSS pur)
 - **Surcouches** — infobulles, menus déroulants sur `<details>` natif (CSS pur)
 - **Tabs** (JS + Accessibilité)
-- **Accordéons** (JS + Accessibilité)
-- **Modales** (JS + `<dialog>` natif)
+- **Accordéons** (`<details>` natif, sans JavaScript)
+- **Modales** (`<dialog>` natif, ouvertes par `commandfor`)
 
 Voir la [documentation complète](https://yrbane.github.io/lunar-aurora/) pour plus de détails.
 

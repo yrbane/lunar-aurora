@@ -1,24 +1,68 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODALE — dialog.la-modal
+
+   Bâtie sur <dialog> natif : piège à focus, Échap, fond et couche supérieure sont
+   fournis par le navigateur. Ouverture et fermeture se déclarent dans le HTML :
+
+       <button commandfor="ma-modale" command="show-modal">Ouvrir</button>
+       <dialog id="ma-modale" class="la-modal la-card" closedby="any">
+           <form method="dialog"><button class="la-btn">Fermer</button></form>
+       </dialog>
+
+   `closedby="any"` ferme aussi au clic sur le fond. src/js/modal.js comble ces
+   deux attributs pour les navigateurs qui ne les gèrent pas encore.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 dialog.la-modal {
-    background: transparent;
-    border: none;
+    /* Une surface lisible par défaut ; le contenu apporte ses marges (.la-card-body…). */
+    background: var(--la-surface-raised);
+    color: var(--la-text);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-lg);
+    box-shadow: var(--la-shadow-lg);
     padding: 0;
     margin: auto;
-    color: inherit;
-    
-    /* Native dialog backdrop */
+    max-inline-size: min(32rem, calc(100vw - 2rem));
+
+    /* État fermé : point de départ et d'arrivée des transitions. */
+    opacity: 0;
+    scale: 0.95;
+    transition:
+        opacity var(--la-duration-base) var(--la-ease-out),
+        scale var(--la-duration-base) var(--la-ease-out),
+        overlay var(--la-duration-base) allow-discrete,
+        display var(--la-duration-base) allow-discrete;
+
+    &[open] {
+        opacity: 1;
+        scale: 1;
+
+        @starting-style {
+            opacity: 0;
+            scale: 0.95;
+        }
+    }
+
     &::backdrop {
         background: rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(4px);
-        animation: la-fade-in var(--la-duration-fast) var(--la-ease-out);
+        opacity: 0;
+        transition:
+            opacity var(--la-duration-base) var(--la-ease-out),
+            overlay var(--la-duration-base) allow-discrete,
+            display var(--la-duration-base) allow-discrete;
     }
 
-    /* Open animation */
-    &.is-open {
-        animation: la-scale-in var(--la-duration-fast) var(--la-ease-out);
+    &[open]::backdrop {
+        opacity: 1;
+
+        @starting-style {
+            opacity: 0;
+        }
     }
 }
 
-/* Prevent body scroll when modal is open */
-body.la-modal-open {
+/* La page ne défile pas derrière une modale ouverte. */
+:root:has(dialog.la-modal:modal) {
     overflow: hidden;
 }

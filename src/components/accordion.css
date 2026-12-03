@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCORDÉON — .la-accordion
+
+   Bâti sur <details>/<summary> natifs : ouverture au clic, au clavier (Entrée,
+   Espace) et par la recherche dans la page, sans aucun JavaScript.
+   Un même attribut `name` rend les panneaux exclusifs : un seul ouvert à la fois.
+
+       <div class="la-accordion">
+           <details class="la-accordion-item" name="faq" open>
+               <summary>Première question</summary>
+               <div class="la-accordion-body">Réponse…</div>
+           </details>
+           <details class="la-accordion-item" name="faq">
+               <summary>Deuxième question</summary>
+               <div class="la-accordion-body">Réponse…</div>
+           </details>
+       </div>
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-accordion {
+    display: grid;
+    gap: var(--la-space-2);
+}
+
+.la-accordion-item {
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-md);
+    background: var(--la-surface-1);
+
+    & > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--la-space-3);
+        /* Cible tactile confortable (44 px). */
+        min-block-size: 2.75rem;
+        padding: var(--la-space-2) var(--la-space-4);
+        border-radius: inherit;
+        font-weight: var(--la-weight-semibold);
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none; }
+
+        &:hover { background: var(--la-surface-2); }
+
+        &:focus-visible {
+            outline: 2px solid var(--la-border-focus);
+            outline-offset: 2px;
+        }
+
+        /* Chevron : indique l'état ouvert/fermé autrement que par la couleur. */
+        &::after {
+            content: '';
+            flex: none;
+            inline-size: 0.4em;
+            block-size: 0.4em;
+            border-inline-end: 2px solid currentColor;
+            border-block-end: 2px solid currentColor;
+            rotate: 45deg;
+            translate: 0 -0.15em;
+            opacity: 0.6;
+            transition: rotate var(--la-duration-fast) var(--la-ease-out);
+        }
+    }
+
+    &[open] > summary::after {
+        rotate: 225deg;
+        translate: 0 0.1em;
+    }
+
+    & > .la-accordion-body {
+        padding: var(--la-space-2) var(--la-space-4) var(--la-space-4);
+        color: var(--la-text-secondary);
+    }
+}
+
+/* Dépliage animé, là où le navigateur sait animer vers une hauteur automatique. */
+@supports (interpolate-size: allow-keywords) {
+    .la-accordion-item {
+        interpolate-size: allow-keywords;
+
+        &::details-content {
+            block-size: 0;
+            overflow: clip;
+            transition:
+                block-size var(--la-duration-base) var(--la-ease-out),
+                content-visibility var(--la-duration-base) allow-discrete;
+        }
+
+        &[open]::details-content {
+            block-size: auto;
+        }
+    }
+}

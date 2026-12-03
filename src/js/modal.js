@@ -1,63 +1,85 @@
 /**
- * ╔═══════════════════════════════════════════════════════════════════════════╗
- * ║                         LUNAR AURORA - MODAL                                ║
- * ║                                                                           ║
- * ║  Accessible modal dialog using native <dialog> element.                  ║
- * ╚═══════════════════════════════════════════════════════════════════════════╝
+ * Lunar Aurora — Modale
+ *
+ * Une modale est un <dialog> natif, et le navigateur fait l'essentiel sans script :
+ *
+ *     <button commandfor="ma-modale" command="show-modal">Ouvrir</button>
+ *     <dialog id="ma-modale" class="la-modal" closedby="any">
+ *         <form method="dialog"><button>Fermer</button></form>
+ *     </dialog>
+ *
+ * Ce module ne fait que combler ce qui manque à certains navigateurs : les commandes
+ * d'invocation (`commandfor`), la fermeture au clic hors de la boîte (`closedby`), et
+ * les anciens attributs `data-open-modal` / `data-close-modal`.
  */
 
+/**
+ * @typedef {Object} Support
+ * @property {boolean} commands  Le navigateur gère `commandfor` / `command`.
+ * @property {boolean} closedBy  Le navigateur gère l'attribut `closedby`.
+ */
+
+/** @returns {Support} Ce que le navigateur courant sait faire seul. */
+function detectSupport() {
+    return {
+        commands: 'commandForElement' in HTMLButtonElement.prototype,
+        closedBy: 'closedBy' in HTMLDialogElement.prototype,
+    };
+}
+
+/**
+ * @param {Element} dialog
+ * @param {{clientX: number, clientY: number}} point
+ * @returns {boolean} Vrai si le point est hors de la boîte, donc sur le fond.
+ */
+function isOutside(dialog, point) {
+    const box = dialog.getBoundingClientRect();
+    return point.clientX < box.left || point.clientX > box.right
+        || point.clientY < box.top || point.clientY > box.bottom;
+}
+
 export default class Modal {
-    constructor(element) {
-        this.element = element; // The <dialog> element
-        this.closeButtons = element.querySelectorAll('[data-close-modal]');
-        this.init();
-    }
+    /**
+     * Applique à un clic ce que le navigateur ne fait pas de lui-même.
+     * @param {{target: EventTarget, clientX?: number, clientY?: number}} event
+     * @param {Support} [support]
+     */
+    static handleClick(event, support = detectSupport()) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
 
-    init() {
-        // Close on backdrop click
-        this.element.addEventListener('click', (e) => {
-            if (e.target === this.element) {
-                this.close();
+        const opener = target.closest('[data-open-modal]');
+        if (opener) {
+            const dialog = document.getElementById(opener.getAttribute('data-open-modal'));
+            if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+            return;
+        }
+        const closer = target.closest('[data-close-modal]');
+        if (closer) {
+            closer.closest('dialog')?.close();
+            return;
+        }
+        if (!support.commands) {
+            const button = target.closest('button[commandfor]');
+            const dialog = button && document.getElementById(button.getAttribute('commandfor'));
+            if (dialog instanceof HTMLDialogElement) {
+                const command = button.getAttribute('command');
+                if (command === 'show-modal' && !dialog.open) dialog.showModal();
+                if (command === 'close') dialog.close();
+                return;
             }
-        });
-
-        // Close buttons
-        this.closeButtons.forEach(btn => {
-            btn.addEventListener('click', () => this.close());
-        });
+        }
+        if (!support.closedBy
+            && target instanceof HTMLDialogElement
+            && target.getAttribute('closedby') === 'any'
+            && isOutside(target, event)) {
+            target.close();
+        }
     }
 
-    open() {
-        this.element.showModal();
-        document.body.classList.add('la-modal-open');
-        this.element.classList.add('is-open');
-    }
-
-    close() {
-        this.element.classList.remove('is-open');
-        // Wait for animation if any
-        setTimeout(() => {
-            this.element.close();
-            document.body.classList.remove('la-modal-open');
-        }, 200);
-    }
-
-    static initAll() {
-        // Initialize all dialogs
-        document.querySelectorAll('dialog.la-modal').forEach(el => new Modal(el));
-
-        // Initialize triggers
-        document.querySelectorAll('[data-open-modal]').forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                const modalId = trigger.getAttribute('data-open-modal');
-                const modalEl = document.getElementById(modalId);
-                if (modalEl && !modalEl._modalInstance) {
-                    modalEl._modalInstance = new Modal(modalEl);
-                }
-                if (modalEl && modalEl._modalInstance) {
-                    modalEl._modalInstance.open();
-                }
-            });
-        });
+    /** Écoute les clics du document ; un seul écouteur pour toutes les modales. */
+    static init() {
+        const support = detectSupport();
+        document.addEventListener('click', (event) => Modal.handleClick(event, support));
     }
 }
