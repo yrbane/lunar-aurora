@@ -344,3 +344,137 @@ fn real_documentation_builds() {
     );
     assert!(page.contains("<title>Boutons"), "titre absent");
 }
+
+#[test]
+fn site_configuration_provides_variables_that_pages_can_override() {
+    let out = built(&[
+        (
+            "src/site.conf",
+            "# Identité du site\nname: Mon \"site\"\nlang: fr\n\nowner: \"ACME <SAS>\"\n",
+        ),
+        (
+            "src/layouts/default.html",
+            "{{ name }}|{{ lang }}|{{ owner }}|{{ content }}",
+        ),
+        ("src/pages/a.md", "a\n"),
+        ("src/pages/b.md", "---\nlang: en\n---\nb\n"),
+    ]);
+    assert_eq!(
+        read(&out.join("a.html")),
+        "Mon &quot;site&quot;|fr|ACME &lt;SAS&gt;|<p>a</p>\n"
+    );
+    assert_eq!(
+        read(&out.join("b.html")),
+        "Mon &quot;site&quot;|en|ACME &lt;SAS&gt;|<p>b</p>\n"
+    );
+}
+
+#[test]
+fn malformed_site_configuration_is_an_error() {
+    assert_eq!(
+        failure(&[
+            ("src/site.conf", "name: A\nsans deux-points\n"),
+            ("src/pages/a.md", "a")
+        ]),
+        "src/site.conf:2: expected `key: value`"
+    );
+}
+
+#[test]
+fn markdown_body_becomes_a_template_on_request() {
+    let out = built(&[
+        ("src/site.conf", "owner: ACME & Fils\n"),
+        ("src/layouts/default.html", "{{ content }}"),
+        (
+            "src/pages/a.md",
+            "---\ntemplate: true\n---\nÉdité par **{{ owner }}**, voir `\\{{ owner }}`.\n",
+        ),
+    ]);
+    assert_eq!(
+        read(&out.join("a.html")),
+        "<p>Édité par <strong>ACME &amp; Fils</strong>, voir <code>{{ owner }}</code>.</p>\n"
+    );
+    assert_eq!(
+        failure(&[
+            ("src/layouts/default.html", "{{ content }}"),
+            (
+                "src/pages/a.md",
+                "---\ntemplate: true\n---\n\nligne\n{{ inconnue }}\n"
+            ),
+        ]),
+        "src/pages/a.md:6: unknown variable `inconnue`"
+    );
+}
+
+#[test]
+fn site_url_gives_canonical_addresses_and_a_sitemap() {
+    let out = built(&[
+        ("src/site.conf", "url: https://example.org/\n"),
+        ("src/layouts/default.html", "{{ canonical }}"),
+        ("src/pages/index.md", "a"),
+        ("src/pages/guide/index.md", "b"),
+        ("src/pages/guide/a&b.md", "c"),
+        ("src/pages/404.html", "---\nsitemap: false\n---\nperdu"),
+    ]);
+    assert_eq!(read(&out.join("index.html")), "https://example.org/");
+    assert_eq!(
+        read(&out.join("guide/index.html")),
+        "https://example.org/guide/"
+    );
+    assert_eq!(
+        read(&out.join("guide/a&b.html")),
+        "https://example.org/guide/a&amp;b.html"
+    );
+    assert_eq!(
+        read(&out.join("sitemap.xml")),
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n\
+         <url><loc>https://example.org/guide/a&amp;b.html</loc></url>\n\
+         <url><loc>https://example.org/guide/</loc></url>\n\
+         <url><loc>https://example.org/</loc></url>\n</urlset>\n"
+    );
+}
+
+#[test]
+fn no_site_url_means_no_sitemap_and_no_canonical() {
+    let out = built(&[
+        ("src/layouts/default.html", "{{ content }}"),
+        ("src/pages/a.md", "a"),
+    ]);
+    assert!(!out.join("sitemap.xml").exists());
+    assert_eq!(
+        failure(&[
+            ("src/layouts/default.html", "{{ canonical }}"),
+            ("src/pages/a.md", "a")
+        ]),
+        "src/layouts/default.html:1: unknown variable `canonical` (page src/pages/a.md)"
+    );
+}
+
+#[test]
+fn a_hand_written_sitemap_is_kept() {
+    let out = built(&[
+        ("src/site.conf", "url: https://example.org\n"),
+        ("src/layouts/default.html", "{{ content }}"),
+        ("src/pages/a.md", "a"),
+        ("src/pages/sitemap.xml", "<mine/>"),
+    ]);
+    assert_eq!(read(&out.join("sitemap.xml")), "<mine/>");
+}
+
+#[test]
+fn well_known_directory_is_copied() {
+    let out = built(&[
+        ("src/layouts/default.html", "{{ content }}"),
+        ("src/pages/a.md", "a"),
+        (
+            "src/pages/.well-known/security.txt",
+            "Contact: mailto:a@example.org\n",
+        ),
+        ("src/pages/.well-known/.cache", "x"),
+    ]);
+    assert_eq!(
+        read(&out.join(".well-known/security.txt")),
+        "Contact: mailto:a@example.org\n"
+    );
+    assert!(!out.join(".well-known/.cache").exists());
+}

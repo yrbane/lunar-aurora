@@ -19,7 +19,7 @@ Le dossier `fonts/` doit rester à côté de `dist/`.
 Via CDN (pour le prototypage rapide), en épinglant une version :
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/dist/aurora.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/dist/aurora.min.css">
 ```
 
 ## Utilisation de base

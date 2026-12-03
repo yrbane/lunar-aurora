@@ -4,7 +4,11 @@
 //! <src>/pages/      pages `.md` et `.html` ; tout autre fichier est copié tel quel
 //! <src>/layouts/    gabarits (`default.html` par défaut)
 //! <src>/partials/   fragments inclus par `{{> nom }}`
+//! <src>/site.conf   variables communes à toutes les pages (`clé: valeur`)
 //! ```
+//!
+//! Si `site.conf` donne l'`url` du site, chaque page reçoit son adresse
+//! `canonical` et un `sitemap.xml` est écrit (`sitemap: false` en exclut une page).
 //!
 //! Une page peut commencer par un en-tête `clé: valeur` entre deux lignes `---`.
 //! `title` fixe le titre, `layout` choisit le gabarit (`none` pour s'en passer),
@@ -14,7 +18,8 @@
 //! variable échappée, `{{ content }}` le contenu de la page, `{{> nom }}` un
 //! fragment, `\{{` une double accolade littérale. Variables fournies : `title`,
 //! `content`, `url` (chemin de la page) et `root` (préfixe relatif vers la racine
-//! du site). Le corps d'une page Markdown n'est pas un gabarit.
+//! du site). Le corps d'une page Markdown n'est un gabarit que si son en-tête
+//! contient `template: true`.
 
 use std::collections::HashMap;
 use std::fmt;
@@ -24,6 +29,8 @@ use crate::markdown;
 
 const DEFAULT_LAYOUT: &str = "default";
 const NO_LAYOUT: &str = "none";
+const SITEMAP: &str = "sitemap.xml";
+const WELL_KNOWN: &str = ".well-known";
 
 /// Ce qu'une construction a produit.
 #[derive(Debug, PartialEq, Eq)]
@@ -82,7 +89,12 @@ pub fn build(src: &Path, out: &Path) -> Result<Report, SiteError> {
     collect(&pages_dir, &mut files)?;
     files.sort();
 
-    let site = Site { src };
+    let site = Site {
+        src,
+        config: configuration(&src.join("site.conf"))?,
+    };
+    // Adresses des pages à inscrire dans sitemap.xml.
+    let mut sitemap = Vec::new();
     let mut report = Report {
         pages: 0,
         copied: 0,
@@ -111,15 +123,72 @@ pub fn build(src: &Path, out: &Path) -> Result<Report, SiteError> {
             std::fs::create_dir_all(parent).map_err(|e| io_error(parent, e))?;
         }
         if is_page {
-            let html = site.page(source, &target, kind == Some("md"))?;
-            std::fs::write(&destination, html).map_err(|e| io_error(&destination, e))?;
+            let page = site.page(source, &target, kind == Some("md"))?;
+            std::fs::write(&destination, page.html).map_err(|e| io_error(&destination, e))?;
+            sitemap.extend(page.sitemap_entry);
             report.pages += 1;
         } else {
             std::fs::copy(source, &destination).map_err(|e| io_error(source, e))?;
             report.copied += 1;
         }
     }
+    // Un sitemap écrit à la main dans `pages/` garde la priorité.
+    if !sitemap.is_empty() && !produced.contains_key(Path::new(SITEMAP)) {
+        let mut xml = String::from(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+        );
+        for address in &sitemap {
+            xml.push_str("<url><loc>");
+            push_escaped(&mut xml, address);
+            xml.push_str("</loc></url>\n");
+        }
+        xml.push_str("</urlset>\n");
+        let destination = out.join(SITEMAP);
+        std::fs::write(&destination, xml).map_err(|e| io_error(&destination, e))?;
+    }
     Ok(report)
+}
+
+/// Variables de `site.conf` : une ligne `clé: valeur` par variable.
+fn configuration(file: &Path) -> Result<HashMap<String, String>, SiteError> {
+    let Ok(text) = std::fs::read_to_string(file) else {
+        return Ok(HashMap::new());
+    };
+    let mut config = HashMap::new();
+    for (index, line) in text.lines().enumerate() {
+        if let Some((key, value)) = pair(line, index + 1, file)? {
+            config.insert(key, value);
+        }
+    }
+    Ok(config)
+}
+
+/// Lit une ligne `clé: valeur` ; `None` pour une ligne vide ou un commentaire `#`.
+fn pair(line: &str, number: usize, file: &Path) -> Result<Option<(String, String)>, SiteError> {
+    let content = line.trim();
+    if content.is_empty() || content.starts_with('#') {
+        return Ok(None);
+    }
+    let (key, value) = content
+        .split_once(':')
+        .filter(|(key, _)| {
+            !key.is_empty()
+                && key
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+        })
+        .ok_or_else(|| {
+            SiteError(format!(
+                "{}:{number}: expected `key: value`",
+                file.display()
+            ))
+        })?;
+    let value = value.trim();
+    let unquoted = value
+        .strip_prefix('"')
+        .and_then(|v| v.strip_suffix('"'))
+        .unwrap_or(value);
+    Ok(Some((key.to_string(), unquoted.to_string())))
 }
 
 /// Chemin absolu et résolu, même si la fin du chemin n'existe pas encore.
@@ -145,13 +214,14 @@ fn absolute(path: &Path) -> PathBuf {
     }
 }
 
-/// Fichiers de `dir`, récursivement, sans les fichiers et dossiers cachés.
+/// Fichiers de `dir`, récursivement, sans les fichiers et dossiers cachés
+/// (`.well-known/` excepté : c'est un dossier que le site doit servir).
 fn collect(dir: &Path, files: &mut Vec<PathBuf>) -> Result<(), SiteError> {
     for entry in std::fs::read_dir(dir).map_err(|e| io_error(dir, e))? {
         let path = entry.map_err(|e| io_error(dir, e))?.path();
         let hidden = path
             .file_name()
-            .is_some_and(|name| name.to_string_lossy().starts_with('.'));
+            .is_some_and(|name| name != WELL_KNOWN && name.to_string_lossy().starts_with('.'));
         if hidden {
             continue;
         }
@@ -179,46 +249,49 @@ fn front_matter<'a>(text: &'a str, file: &Path) -> Result<FrontMatter<'a>, SiteE
     for (index, line) in lines.enumerate() {
         let number = index + 2;
         offset += line.len();
-        let content = line.trim();
-        if content == "---" {
+        if line.trim() == "---" {
             return Ok((pairs, &text[offset..], number + 1));
         }
-        if content.is_empty() || content.starts_with('#') {
-            continue;
-        }
-        let (key, value) = content
-            .split_once(':')
-            .filter(|(key, _)| {
-                !key.is_empty()
-                    && key
-                        .chars()
-                        .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-            })
-            .ok_or_else(|| at(number, "expected `key: value`"))?;
-        let value = value.trim();
-        let unquoted = value
-            .strip_prefix('"')
-            .and_then(|v| v.strip_suffix('"'))
-            .unwrap_or(value);
-        pairs.push((key.to_string(), unquoted.to_string()));
+        pairs.extend(pair(line, number, file)?);
     }
     Err(at(1, "front matter is not closed by `---`"))
 }
 
 struct Site<'a> {
     src: &'a Path,
+    /// Variables de `site.conf`, communes à toutes les pages.
+    config: HashMap<String, String>,
+}
+
+/// Page construite.
+struct Page {
+    html: String,
+    /// Adresse à inscrire dans sitemap.xml, si le site a une `url` et que la
+    /// page ne s'y oppose pas (`sitemap: false`).
+    sitemap_entry: Option<String>,
 }
 
 impl Site<'_> {
     /// HTML final d'une page.
-    fn page(&self, source: &Path, target: &Path, is_markdown: bool) -> Result<String, SiteError> {
+    fn page(&self, source: &Path, target: &Path, is_markdown: bool) -> Result<Page, SiteError> {
         let text = std::fs::read_to_string(source).map_err(|e| io_error(source, e))?;
         let (pairs, body, body_line) = front_matter(&text, source)?;
-        let mut vars: HashMap<String, String> = pairs.into_iter().collect();
+        // L'en-tête de la page l'emporte sur la configuration du site.
+        let mut vars = self.config.clone();
+        vars.extend(pairs);
 
         let depth = target.components().count().saturating_sub(1);
         vars.insert("root".to_string(), "../".repeat(depth));
-        vars.insert("url".to_string(), url_of(target));
+        let url = url_of(target);
+        let canonical = self.config.get("url").map(|base| {
+            let path = url.strip_suffix("index.html").unwrap_or(&url);
+            format!("{}/{path}", base.trim_end_matches('/'))
+        });
+        if let Some(canonical) = &canonical {
+            vars.insert("canonical".to_string(), canonical.clone());
+        }
+        let sitemap_entry = canonical.filter(|_| vars.get("sitemap").is_none_or(|v| v != "false"));
+        vars.insert("url".to_string(), url);
         let fallback_title = || {
             source
                 .file_stem()
@@ -241,6 +314,17 @@ impl Site<'_> {
         };
 
         let content = if is_markdown {
+            // `template: true` : les variables sont remplacées avant la conversion.
+            let rendered;
+            let body = if vars.get("template").is_some_and(|v| v == "true") {
+                let mut stack = Vec::new();
+                rendered = self
+                    .render(body, source, body_line, &vars, &mut stack)
+                    .map_err(with_page)?;
+                rendered.as_str()
+            } else {
+                body
+            };
             let html = rewrite_markdown_links(&markdown::to_html(body));
             if !vars.contains_key("title") {
                 let title = first_heading(&html).unwrap_or_else(fallback_title);
@@ -260,7 +344,10 @@ impl Site<'_> {
             .map_or(DEFAULT_LAYOUT, String::as_str)
             .to_string();
         if layout == NO_LAYOUT {
-            return Ok(content);
+            return Ok(Page {
+                html: content,
+                sitemap_entry,
+            });
         }
         let layouts = self.src.join("layouts");
         let layout_file = layouts.join(format!("{layout}.html"));
@@ -273,8 +360,13 @@ impl Site<'_> {
         })?;
         vars.insert("content".to_string(), content);
         let mut stack = Vec::new();
-        self.render(&template, &layout_file, 1, &vars, &mut stack)
-            .map_err(with_page)
+        let html = self
+            .render(&template, &layout_file, 1, &vars, &mut stack)
+            .map_err(with_page)?;
+        Ok(Page {
+            html,
+            sitemap_entry,
+        })
     }
 
     /// Remplace les `{{ … }}` de `text`. `stack` liste les fragments en cours
