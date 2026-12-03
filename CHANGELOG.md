@@ -6,6 +6,12 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.5.0 — 2026-12-03 · « Page 404 et JSON »
+
+### Ajouté
+- `aurora serve` répond aux adresses inconnues par la page `404.html` du dossier servi, avec le code 404, comme un hébergeur statique. Sans cette page, la réponse reste le texte `404 Not Found`.
+- Filtre `json` dans les gabarits : `{{ nom | json }}` échappe une variable pour une chaîne JSON placée dans un `<script>` (données structurées JSON-LD) ; `<`, `>` et `&` y sont écrits en `\uXXXX`. Un filtre inconnu est une erreur.
+
 ## 2.4.0 — 2026-12-03 · « Configuration du site »
 
 ### Ajouté
