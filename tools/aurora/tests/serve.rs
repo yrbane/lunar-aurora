@@ -218,3 +218,47 @@ fn foreign_or_missing_host_is_403() {
         assert_eq!(send(addr, request.as_bytes()).0, 200, "{host}");
     }
 }
+
+#[test]
+fn missing_file_without_a_404_page_gets_a_plain_text_answer() {
+    let (addr, _) = start();
+    let (status, head, body) = get(addr, "/nope.html");
+    assert_eq!(status, 404);
+    assert!(
+        head.contains("Content-Type: text/plain; charset=utf-8"),
+        "{head}"
+    );
+    assert_eq!(body, b"404 Not Found\n");
+}
+
+/// Comme un hébergeur statique : la page `404.html` du site répond aux adresses
+/// inconnues, avec le code 404.
+#[test]
+fn site_404_page_answers_unknown_addresses_with_status_404() {
+    let dir = fixture(
+        "serve",
+        &[
+            ("root/index.html", "<p>home</p>"),
+            ("root/404.html", "<h1>perdu</h1>"),
+        ],
+    );
+    let server = bind(&dir.join("root"), 0).unwrap();
+    let addr = server.local_addr();
+    std::thread::spawn(move || server.run());
+
+    for target in ["/nope.html", "/a/b/c", "/.env"] {
+        let (status, head, body) = get(addr, target);
+        assert_eq!(status, 404, "{target}");
+        assert!(
+            head.contains("Content-Type: text/html; charset=utf-8"),
+            "{head}"
+        );
+        assert_eq!(body, b"<h1>perdu</h1>", "{target}");
+    }
+    // Demandée par son adresse, c'est une page comme une autre.
+    assert_eq!(get(addr, "/404.html").0, 200);
+    assert_eq!(get(addr, "/").2, b"<p>home</p>");
+    // HEAD : même code, sans corps.
+    let (status, _, body) = send(addr, b"HEAD /nope HTTP/1.1\r\nHost: localhost\r\n\r\n");
+    assert_eq!((status, body.is_empty()), (404, true));
+}

@@ -6,6 +6,12 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.5.0 — 2026-12-03 · "404 page and JSON"
+
+### Added
+- `aurora serve` answers unknown addresses with the `404.html` page of the served directory, with status 404, like a static host. Without that page, the answer is still the `404 Not Found` text.
+- `json` filter in templates: `{{ name | json }}` escapes a variable for a JSON string inside a `<script>` (JSON-LD structured data); `<`, `>` and `&` are written as `\uXXXX`. An unknown filter is an error.
+
 ## 2.4.0 — 2026-12-03 · "Site configuration"
 
 ### Added

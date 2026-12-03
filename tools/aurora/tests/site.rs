@@ -478,3 +478,41 @@ fn well_known_directory_is_copied() {
     );
     assert!(!out.join(".well-known/.cache").exists());
 }
+
+#[test]
+fn json_filter_escapes_a_value_for_a_json_string_inside_a_script() {
+    let out = built(&[
+        ("src/site.conf", "name: A \"b\" </script> & c\\d é\n"),
+        (
+            "src/layouts/default.html",
+            "<script type=\"application/ld+json\">{\"name\": \"{{ name | json }}\"}</script>{{name|json}}",
+        ),
+        ("src/pages/a.md", "a"),
+    ]);
+    let expected = "A \\\"b\\\" \\u003c/script\\u003e \\u0026 c\\\\d é";
+    assert_eq!(
+        read(&out.join("a.html")),
+        format!(
+            "<script type=\"application/ld+json\">{{\"name\": \"{expected}\"}}</script>{expected}"
+        )
+    );
+}
+
+#[test]
+fn unknown_filter_and_unknown_filtered_variable_are_errors() {
+    assert_eq!(
+        failure(&[
+            ("src/site.conf", "name: A\n"),
+            ("src/layouts/default.html", "{{ name | upper }}"),
+            ("src/pages/a.md", "a"),
+        ]),
+        "src/layouts/default.html:1: unknown filter `upper` (page src/pages/a.md)"
+    );
+    assert_eq!(
+        failure(&[
+            ("src/layouts/default.html", "{{ absent | json }}"),
+            ("src/pages/a.md", "a"),
+        ]),
+        "src/layouts/default.html:1: unknown variable `absent` (page src/pages/a.md)"
+    );
+}

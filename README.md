@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.5.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.5.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.4.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.5.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -165,6 +165,8 @@ dont les blocs ne sont pas fermés, et n'écrase jamais un fichier source.
 
 `aurora serve` est un serveur de développement : il n'écoute que sur `127.0.0.1`, ne sert aucun
 fichier caché (`.git`, `.env`) et rejette les requêtes dont l'en-tête `Host` n'est pas local.
+Si le dossier servi contient une page `404.html`, elle répond aux adresses inconnues, avec le
+code 404, comme chez un hébergeur statique.
 
 ### Générateur de site
 
@@ -190,6 +192,8 @@ cargo run -p aurora -- serve .          # puis http://127.0.0.1:3001/site/
   `{{ content }}` le contenu de la page, `{{> nom }}` le fragment `partials/nom.html`, `\{{` une
   double accolade littérale. Variables fournies : `title`, `content`, `url`, et `root`, le préfixe
   relatif vers la racine du site (`href="{{ root }}css/site.css"`).
+- `{{ nom | json }}` échappe la variable pour une chaîne JSON placée dans un `<script>` (données
+  structurées JSON-LD) : `"name": "{{ name | json }}"`.
 - `site.conf` centralise ce qui décrit le site (nom, langue, éditeur…) : chaque ligne `clé: valeur`
   devient une variable, que l'en-tête d'une page peut redéfinir.
 - Si `site.conf` contient `url: https://exemple.org`, chaque page reçoit la variable `canonical`

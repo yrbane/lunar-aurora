@@ -9,6 +9,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
+/// Page servie, avec le code 404, aux adresses inconnues.
+const NOT_FOUND_PAGE: &str = "/404.html";
 const MAX_REQUEST_LINE: usize = 8192;
 const MAX_HEAD: usize = 64 * 1024;
 const READ_TIMEOUT: Duration = Duration::from_secs(5);
@@ -238,16 +240,20 @@ fn handle(mut stream: TcpStream, root: &Path) -> std::io::Result<()> {
     if method != "GET" && method != "HEAD" {
         return Response::error(405, "Method Not Allowed").write_to(&mut stream, true);
     }
-    let file = resolve(root, target).and_then(|path| {
+    let file = |path: PathBuf, status, reason| {
         let body = std::fs::read(&path).ok()?;
         Some(Response {
-            status: 200,
-            reason: "OK",
+            status,
+            reason,
             content_type: mime_type(&path),
             body,
             allow: false,
         })
-    });
-    let response = file.unwrap_or_else(|| Response::error(404, "Not Found"));
+    };
+    let response = resolve(root, target)
+        .and_then(|path| file(path, 200, "OK"))
+        // Comme un hébergeur statique : la page 404 du site, si elle existe.
+        .or_else(|| resolve(root, NOT_FOUND_PAGE).and_then(|path| file(path, 404, "Not Found")))
+        .unwrap_or_else(|| Response::error(404, "Not Found"));
     response.write_to(&mut stream, method == "GET")
 }

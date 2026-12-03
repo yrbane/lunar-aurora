@@ -418,13 +418,19 @@ impl Site<'_> {
                 // Le saut de ligne final du fichier n'appartient pas au fragment.
                 out.push_str(rendered.strip_suffix('\n').unwrap_or(&rendered));
             } else {
+                // `{{ nom | filtre }}` : le filtre choisit l'échappement.
+                let (name, filter) = match tag.split_once('|') {
+                    Some((name, filter)) => (name.trim(), Some(filter.trim())),
+                    None => (tag, None),
+                };
                 let value = vars
-                    .get(tag)
-                    .ok_or_else(|| error(format!("unknown variable `{tag}`")))?;
-                if tag == "content" {
-                    out.push_str(value);
-                } else {
-                    push_escaped(&mut out, value);
+                    .get(name)
+                    .ok_or_else(|| error(format!("unknown variable `{name}`")))?;
+                match filter {
+                    Some("json") => push_json_escaped(&mut out, value),
+                    Some(other) => return Err(error(format!("unknown filter `{other}`"))),
+                    None if name == "content" => out.push_str(value),
+                    None => push_escaped(&mut out, value),
                 }
             }
             consumed += open + close + 2;
@@ -442,6 +448,20 @@ fn push_escaped(out: &mut String, value: &str) {
             '>' => out.push_str("&gt;"),
             '&' => out.push_str("&amp;"),
             '"' => out.push_str("&quot;"),
+            _ => out.push(c),
+        }
+    }
+}
+
+/// Échappe `value` pour une chaîne JSON placée dans un `<script>` : `<`, `>` et
+/// `&` sont écrits en `\uXXXX`, pour qu'aucune valeur ne puisse fermer la balise.
+fn push_json_escaped(out: &mut String, value: &str) {
+    for c in value.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '<' | '>' | '&' => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
             _ => out.push(c),
         }
     }
