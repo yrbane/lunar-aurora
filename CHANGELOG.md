@@ -6,6 +6,19 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.7.0 — 2026-12-03 · « Contrastes »
+
+### Corrigé
+- Contraste de la couleur primaire en thème clair : sa clarté passe de 62 % à 55 %. Un lien ou du code en couleur primaire atteignait 4,1 pour 1 sur fond blanc ; il atteint maintenant 5,2 pour 1 (minimum AA : 4,5).
+- Texte des boutons, du badge plein et de la page courante de la pagination : il était blanc quel que soit le fond, soit 3,2 pour 1 sur la couleur primaire en thème sombre, et moins de 3 pour 1 sur les boutons `secondary` et `success`.
+
+### Modifié
+- `--la-text-on-primary` n'est plus un blanc fixe : il vaut blanc ou noir selon la luminance de `--la-primary`, donc aussi pour une couleur primaire redéfinie par un thème.
+- Le texte d'un bouton `.la-btn` plein est calculé de la même façon à partir de son fond réel, survol et variantes compris. **Changement visible** : en thème sombre le bouton primaire porte un texte noir, comme les boutons `secondary`, `success`, `accent` et `warning` dans les deux thèmes.
+
+### Ajouté
+- Test de bout en bout `e2e_contrast` : mesure dans Chromium le contraste des liens, du code, des boutons, du badge plein et de la pagination, en clair et en sombre.
+
 ## 2.6.0 — 2026-12-03 · « Adresse du site »
 
 ### Ajouté

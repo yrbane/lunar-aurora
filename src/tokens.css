@@ -89,7 +89,7 @@
     --la-lightness-base: 50%;
 
     /* Generated Colors (computed from hues) */
-    --la-primary: light-dark(oklch(62% 0.25 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
+    --la-primary: light-dark(oklch(55% 0.25 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
     --la-primary-light: oklch(75% 0.2 var(--la-hue-primary));
     --la-primary-dark: oklch(45% 0.25 var(--la-hue-primary));
     --la-primary-subtle: light-dark(oklch(95% 0.05 var(--la-hue-primary)), oklch(22% 0.08 var(--la-hue-primary)));
@@ -126,7 +126,10 @@
     --la-text-muted: oklch(55% 0.01 var(--la-hue-primary));
     --la-text-disabled: light-dark(oklch(70% 0.005 var(--la-hue-primary)), oklch(40% 0.005 var(--la-hue-primary)));
     --la-text-inverse: oklch(98% 0 0);
-    --la-text-on-primary: oklch(100% 0 0);
+    /* Blanc ou noir selon la luminance de la couleur primaire : en dessous de 0,179 le
+       blanc contraste le mieux, au-dessus le noir. Le rapport atteint ainsi toujours
+       4,5 pour 1 (WCAG AA), quels que soient le thème et la teinte. */
+    --la-text-on-primary: color(from var(--la-primary) xyz-d65 clamp(0, (0.179 - y) * 950.5, 0.9505) clamp(0, (0.179 - y) * 1000, 1) clamp(0, (0.179 - y) * 1089, 1.089));
 
     /* ─────────────────────────────────────────────────────────────────────────
        BORDER COLORS

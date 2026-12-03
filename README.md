@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.6.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.6.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.7.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.7.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.6.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.7.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -157,6 +157,7 @@ Comparer le rendu des sources et du bundle par captures d'écran (Chromium requi
 
 ```bash
 cargo test -p aurora --test e2e_screenshots -- --ignored
+cargo test -p aurora --test e2e_contrast -- --ignored      # contrastes AA, clair et sombre
 ```
 
 `aurora css` résout les `@import` (layers, `supports()`, requêtes média) et retire espaces et

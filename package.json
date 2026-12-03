@@ -1,6 +1,6 @@
 {
   "name": "lunar-aurora",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "A native-first CSS framework: OKLCH, light-dark(), CSS nesting, container queries, 30 themes, embedded fonts. No dependency.",
   "main": "src/aurora.css",
   "style": "src/aurora.css",
