@@ -1,0 +1,37 @@
+/**
+ * Lunar Aurora — Infobulle en CSS seul (attribut data-tooltip)
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOOLTIP (CSS-only)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-tooltip] {
+    position: relative;
+
+    &::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-4px);
+        padding: var(--la-space-2) var(--la-space-3);
+        background: var(--la-text);
+        color: var(--la-surface-0);
+        font-size: var(--la-text-xs);
+        font-weight: var(--la-weight-medium);
+        white-space: nowrap;
+        border-radius: var(--la-radius-sm);
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--la-transition-fast);
+        z-index: var(--la-z-tooltip);
+        pointer-events: none;
+    }
+
+    &:hover::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(-8px);
+    }
+}

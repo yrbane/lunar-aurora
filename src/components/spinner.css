@@ -1,0 +1,27 @@
+/**
+ * Lunar Aurora — Indicateur de chargement
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SPINNER / LOADER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-spinner {
+    --_size: 24px;
+    --_border: 3px;
+
+    width: var(--_size);
+    height: var(--_size);
+    border: var(--_border) solid var(--la-border);
+    border-top-color: var(--la-primary);
+    border-radius: var(--la-radius-full);
+    animation: la-spin 0.8s linear infinite;
+
+    &.sm { --_size: 16px; --_border: 2px; }
+    &.lg { --_size: 32px; --_border: 4px; }
+    &.xl { --_size: 48px; --_border: 5px; }
+}
+
+@keyframes la-spin {
+    to { transform: rotate(360deg); }
+}

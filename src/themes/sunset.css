@@ -1,0 +1,21 @@
+/**
+ * Lunar Aurora — Thème sunset
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SUNSET - Warm Orange/Pink
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="sunset"] {
+    --la-hue-primary: 25;
+    --la-hue-secondary: 340;
+    --la-hue-accent: 50;
+
+    --la-primary: oklch(65% 0.2 var(--la-hue-primary));
+    --la-primary-light: oklch(78% 0.16 var(--la-hue-primary));
+    --la-primary-dark: oklch(52% 0.22 var(--la-hue-primary));
+    --la-secondary: oklch(60% 0.22 var(--la-hue-secondary));
+    --la-accent: oklch(80% 0.18 var(--la-hue-accent));
+
+    --la-gradient-primary: linear-gradient(135deg, var(--la-primary) 0%, var(--la-secondary) 100%);
+    --la-gradient-hero: linear-gradient(135deg, oklch(25% 0.15 var(--la-hue-primary)) 0%, oklch(22% 0.18 var(--la-hue-secondary)) 50%, oklch(28% 0.12 var(--la-hue-primary)) 100%);
+}

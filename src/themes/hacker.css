@@ -1,0 +1,80 @@
+/**
+ * Lunar Aurora — Thème hacker / hacker-light
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HACKER - Matrix Terminal
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="hacker"],
+[data-theme="hacker-light"] {
+    --la-hue-primary: 120;
+    --la-hue-secondary: 120;
+    --la-hue-accent: 0;
+    --la-radius-factor: 0;
+
+    --la-icon-logo: 'security';
+    --la-font-sans: 'Share Tech Mono', 'JetBrains Mono', monospace;
+    --la-font-display: 'Share Tech Mono', 'Courier New', monospace;
+    --la-font-body: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+[data-theme="hacker"] {
+    color-scheme: dark;
+
+    --la-primary: oklch(65% 0.3 var(--la-hue-primary));
+    --la-primary-light: oklch(80% 0.25 var(--la-hue-primary));
+    --la-primary-dark: oklch(50% 0.32 var(--la-hue-primary));
+    --la-secondary: oklch(55% 0.25 var(--la-hue-secondary));
+    --la-accent: oklch(60% 0.28 var(--la-hue-accent));
+
+    --la-surface-0: oklch(3% 0.01 var(--la-hue-primary));
+    --la-surface-1: oklch(6% 0.015 var(--la-hue-primary));
+    --la-surface-2: oklch(9% 0.02 var(--la-hue-primary));
+    --la-surface-3: oklch(12% 0.025 var(--la-hue-primary));
+
+    --la-text: oklch(75% 0.25 var(--la-hue-primary));
+    --la-text-secondary: oklch(60% 0.2 var(--la-hue-primary));
+    --la-text-muted: oklch(45% 0.15 var(--la-hue-primary));
+
+    --la-border: oklch(20% 0.08 var(--la-hue-primary));
+    --la-border-strong: oklch(35% 0.12 var(--la-hue-primary));
+
+    /* Code - Matrix */
+    --la-code-bg: oklch(2% 0.02 var(--la-hue-primary));
+    --la-code-text: oklch(70% 0.28 var(--la-hue-primary));
+    --la-code-lang: oklch(75% 0.3 var(--la-hue-primary));
+    --la-code-lang-glow: oklch(65% 0.3 var(--la-hue-primary) / 90%);
+    --la-code-border: oklch(18% 0.1 var(--la-hue-primary));
+    --la-code-line-number: oklch(40% 0.15 var(--la-hue-primary));
+    --la-syntax-keyword: oklch(72% 0.28 var(--la-hue-primary));
+    --la-syntax-string: oklch(65% 0.25 var(--la-hue-primary));
+    --la-syntax-function: oklch(78% 0.3 var(--la-hue-primary));
+    --la-syntax-comment: oklch(45% 0.12 var(--la-hue-primary));
+    --la-syntax-operator: oklch(60% 0.28 var(--la-hue-accent));
+
+    --la-gradient-primary: linear-gradient(180deg, oklch(65% 0.3 120) 0%, oklch(45% 0.25 120) 100%);
+    --la-gradient-hero: linear-gradient(180deg, oklch(3% 0.02 120) 0%, oklch(5% 0.03 120) 50%, oklch(3% 0.02 120) 100%);
+    --la-shadow-glow: 0 0 5px oklch(65% 0.3 120), 0 0 20px oklch(65% 0.3 120 / 50%), 0 0 40px oklch(65% 0.3 120 / 25%);
+}
+
+[data-theme="hacker-light"] {
+    --la-primary: oklch(45% 0.25 var(--la-hue-primary));
+    --la-primary-light: oklch(60% 0.2 var(--la-hue-primary));
+    --la-primary-dark: oklch(30% 0.28 var(--la-hue-primary));
+    --la-secondary: oklch(40% 0.22 var(--la-hue-secondary));
+    --la-accent: oklch(50% 0.25 var(--la-hue-accent));
+
+    --la-surface-0: oklch(98% 0.005 var(--la-hue-primary));
+    --la-surface-1: oklch(95% 0.01 var(--la-hue-primary));
+    --la-surface-2: oklch(92% 0.015 var(--la-hue-primary));
+    --la-surface-3: oklch(88% 0.02 var(--la-hue-primary));
+
+    --la-text: oklch(20% 0.1 var(--la-hue-primary));
+    --la-text-secondary: oklch(35% 0.08 var(--la-hue-primary));
+    --la-text-muted: oklch(50% 0.05 var(--la-hue-primary));
+
+    --la-border: oklch(85% 0.04 var(--la-hue-primary));
+    --la-border-strong: oklch(70% 0.06 var(--la-hue-primary));
+
+    --la-gradient-hero: linear-gradient(180deg, oklch(25% 0.12 120) 0%, oklch(20% 0.1 120) 100%);
+}

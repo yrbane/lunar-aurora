@@ -1,0 +1,56 @@
+/**
+ * Lunar Aurora — Thème mono / mono-dark
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MONO - Pure Black & White
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="mono"] {
+    --la-hue-primary: 0;
+    --la-hue-secondary: 0;
+    --la-hue-accent: 0;
+
+    --la-primary: oklch(50% 0 0);
+    --la-primary-light: oklch(70% 0 0);
+    --la-primary-dark: oklch(30% 0 0);
+    --la-secondary: oklch(60% 0 0);
+    --la-accent: oklch(40% 0 0);
+
+    --la-text: oklch(15% 0 0);
+    --la-text-secondary: oklch(35% 0 0);
+    --la-text-muted: oklch(55% 0 0);
+
+    --la-surface-0: oklch(100% 0 0);
+    --la-surface-1: oklch(97% 0 0);
+    --la-surface-2: oklch(94% 0 0);
+    --la-surface-3: oklch(91% 0 0);
+
+    --la-border: oklch(85% 0 0);
+    --la-border-strong: oklch(70% 0 0);
+
+    --la-gradient-primary: linear-gradient(135deg, oklch(30% 0 0) 0%, oklch(60% 0 0) 100%);
+    --la-gradient-hero: linear-gradient(135deg, oklch(15% 0 0) 0%, oklch(25% 0 0) 50%, oklch(20% 0 0) 100%);
+}
+
+[data-theme="mono-dark"] {
+    color-scheme: dark;
+    --la-hue-primary: 0;
+    --la-hue-secondary: 0;
+    --la-hue-accent: 0;
+
+    --la-primary: oklch(70% 0 0);
+    --la-primary-light: oklch(85% 0 0);
+    --la-primary-dark: oklch(55% 0 0);
+
+    --la-text: oklch(95% 0 0);
+    --la-text-secondary: oklch(75% 0 0);
+    --la-text-muted: oklch(55% 0 0);
+
+    --la-surface-0: oklch(10% 0 0);
+    --la-surface-1: oklch(14% 0 0);
+    --la-surface-2: oklch(18% 0 0);
+    --la-surface-3: oklch(22% 0 0);
+
+    --la-border: oklch(25% 0 0);
+    --la-border-strong: oklch(35% 0 0);
+}

@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.1.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.1.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.1.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.2.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -94,6 +94,36 @@ le module optionnel :
 ```
 
 Licences et provenance : [`fonts/README.md`](fonts/README.md).
+
+### À la carte
+
+`aurora.css` embarque tout. Pour un site, écrivez plutôt votre propre entrée avec les seules
+briques utilisées : chaque thème (`src/themes/`) et chaque composant (`src/components/`) est un
+fichier indépendant.
+
+```css
+/* site.css */
+@layer reset, tokens, themes, typography, layout, components, utilities;
+
+@import url('vendor/lunar-aurora/src/tokens.css') layer(tokens);
+@import url('vendor/lunar-aurora/src/themes/base.css') layer(themes);        /* clair + sombre */
+@import url('vendor/lunar-aurora/src/themes/ocean.css') layer(themes);       /* un thème en plus */
+@import url('vendor/lunar-aurora/src/themes/preferences.css') layer(themes); /* contraste, mouvement */
+@import url('vendor/lunar-aurora/src/reset.css') layer(reset);
+@import url('vendor/lunar-aurora/src/typography.css') layer(typography);
+@import url('vendor/lunar-aurora/src/fonts.css') layer(typography);
+@import url('vendor/lunar-aurora/src/layout.css') layer(layout);
+@import url('vendor/lunar-aurora/src/components/button.css') layer(components);
+@import url('vendor/lunar-aurora/src/components/card.css') layer(components);
+```
+
+```bash
+aurora css site.css -o public/site.min.css
+```
+
+Tokens, thème de base, reset et boutons pèsent moins du quart du bundle complet. Dans `themes/`,
+gardez `base.css` en premier et `preferences.css` en dernier. Les `url()` des polices ne sont pas
+réécrites : placez la sortie de façon que `../fonts/` pointe vers le dossier `fonts/`.
 
 ## 🛠️ Développement
 

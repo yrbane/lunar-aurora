@@ -1,0 +1,39 @@
+/**
+ * Lunar Aurora — Séparateurs
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DIVIDER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-divider {
+    border: none;
+    border-block-start: 1px solid var(--la-border);
+    margin-block: var(--la-space-6);
+
+    &.subtle {
+        border-color: var(--la-border-subtle);
+    }
+
+    &.strong {
+        border-color: var(--la-border-strong);
+    }
+
+    /* With text */
+    &.with-text {
+        display: flex;
+        align-items: center;
+        gap: var(--la-space-4);
+        border: none;
+        color: var(--la-text-muted);
+        font-size: var(--la-text-sm);
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--la-border);
+        }
+    }
+}

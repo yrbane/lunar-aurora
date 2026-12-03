@@ -1,0 +1,72 @@
+/**
+ * Lunar Aurora — Thème win95 / win95-dark
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   WIN95 - Windows 95 Classic
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="win95"],
+[data-theme="win95-dark"] {
+    --la-hue-primary: 210;
+    --la-hue-secondary: 0;
+    --la-hue-accent: 120;
+    --la-radius-factor: 0;
+
+    --la-icon-logo: 'desktop_windows';
+    --la-font-sans: 'Segoe UI', 'MS Sans Serif', Tahoma, sans-serif;
+    --la-font-display: 'Segoe UI', 'MS Sans Serif', Tahoma, sans-serif;
+    --la-font-body: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+}
+
+[data-theme="win95"] {
+    --la-primary: oklch(45% 0.15 var(--la-hue-primary));
+    --la-primary-light: oklch(55% 0.12 var(--la-hue-primary));
+    --la-primary-dark: oklch(30% 0.18 var(--la-hue-primary));
+    --la-secondary: oklch(75% 0.01 0);
+    --la-accent: oklch(50% 0.15 var(--la-hue-accent));
+
+    --la-surface-0: oklch(85% 0.005 0);
+    --la-surface-1: oklch(80% 0.005 0);
+    --la-surface-2: oklch(75% 0.005 0);
+    --la-surface-3: oklch(70% 0.005 0);
+
+    --la-text: oklch(10% 0 0);
+    --la-text-secondary: oklch(30% 0 0);
+    --la-text-muted: oklch(50% 0 0);
+
+    --la-border: oklch(55% 0.01 0);
+    --la-border-strong: oklch(35% 0.01 0);
+
+    --la-gradient-primary: linear-gradient(180deg, oklch(45% 0.15 210) 0%, oklch(30% 0.18 210) 100%);
+    --la-gradient-hero: linear-gradient(90deg, oklch(35% 0.15 210) 0%, oklch(55% 0.12 200) 100%);
+
+    /* 3D bevel */
+    --la-shadow-sm: inset -1px -1px 0 oklch(40% 0 0), inset 1px 1px 0 oklch(100% 0 0);
+    --la-shadow-md: inset -2px -2px 0 oklch(40% 0 0), inset 2px 2px 0 oklch(100% 0 0);
+}
+
+[data-theme="win95-dark"] {
+    color-scheme: dark;
+
+    --la-primary: oklch(55% 0.18 var(--la-hue-primary));
+    --la-primary-light: oklch(65% 0.15 var(--la-hue-primary));
+    --la-secondary: oklch(50% 0.01 0);
+    --la-accent: oklch(55% 0.18 var(--la-hue-accent));
+
+    --la-surface-0: oklch(20% 0.005 0);
+    --la-surface-1: oklch(25% 0.005 0);
+    --la-surface-2: oklch(30% 0.005 0);
+    --la-surface-3: oklch(35% 0.005 0);
+
+    --la-text: oklch(90% 0 0);
+    --la-text-secondary: oklch(75% 0 0);
+    --la-text-muted: oklch(55% 0 0);
+
+    --la-border: oklch(45% 0.01 0);
+    --la-border-strong: oklch(60% 0.01 0);
+
+    --la-gradient-hero: linear-gradient(90deg, oklch(25% 0.12 210) 0%, oklch(40% 0.1 200) 100%);
+
+    --la-shadow-sm: inset -1px -1px 0 oklch(15% 0 0), inset 1px 1px 0 oklch(50% 0 0);
+    --la-shadow-md: inset -2px -2px 0 oklch(15% 0 0), inset 2px 2px 0 oklch(50% 0 0);
+}

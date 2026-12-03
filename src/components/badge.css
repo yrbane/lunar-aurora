@@ -1,0 +1,111 @@
+/**
+ * Lunar Aurora — Badges et étiquettes
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BADGES & TAGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--la-space-1);
+    padding: var(--la-space-1) var(--la-space-2-5);
+    background: var(--la-primary-subtle);
+    color: var(--la-primary);
+    font-size: 0.75rem;
+    font-weight: var(--la-weight-semibold);
+    line-height: 1;
+    border-radius: var(--la-radius-full);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all var(--la-transition-fast);
+    border: 1px solid transparent;
+
+    /* As link */
+    &:is(a):hover {
+        background: oklch(from var(--la-primary) 90% 0.08 h);
+        transform: translateY(-1px);
+    }
+
+    /* Variants */
+    &.secondary {
+        background: oklch(from var(--la-secondary) 95% 0.05 h);
+        color: var(--la-secondary);
+    }
+
+    &.success {
+        background: oklch(from var(--la-success) 95% 0.05 h);
+        color: var(--la-success);
+    }
+
+    &.warning {
+        background: oklch(from var(--la-warning) 95% 0.05 h);
+        color: oklch(from var(--la-warning) 40% 0.15 h);
+    }
+
+    &.error {
+        background: oklch(from var(--la-error) 95% 0.05 h);
+        color: var(--la-error);
+    }
+
+    &.muted {
+        background: var(--la-surface-2);
+        color: var(--la-text-muted);
+    }
+
+    /* Solid variant */
+    &.solid {
+        background: var(--la-primary);
+        color: var(--la-text-on-primary);
+
+        &.secondary { background: var(--la-secondary); }
+        &.success { background: var(--la-success); }
+        &.warning { background: var(--la-warning); color: var(--la-text); }
+        &.error { background: var(--la-error); }
+    }
+
+    /* Outline variant */
+    &.outline {
+        background: transparent;
+        border-color: currentColor;
+        /* Color inherited from base class variant */
+    }
+
+    /* Sizes */
+    &.sm {
+        padding: 2px var(--la-space-1-5);
+        font-size: 0.625rem;
+        height: 1.25em;
+    }
+
+    &.lg {
+        padding: var(--la-space-1) var(--la-space-3);
+        font-size: 0.875rem;
+        height: 1.75em;
+    }
+}
+
+.la-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--la-space-1);
+    padding: var(--la-space-2) var(--la-space-4);
+    background: var(--la-primary-subtle);
+    color: var(--la-primary);
+    font-size: var(--la-text-sm);
+    font-weight: var(--la-weight-medium);
+    border-radius: var(--la-radius-full);
+    text-decoration: none;
+    transition: all var(--la-transition-fast);
+
+    &:is(a):hover {
+        background: oklch(from var(--la-primary) 88% 0.1 h);
+        transform: translateY(-1px);
+    }
+
+    & .la-icon {
+        font-size: 1em;
+    }
+}

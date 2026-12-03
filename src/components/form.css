@@ -1,0 +1,163 @@
+/**
+ * Lunar Aurora — Formulaires
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORMS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.la-input,
+.la-select,
+.la-textarea {
+    display: block;
+    width: 100%;
+    padding: var(--la-space-3) var(--la-space-4);
+    background: var(--la-surface-0);
+    color: var(--la-text);
+    border: 1px solid var(--la-border);
+    border-radius: var(--la-radius-md);
+    font-family: inherit;
+    font-size: var(--la-text-base);
+    line-height: 1.5;
+    transition:
+        border-color var(--la-transition-fast),
+        box-shadow var(--la-transition-fast),
+        background var(--la-transition-fast);
+
+    &::placeholder {
+        color: var(--la-text-muted);
+    }
+
+    &:hover:not(:disabled) {
+        border-color: var(--la-border-strong);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--la-primary);
+        box-shadow: 0 0 0 3px oklch(from var(--la-primary) l c h / 20%);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: var(--la-surface-2);
+    }
+
+    /* Error state */
+    &[aria-invalid="true"],
+    &.error {
+        border-color: var(--la-error);
+
+        &:focus {
+            box-shadow: 0 0 0 3px oklch(from var(--la-error) l c h / 20%);
+        }
+    }
+
+    /* Success state */
+    &.success {
+        border-color: var(--la-success);
+
+        &:focus {
+            box-shadow: 0 0 0 3px oklch(from var(--la-success) l c h / 20%);
+        }
+    }
+
+    /* Sizes */
+    &.sm {
+        padding: var(--la-space-2) var(--la-space-3);
+        font-size: var(--la-text-sm);
+    }
+
+    &.lg {
+        padding: var(--la-space-4) var(--la-space-5);
+        font-size: var(--la-text-lg);
+    }
+}
+
+.la-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.la-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--la-space-3) center;
+    background-size: 1em;
+    padding-inline-end: var(--la-space-10);
+}
+
+/* Label */
+.la-label {
+    display: block;
+    margin-block-end: var(--la-space-2);
+    font-size: var(--la-text-sm);
+    font-weight: var(--la-weight-medium);
+    color: var(--la-text);
+
+    & .required {
+        color: var(--la-error);
+        margin-inline-start: var(--la-space-1);
+    }
+}
+
+/* Help text */
+.la-help {
+    margin-block-start: var(--la-space-2);
+    font-size: var(--la-text-sm);
+    color: var(--la-text-muted);
+
+    &.error {
+        color: var(--la-error);
+    }
+}
+
+/* Form group */
+.la-form-group {
+    margin-block-end: var(--la-space-6);
+}
+
+/* Checkbox & Radio */
+.la-checkbox,
+.la-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--la-space-2);
+    cursor: pointer;
+
+    & input {
+        appearance: none;
+        width: 1.25em;
+        height: 1.25em;
+        background: var(--la-surface-0);
+        border: 2px solid var(--la-border-strong);
+        border-radius: var(--la-radius-sm);
+        cursor: pointer;
+        transition: all var(--la-transition-fast);
+
+        &:checked {
+            background: var(--la-primary);
+            border-color: var(--la-primary);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 0.75em;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--la-primary);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.la-radio input {
+    border-radius: var(--la-radius-full);
+
+    &:checked {
+        background-image: none;
+        background: radial-gradient(circle, white 35%, var(--la-primary) 35%);
+    }
+}

@@ -6,6 +6,22 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.2.0 — 2026-12-03 · « À la carte »
+
+### Ajouté
+- Un fichier par thème dans `src/themes/` : `base.css` (clair, sombre, préférence du système), 17 familles de thèmes, `preferences.css` (contraste, mouvement réduit).
+- Un fichier par composant dans `src/components/` : boutons, badges, formulaires, alertes, avatars, indicateur de chargement, séparateurs, squelettes, infobulle par attribut, sélecteur de thème et bascule clair / sombre rejoignent les composants déjà isolés.
+- README : composer sa propre entrée avec les seules briques utilisées.
+- Tests : chaque index importe tous les modules de son dossier et rien d'autre, chaque module se compile seul, une entrée à la carte pèse moins du quart du bundle complet.
+
+### Modifié
+- `src/themes.css` et `src/components.css` deviennent des index qui importent leurs modules ; `aurora.css` n'importe plus que ces index. L'ordre des règles est inchangé.
+- `dist/aurora.min.css` perd 228 octets : les composants partagent un seul bloc `@layer components` au lieu de treize. Les règles sont identiques, dans le même ordre.
+- `src/modal.css` devient `src/components/modal.css`.
+
+### Supprimé
+- `src/themes/_dark-vars.css`, qui n'était importé nulle part.
+
 ## 2.1.0 — 2026-12-03 · « Polices embarquées »
 
 ### Ajouté

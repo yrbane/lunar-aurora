@@ -1,0 +1,64 @@
+/**
+ * Lunar Aurora — Thème eco / eco-dark
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ECO - Nature/Sustainable
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-theme="eco"],
+[data-theme="eco-dark"] {
+    --la-hue-primary: 130;
+    --la-hue-secondary: 90;
+    --la-hue-accent: 45;
+    --la-radius-factor: 1.5;
+
+    --la-icon-logo: 'eco';
+    --la-font-sans: 'Poppins', 'Quicksand', sans-serif;
+    --la-font-display: 'Quicksand', 'Poppins', sans-serif;
+}
+
+[data-theme="eco"] {
+    --la-primary: oklch(55% 0.15 var(--la-hue-primary));
+    --la-primary-light: oklch(70% 0.12 var(--la-hue-primary));
+    --la-primary-dark: oklch(40% 0.18 var(--la-hue-primary));
+    --la-secondary: oklch(65% 0.18 var(--la-hue-secondary));
+    --la-accent: oklch(70% 0.1 var(--la-hue-accent));
+
+    --la-surface-0: oklch(98% 0.01 var(--la-hue-primary));
+    --la-surface-1: oklch(96% 0.015 var(--la-hue-primary));
+    --la-surface-2: oklch(93% 0.02 var(--la-hue-secondary));
+    --la-surface-3: oklch(90% 0.025 var(--la-hue-primary));
+
+    --la-text: oklch(25% 0.03 var(--la-hue-primary));
+    --la-text-secondary: oklch(40% 0.025 var(--la-hue-primary));
+    --la-text-muted: oklch(55% 0.02 var(--la-hue-primary));
+
+    --la-border: oklch(85% 0.06 var(--la-hue-primary));
+    --la-border-strong: oklch(70% 0.08 var(--la-hue-primary));
+
+    --la-gradient-primary: linear-gradient(135deg, oklch(55% 0.18 130) 0%, oklch(65% 0.2 90) 100%);
+    --la-gradient-hero: linear-gradient(180deg, oklch(35% 0.12 130) 0%, oklch(30% 0.1 90) 50%, oklch(25% 0.08 45) 100%);
+}
+
+[data-theme="eco-dark"] {
+    color-scheme: dark;
+
+    --la-primary: oklch(60% 0.18 var(--la-hue-primary));
+    --la-primary-light: oklch(72% 0.15 var(--la-hue-primary));
+    --la-secondary: oklch(68% 0.2 var(--la-hue-secondary));
+    --la-accent: oklch(65% 0.12 var(--la-hue-accent));
+
+    --la-surface-0: oklch(12% 0.02 var(--la-hue-primary));
+    --la-surface-1: oklch(16% 0.025 var(--la-hue-primary));
+    --la-surface-2: oklch(20% 0.03 var(--la-hue-primary));
+    --la-surface-3: oklch(24% 0.035 var(--la-hue-primary));
+
+    --la-text: oklch(92% 0.02 var(--la-hue-primary));
+    --la-text-secondary: oklch(75% 0.02 var(--la-hue-primary));
+    --la-text-muted: oklch(55% 0.015 var(--la-hue-primary));
+
+    --la-border: oklch(28% 0.04 var(--la-hue-primary));
+    --la-border-strong: oklch(40% 0.06 var(--la-hue-primary));
+
+    --la-gradient-hero: linear-gradient(180deg, oklch(12% 0.08 130) 0%, oklch(10% 0.06 90) 50%, oklch(8% 0.04 45) 100%);
+}

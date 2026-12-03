@@ -6,6 +6,22 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.2.0 — 2026-12-03 · "À la carte"
+
+### Added
+- One file per theme in `src/themes/`: `base.css` (light, dark, system preference), 17 theme families, `preferences.css` (contrast, reduced motion).
+- One file per component in `src/components/`: buttons, badges, forms, alerts, avatars, spinner, dividers, skeletons, attribute tooltip, theme switcher and light / dark toggle join the components that were already isolated.
+- README: how to write your own entry with only the bricks you use.
+- Tests: each index imports every module of its folder and nothing else, each module bundles on its own, an à la carte entry weighs less than a quarter of the full bundle.
+
+### Changed
+- `src/themes.css` and `src/components.css` are now indexes importing their modules; `aurora.css` only imports these indexes. Rule order is unchanged.
+- `dist/aurora.min.css` loses 228 bytes: components share a single `@layer components` block instead of thirteen. Rules are identical, in the same order.
+- `src/modal.css` becomes `src/components/modal.css`.
+
+### Removed
+- `src/themes/_dark-vars.css`, which was not imported anywhere.
+
 ## 2.1.0 — 2026-12-03 · "Embedded fonts"
 
 ### Added
