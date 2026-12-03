@@ -4,9 +4,9 @@
 
 La 2.0.0 a remplacé Vite et PostCSS par l'outil `aurora`, écrit en Rust sans dépendance. Suite prévue :
 
-- **Framework modulaire** : un fichier par composant et par thème depuis la 2.2.0,
-  `light-dark()` depuis la 2.3.0, modale et accordéon en HTML natif depuis la 2.4.0.
-- **Polices embarquées** : fait en 2.1.0 (Recursive, Material Symbols, module Noto Color Emoji).
+- **Framework modulaire** : un fichier par composant et par thème,
+  `light-dark()`, modale et accordéon en HTML natif : fait en 2.0.0.
+- **Polices embarquées** : fait en 2.0.0 (Recursive, Material Symbols, module Noto Color Emoji).
 - **Générateur de site** dans l'outil `aurora` (pages, Markdown, rechargement à chaud, contrôles),
   qui remplacera VitePress pour la documentation.
 
@@ -50,7 +50,7 @@ Supprimer la dépendance à Google Fonts (Material Icons) pour améliorer la per
 - [ ] Choisir un set d'icônes SVG Open Source (Recommandé : **Lucide** ou **Phosphor**).
 - [ ] Intégrer les SVGs via un sprite ou une solution CSS in-line optimisée.
 - [ ] Mettre à jour `examples/index.html` pour utiliser la nouvelle syntaxe d'icônes.
-- [x] Supprimer tout appel à Google Fonts (2.1.0 : Material Symbols est embarqué dans `fonts/`).
+- [x] Supprimer tout appel à Google Fonts (2.0.0 : Material Symbols est embarqué dans `fonts/`).
 
 ### ⚡ 4. Refactoring des Animations
 **Priorité : Faible** | **Statut : À faire**

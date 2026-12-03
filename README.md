@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.4.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.4.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.0.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -237,7 +237,7 @@ Voir la [documentation complète](https://yrbane.github.io/lunar-aurora/) pour p
 
 Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH, `light-dark()`).
 Depuis la 2.0.0, `dist/aurora.min.css` n'est plus transpilé : ces fonctionnalités doivent être
-prises en charge nativement par le navigateur. `light-dark()`, utilisée depuis la 2.3.0, fixe le
+prises en charge nativement par le navigateur. `light-dark()` fixe le
 plancher (« Baseline » depuis mai 2024).
 
 | Navigateur | Version minimum |
