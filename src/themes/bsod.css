@@ -44,6 +44,8 @@
 }
 
 [data-theme="bsod-light"] {
+    color-scheme: light;
+
     --la-primary: oklch(50% 0.2 var(--la-hue-primary));
     --la-primary-light: oklch(60% 0.18 var(--la-hue-primary));
     --la-secondary: oklch(55% 0.18 var(--la-hue-secondary));

@@ -92,3 +92,51 @@ fn an_a_la_carte_entry_is_much_smaller_than_the_full_bundle() {
     assert!(!css.contains("[data-theme=\"mario\"]"));
     assert!(css.len() * 4 < full.len(), "{} octets", css.len());
 }
+
+/// Texte de la déclaration `name: …;` dans `css`, s'il y en a exactement une.
+fn single_declaration<'a>(css: &'a str, name: &str) -> Option<&'a str> {
+    let needle = format!("{name}:");
+    let mut found = css.match_indices(&needle);
+    let (start, _) = found.next()?;
+    if found.next().is_some() {
+        return None;
+    }
+    let end = css[start..].find(';')?;
+    Some(&css[start..start + end])
+}
+
+#[test]
+fn light_and_dark_values_are_written_once_with_light_dark() {
+    let src = repo_root().join("src");
+    let tokens = std::fs::read_to_string(src.join("tokens.css")).unwrap();
+    let base = std::fs::read_to_string(src.join("themes/base.css")).unwrap();
+    for name in [
+        "--la-surface-0",
+        "--la-text",
+        "--la-border",
+        "--la-primary",
+        "--la-shadow-sm",
+        "--la-gradient-hero",
+    ] {
+        let declaration = single_declaration(&tokens, name);
+        assert!(
+            declaration.is_some_and(|d| d.contains("light-dark(")),
+            "{name}"
+        );
+        assert!(
+            !base.contains(&format!("{name}:")),
+            "{name} redéfini dans base.css"
+        );
+    }
+    for name in ["--la-code-bg", "--la-syntax-keyword"] {
+        let declaration = single_declaration(&base, name);
+        assert!(
+            declaration.is_some_and(|d| d.contains("light-dark(")),
+            "{name}"
+        );
+    }
+    // Le mode ne se choisit plus que par `color-scheme`.
+    assert!(!base.contains("prefers-color-scheme"));
+    assert!(base.contains("[data-theme=\"dark\"] {\n    color-scheme: dark;\n}"));
+    assert!(base.contains("[data-theme=\"light\"] {\n    color-scheme: light;\n}"));
+}

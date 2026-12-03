@@ -9,27 +9,20 @@
 /* High Contrast */
 @media (prefers-contrast: more) {
     :root {
-        --la-text: oklch(5% 0 0);
-        --la-text-secondary: oklch(20% 0 0);
-        --la-border: oklch(50% 0.02 var(--la-hue-primary));
-        --la-border-strong: oklch(30% 0.02 var(--la-hue-primary));
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-            --la-text: oklch(100% 0 0);
-            --la-text-secondary: oklch(90% 0 0);
-            --la-border: oklch(60% 0.02 var(--la-hue-primary));
-        }
+        --la-text: light-dark(oklch(5% 0 0), oklch(100% 0 0));
+        --la-text-secondary: light-dark(oklch(20% 0 0), oklch(90% 0 0));
+        --la-border: light-dark(oklch(50% 0.02 var(--la-hue-primary)), oklch(60% 0.02 var(--la-hue-primary)));
+        --la-border-strong: light-dark(oklch(30% 0.02 var(--la-hue-primary)), oklch(38% 0.02 var(--la-hue-primary)));
     }
 }
 
 /* Low Contrast */
 @media (prefers-contrast: less) {
+    /* En mode sombre, les valeurs par défaut sont conservées */
     :root {
-        --la-text: oklch(35% 0.02 var(--la-hue-primary));
-        --la-text-secondary: oklch(50% 0.02 var(--la-hue-primary));
-        --la-border: oklch(92% 0.01 var(--la-hue-primary));
+        --la-text: light-dark(oklch(35% 0.02 var(--la-hue-primary)), oklch(95% 0.01 var(--la-hue-primary)));
+        --la-text-secondary: light-dark(oklch(50% 0.02 var(--la-hue-primary)), oklch(75% 0.01 var(--la-hue-primary)));
+        --la-border: light-dark(oklch(92% 0.01 var(--la-hue-primary)), oklch(28% 0.02 var(--la-hue-primary)));
     }
 }
 

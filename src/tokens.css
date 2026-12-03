@@ -64,6 +64,10 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
+    /* Chaque couleur est écrite une fois, light-dark(clair, sombre) : le mode suit le système,
+       ou l'attribut data-theme="light" / "dark" (themes/base.css) */
+    color-scheme: light dark;
+
     /* ─────────────────────────────────────────────────────────────────────────
        COLOR SYSTEM - HSL-based for easy manipulation
        ───────────────────────────────────────────────────────────────────────── */
@@ -85,10 +89,10 @@
     --la-lightness-base: 50%;
 
     /* Generated Colors (computed from hues) */
-    --la-primary: oklch(62% 0.25 var(--la-hue-primary));
+    --la-primary: light-dark(oklch(62% 0.25 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
     --la-primary-light: oklch(75% 0.2 var(--la-hue-primary));
     --la-primary-dark: oklch(45% 0.25 var(--la-hue-primary));
-    --la-primary-subtle: oklch(95% 0.05 var(--la-hue-primary));
+    --la-primary-subtle: light-dark(oklch(95% 0.05 var(--la-hue-primary)), oklch(22% 0.08 var(--la-hue-primary)));
 
     --la-secondary: oklch(65% 0.15 var(--la-hue-secondary));
     --la-secondary-light: oklch(78% 0.12 var(--la-hue-secondary));
@@ -107,29 +111,29 @@
     /* ─────────────────────────────────────────────────────────────────────────
        SURFACE COLORS (Light Mode Default)
        ───────────────────────────────────────────────────────────────────────── */
-    --la-surface-0: oklch(100% 0 0);           /* Pure white */
-    --la-surface-1: oklch(98% 0.002 var(--la-hue-primary));
-    --la-surface-2: oklch(96% 0.004 var(--la-hue-primary));
-    --la-surface-3: oklch(94% 0.006 var(--la-hue-primary));
-    --la-surface-raised: oklch(100% 0 0);
-    --la-surface-overlay: oklch(100% 0 0 / 90%);
+    --la-surface-0: light-dark(oklch(100% 0 0), oklch(12% 0.02 var(--la-hue-primary)));           /* Pure white */
+    --la-surface-1: light-dark(oklch(98% 0.002 var(--la-hue-primary)), oklch(16% 0.02 var(--la-hue-primary)));
+    --la-surface-2: light-dark(oklch(96% 0.004 var(--la-hue-primary)), oklch(20% 0.02 var(--la-hue-primary)));
+    --la-surface-3: light-dark(oklch(94% 0.006 var(--la-hue-primary)), oklch(24% 0.02 var(--la-hue-primary)));
+    --la-surface-raised: light-dark(oklch(100% 0 0), oklch(18% 0.02 var(--la-hue-primary)));
+    --la-surface-overlay: light-dark(oklch(100% 0 0 / 90%), oklch(15% 0.02 var(--la-hue-primary) / 95%));
 
     /* ─────────────────────────────────────────────────────────────────────────
        TEXT COLORS
        ───────────────────────────────────────────────────────────────────────── */
-    --la-text: oklch(20% 0.02 var(--la-hue-primary));
-    --la-text-secondary: oklch(40% 0.02 var(--la-hue-primary));
+    --la-text: light-dark(oklch(20% 0.02 var(--la-hue-primary)), oklch(95% 0.01 var(--la-hue-primary)));
+    --la-text-secondary: light-dark(oklch(40% 0.02 var(--la-hue-primary)), oklch(75% 0.01 var(--la-hue-primary)));
     --la-text-muted: oklch(55% 0.01 var(--la-hue-primary));
-    --la-text-disabled: oklch(70% 0.005 var(--la-hue-primary));
+    --la-text-disabled: light-dark(oklch(70% 0.005 var(--la-hue-primary)), oklch(40% 0.005 var(--la-hue-primary)));
     --la-text-inverse: oklch(98% 0 0);
     --la-text-on-primary: oklch(100% 0 0);
 
     /* ─────────────────────────────────────────────────────────────────────────
        BORDER COLORS
        ───────────────────────────────────────────────────────────────────────── */
-    --la-border: oklch(88% 0.01 var(--la-hue-primary));
-    --la-border-strong: oklch(75% 0.02 var(--la-hue-primary));
-    --la-border-subtle: oklch(94% 0.005 var(--la-hue-primary));
+    --la-border: light-dark(oklch(88% 0.01 var(--la-hue-primary)), oklch(28% 0.02 var(--la-hue-primary)));
+    --la-border-strong: light-dark(oklch(75% 0.02 var(--la-hue-primary)), oklch(38% 0.02 var(--la-hue-primary)));
+    --la-border-subtle: light-dark(oklch(94% 0.005 var(--la-hue-primary)), oklch(22% 0.01 var(--la-hue-primary)));
     --la-border-focus: var(--la-primary);
 
     /* ─────────────────────────────────────────────────────────────────────────
@@ -234,16 +238,16 @@
         0 1px 2px oklch(20% 0.02 var(--la-shadow-color) / 5%);
 
     --la-shadow-sm:
-        0 1px 3px oklch(20% 0.02 var(--la-shadow-color) / 10%),
-        0 1px 2px oklch(20% 0.02 var(--la-shadow-color) / 6%);
+        0 1px 3px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 10%), oklch(0% 0 0 / 30%)),
+        0 1px 2px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 6%), oklch(0% 0 0 / 20%));
 
     --la-shadow-md:
-        0 4px 6px -1px oklch(20% 0.02 var(--la-shadow-color) / 10%),
-        0 2px 4px -2px oklch(20% 0.02 var(--la-shadow-color) / 10%);
+        0 4px 6px -1px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 10%), oklch(0% 0 0 / 40%)),
+        0 2px 4px -2px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 10%), oklch(0% 0 0 / 30%));
 
     --la-shadow-lg:
-        0 10px 15px -3px oklch(20% 0.02 var(--la-shadow-color) / 10%),
-        0 4px 6px -4px oklch(20% 0.02 var(--la-shadow-color) / 10%);
+        0 10px 15px -3px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 10%), oklch(0% 0 0 / 50%)),
+        0 4px 6px -4px light-dark(oklch(20% 0.02 var(--la-shadow-color) / 10%), oklch(0% 0 0 / 40%));
 
     --la-shadow-xl:
         0 20px 25px -5px oklch(20% 0.02 var(--la-shadow-color) / 10%),
@@ -356,9 +360,9 @@
 
     --la-gradient-hero: linear-gradient(
         135deg,
-        oklch(25% 0.15 var(--la-hue-primary)) 0%,
-        oklch(30% 0.12 calc(var(--la-hue-primary) + 20)) 50%,
-        oklch(28% 0.18 var(--la-hue-secondary)) 100%
+        light-dark(oklch(25% 0.15 var(--la-hue-primary)), oklch(12% 0.1 var(--la-hue-primary))) 0%,
+        light-dark(oklch(30% 0.12 calc(var(--la-hue-primary) + 20)), oklch(15% 0.08 calc(var(--la-hue-primary) + 20))) 50%,
+        light-dark(oklch(28% 0.18 var(--la-hue-secondary)), oklch(14% 0.12 var(--la-hue-secondary))) 100%
     );
 
     --la-gradient-mesh:

@@ -19,6 +19,8 @@
 }
 
 [data-theme="8bits"] {
+    color-scheme: light;
+
     --la-primary: oklch(55% 0.25 var(--la-hue-primary));
     --la-primary-light: oklch(70% 0.22 var(--la-hue-primary));
     --la-primary-dark: oklch(40% 0.28 var(--la-hue-primary));

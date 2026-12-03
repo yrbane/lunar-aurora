@@ -19,6 +19,8 @@
 }
 
 [data-theme="win95"] {
+    color-scheme: light;
+
     --la-primary: oklch(45% 0.15 var(--la-hue-primary));
     --la-primary-light: oklch(55% 0.12 var(--la-hue-primary));
     --la-primary-dark: oklch(30% 0.18 var(--la-hue-primary));

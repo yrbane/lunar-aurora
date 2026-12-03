@@ -19,6 +19,8 @@
 }
 
 [data-theme="web90"] {
+    color-scheme: light;
+
     --la-primary: oklch(55% 0.35 var(--la-hue-primary));
     --la-primary-light: oklch(70% 0.3 var(--la-hue-primary));
     --la-primary-dark: oklch(40% 0.38 var(--la-hue-primary));

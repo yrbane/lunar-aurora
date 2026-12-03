@@ -6,6 +6,22 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.3.0 — 2026-12-03 · « light-dark() »
+
+### Modifié
+- Les couleurs des modes clair et sombre sont écrites une seule fois avec `light-dark(clair, sombre)`, dans `tokens.css` et `themes/base.css`. Les deux copies du mode sombre (attribut `data-theme="dark"` et préférence du système) disparaissent ; le bundle perd 1,5 Ko.
+- Le mode se choisit par `color-scheme` : celui du système par défaut, `data-theme="light"` ou `"dark"` pour le forcer. Les valeurs calculées des modes clair et sombre sont identiques à celles de la 2.2.0, vérifiées dans Chromium sur 42 variables.
+- **Navigateurs** : `light-dark()` relève le plancher à Chrome/Edge 123, Firefox 120, Safari 17.5.
+- Les préférences de contraste (`themes/preferences.css`) utilisent `light-dark()`.
+- Thèmes de teinte (`ocean`, `forest`, `sunset`, `lavender`) : couleur primaire et dégradé écrits en `light-dark()`, rendu inchangé.
+
+### Corrigé
+- Sur un système en mode sombre, les couleurs sombres de base écrasaient celles des thèmes nommés : un thème clair (`8bits`, `mono`, `win95`…) s'affichait avec des fonds sombres, et un thème sombre (`cyberpunk`…) perdait ses propres surfaces. Chaque thème nommé déclare maintenant son mode (`color-scheme`) et rend de la même façon quel que soit le système.
+- Un thème sombre nommé affiché sur un système clair reprend désormais les valeurs sombres pour les variables qu'il ne définit pas (code, ombres, bordures fines) au lieu des valeurs claires.
+- `data-theme="light"` sur un bloc d'une page sombre repasse réellement ce bloc en clair ; auparavant il était sans effet.
+- `data-theme="light"` et `"dark"` règlent aussi le rendu des éléments natifs (champs, barres de défilement).
+- Contraste réduit (`prefers-contrast: less`) : les couleurs claires ne s'appliquent plus à une page forcée en sombre.
+
 ## 2.2.0 — 2026-12-03 · « À la carte »
 
 ### Ajouté

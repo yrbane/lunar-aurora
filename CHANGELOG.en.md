@@ -6,6 +6,22 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.3.0 — 2026-12-03 · "light-dark()"
+
+### Changed
+- Light and dark mode colors are written once with `light-dark(light, dark)`, in `tokens.css` and `themes/base.css`. Both copies of the dark mode (the `data-theme="dark"` attribute and the system preference) are gone; the bundle loses 1.5 KB.
+- The mode is picked through `color-scheme`: the system one by default, `data-theme="light"` or `"dark"` to force it. Computed values of light and dark modes are identical to 2.2.0, checked in Chromium on 42 variables.
+- **Browsers**: `light-dark()` raises the floor to Chrome/Edge 123, Firefox 120, Safari 17.5.
+- Contrast preferences (`themes/preferences.css`) use `light-dark()`.
+- Tint themes (`ocean`, `forest`, `sunset`, `lavender`): primary color and gradient written with `light-dark()`, same rendering.
+
+### Fixed
+- On a system in dark mode, the base dark colors overrode those of named themes: a light theme (`8bits`, `mono`, `win95`…) showed dark backgrounds, and a dark theme (`cyberpunk`…) lost its own surfaces. Each named theme now declares its mode (`color-scheme`) and renders the same whatever the system.
+- A named dark theme shown on a light system now takes dark values for the variables it does not define (code, shadows, subtle borders) instead of light ones.
+- `data-theme="light"` on a block inside a dark page really turns that block light; it used to have no effect.
+- `data-theme="light"` and `"dark"` also drive native elements (fields, scrollbars).
+- Reduced contrast (`prefers-contrast: less`): light colors no longer apply to a page forced to dark.
+
 ## 2.2.0 — 2026-12-03 · "À la carte"
 
 ### Added

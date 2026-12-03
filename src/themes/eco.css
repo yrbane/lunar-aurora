@@ -18,6 +18,8 @@
 }
 
 [data-theme="eco"] {
+    color-scheme: light;
+
     --la-primary: oklch(55% 0.15 var(--la-hue-primary));
     --la-primary-light: oklch(70% 0.12 var(--la-hue-primary));
     --la-primary-dark: oklch(40% 0.18 var(--la-hue-primary));

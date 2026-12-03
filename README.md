@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.2.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.3.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.2.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.3.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -191,6 +191,16 @@ lunar-aurora/
 
 Changez de thème via l'attribut `data-theme` sur `<html>` ou via JavaScript.
 
+Sans attribut, la page suit le mode clair ou sombre du système. `data-theme="light"` et
+`data-theme="dark"` forcent un mode, sur la page entière ou sur un simple bloc
+(`<section data-theme="dark">`). Chaque couleur est écrite une seule fois avec
+`light-dark(clair, sombre)` ; pour vos propres couleurs :
+
+```css
+.mon-bloc { background: light-dark(oklch(98% 0 0), oklch(18% 0 0)); }
+```
+
+
 ```html
 <html data-theme="cyberpunk">
 ```
@@ -225,16 +235,17 @@ Voir la [documentation complète](https://yrbane.github.io/lunar-aurora/) pour p
 
 ## 🌍 Navigateurs Supportés
 
-Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH). Depuis la 2.0.0,
-`dist/aurora.min.css` n'est plus transpilé : ces fonctionnalités doivent être prises en charge
-nativement par le navigateur.
+Lunar Aurora utilise des fonctionnalités CSS modernes (Layers, Nesting, OKLCH, `light-dark()`).
+Depuis la 2.0.0, `dist/aurora.min.css` n'est plus transpilé : ces fonctionnalités doivent être
+prises en charge nativement par le navigateur. `light-dark()`, utilisée depuis la 2.3.0, fixe le
+plancher (« Baseline » depuis mai 2024).
 
 | Navigateur | Version minimum |
 |------------|-----------------|
-| Chrome     | 112+            |
-| Firefox    | 117+            |
-| Safari     | 16.5+           |
-| Edge       | 112+            |
+| Chrome     | 123+            |
+| Firefox    | 120+            |
+| Safari     | 17.5+           |
+| Edge       | 123+            |
 
 ## 📐 Conventions
 

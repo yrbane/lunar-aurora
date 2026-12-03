@@ -19,6 +19,8 @@
 }
 
 [data-theme="geek"] {
+    color-scheme: light;
+
     --la-primary: oklch(60% 0.2 var(--la-hue-primary));
     --la-primary-light: oklch(72% 0.18 var(--la-hue-primary));
     --la-primary-dark: oklch(48% 0.22 var(--la-hue-primary));

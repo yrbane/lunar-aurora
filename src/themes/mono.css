@@ -6,6 +6,8 @@
    MONO - Pure Black & White
    ───────────────────────────────────────────────────────────────────────────── */
 [data-theme="mono"] {
+    color-scheme: light;
+
     --la-hue-primary: 0;
     --la-hue-secondary: 0;
     --la-hue-accent: 0;
