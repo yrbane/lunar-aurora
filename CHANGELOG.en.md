@@ -6,6 +6,19 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.7.0 — 2026-12-03 · "Contrast"
+
+### Fixed
+- Contrast of the primary colour in the light theme: its lightness goes from 62% to 55%. A link or inline code in the primary colour reached 4.1:1 on a white background; it now reaches 5.2:1 (AA minimum: 4.5).
+- Text of buttons, the solid badge and the current page of the pagination: it was white whatever the background, i.e. 3.2:1 on the primary colour in the dark theme, and under 3:1 on `secondary` and `success` buttons.
+
+### Changed
+- `--la-text-on-primary` is no longer a fixed white: it is white or black depending on the luminance of `--la-primary`, including a primary colour redefined by a theme.
+- The text of a solid `.la-btn` is computed the same way from its actual background, hover and variants included. **Visible change**: in the dark theme the primary button has black text, as do `secondary`, `success`, `accent` and `warning` buttons in both themes.
+
+### Added
+- End-to-end test `e2e_contrast`: measures in Chromium the contrast of links, inline code, buttons, the solid badge and the pagination, in light and dark.
+
 ## 2.6.0 — 2026-12-03 · "Site address"
 
 ### Added

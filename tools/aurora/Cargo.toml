@@ -1,6 +1,6 @@
 [package]
 name = "aurora"
-version = "2.6.0"
+version = "2.7.0"
 edition = "2024"
 license = "MIT"
 description = "Outillage de Lunar Aurora : bundle et minification CSS, serveur statique. Aucune dépendance."
