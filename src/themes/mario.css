@@ -21,6 +21,8 @@
 }
 
 [data-theme="mario"] {
+    /* Bornes de clarté du texte coloré, resserrées pour les surfaces de ce thème. */
+    --la-ink-max: 0.33;
     color-scheme: light;
 
     --la-primary: oklch(55% 0.25 var(--la-hue-primary));
@@ -36,7 +38,7 @@
 
     --la-text: oklch(20% 0.02 0);
     --la-text-secondary: oklch(35% 0.02 0);
-    --la-text-muted: oklch(50% 0.02 0);
+    --la-text-muted: oklch(38% 0.02 0);
 
     --la-border: oklch(65% 0.08 var(--la-hue-secondary));
     --la-border-strong: oklch(50% 0.1 35);

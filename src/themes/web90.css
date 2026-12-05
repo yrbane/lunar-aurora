@@ -19,6 +19,8 @@
 }
 
 [data-theme="web90"] {
+    /* Bornes de clarté du texte coloré, resserrées pour les surfaces de ce thème. */
+    --la-ink-max: 0.4;
     color-scheme: light;
 
     --la-primary: oklch(55% 0.35 var(--la-hue-primary));
@@ -34,7 +36,7 @@
 
     --la-text: oklch(20% 0.05 280);
     --la-text-secondary: oklch(40% 0.04 280);
-    --la-text-muted: oklch(55% 0.03 280);
+    --la-text-muted: oklch(45% 0.03 280);
 
     --la-border: oklch(60% 0.2 var(--la-hue-primary));
     --la-border-strong: oklch(45% 0.25 var(--la-hue-secondary));

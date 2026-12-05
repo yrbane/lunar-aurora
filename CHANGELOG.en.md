@@ -6,6 +6,28 @@ The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0
 
 > **Reconstruction note**: this file was created on 2026-08-22 from the Git log, since no changelog existed at the time of the 1.0.0 to 1.2.0 releases. Dates reflect the commit that bumped `package.json` to the matching version — they do not necessarily represent a separate release date.
 
+## 2.8.0 — 2026-12-05 · "Contrast across all themes"
+
+### Added
+- Text colours `--la-primary-text`, `--la-secondary-text`, `--la-accent-text`, `--la-success-text`, `--la-warning-text`, `--la-error-text` and `--la-info-text`: the hue of the original colour, with a lightness bounded to stay readable on surfaces. A colour that is already readable is left untouched.
+- Bounds `--la-ink-max` (0.45) and `--la-ink-min` (0.78), which a theme with mid-lightness surfaces tightens.
+- Tinted backgrounds `--la-secondary-subtle`, `--la-success-subtle`, `--la-warning-subtle` and `--la-error-subtle`, in light and dark.
+- The `e2e_contrast` test now measures every theme, at rest and on hover, under a light then a dark system: body and muted text, links, inline code, buttons, badges, tags, pagination. Themes are read from the stylesheet; hover is simulated by rewriting `:hover` into a class.
+
+### Fixed
+- The first run of the extended test found 2,142 contrasts under 4.5:1; none remain.
+- Links, inline code, `outline`, `link` and `soft` buttons, badges, tags and the `.la-text-primary` to `.la-text-error` classes use the text colours.
+- Hovered link in `.la-prose`: it took the dark primary colour, unreadable in dark mode (2.5:1).
+- Current page of the pagination: hovering removed its background (1.1:1).
+- Badges and `soft` buttons in dark mode: their background stayed light. Solid `secondary`, `success`, `warning` and `error` badges: their text is white or black depending on their background.
+- Text on a coloured background: luminance is now that of the colour actually displayed, which fixes colours outside the sRGB gamut (`cyberpunk` theme: 4.48:1).
+- `--la-text-muted`: 48% lightness in light and 68% in dark instead of 55% everywhere; value fixed in the `bsod-light`, `eco-dark`, `geek-dark`, `hacker`, `mario`, `mono-dark`, `web90`, `win95` and `win95-dark` themes.
+- `lavender` theme: its surfaces are light and fixed, yet it followed the system dark mode, hence light text on a light background (1.1:1). It is now always light.
+- A theme set on a single block (`<section data-theme="ocean">`) recomputes its derived colours, `--la-text-on-primary` included, instead of keeping the page's.
+
+### Changed
+- **Visible changes**: muted text has slightly more contrast; coloured text that was too pale is darkened in light mode and lightened in dark mode; the `muted` badge uses `--la-text-secondary`; hovering a badge or a tag moves its background towards its text colour instead of applying a fixed primary tint.
+
 ## 2.7.0 — 2026-12-03 · "Contrast"
 
 ### Fixed

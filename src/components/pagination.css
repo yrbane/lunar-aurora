@@ -58,7 +58,7 @@
             border-color var(--la-duration-fast) var(--la-ease-out),
             color var(--la-duration-fast) var(--la-ease-out);
 
-        &:hover {
+        &:not([aria-current='page']):hover {
             background: var(--la-surface-2);
             border-color: var(--la-border);
         }

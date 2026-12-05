@@ -6,6 +6,28 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 > **Note de reconstitution** : ce fichier a été créé le 2026-08-22 à partir du journal Git, car aucun changelog n'existait au moment des publications 1.0.0 à 1.2.0. Les dates indiquées sont celles du commit qui a fait passer `package.json` à la version correspondante — elles ne reflètent pas nécessairement une date de publication distincte.
 
+## 2.8.0 — 2026-12-05 · « Contrastes de tous les thèmes »
+
+### Ajouté
+- Couleurs de texte `--la-primary-text`, `--la-secondary-text`, `--la-accent-text`, `--la-success-text`, `--la-warning-text`, `--la-error-text` et `--la-info-text` : la teinte de la couleur d'origine, avec une clarté bornée pour rester lisible sur les surfaces. Une couleur déjà lisible n'est pas modifiée.
+- Bornes `--la-ink-max` (0,45) et `--la-ink-min` (0,78), qu'un thème aux surfaces de clarté moyenne resserre.
+- Fonds teintés `--la-secondary-subtle`, `--la-success-subtle`, `--la-warning-subtle` et `--la-error-subtle`, en clair comme en sombre.
+- Le test `e2e_contrast` mesure désormais tous les thèmes, au repos et au survol, sous un système clair puis sombre : texte courant et atténué, liens, code, boutons, badges, étiquettes, pagination. Les thèmes sont lus dans la feuille de style ; le survol est simulé en réécrivant `:hover` en classe.
+
+### Corrigé
+- Le premier passage du test étendu relevait 2 142 contrastes sous 4,5 pour 1 ; il n'en reste aucun.
+- Liens, code, boutons `outline`, `link` et `soft`, badges, étiquettes et classes `.la-text-primary` à `.la-text-error` emploient les couleurs de texte.
+- Lien survolé dans `.la-prose` : il prenait la couleur primaire foncée, illisible en mode sombre (2,5 pour 1).
+- Page courante de la pagination : le survol lui retirait son fond (1,1 pour 1).
+- Badges et boutons `soft` en mode sombre : leur fond restait clair. Badges pleins `secondary`, `success`, `warning` et `error` : leur texte est blanc ou noir selon leur fond.
+- Texte sur fond coloré : la luminance est maintenant celle de la couleur réellement affichée, ce qui corrige les couleurs hors du gamut sRGB (thème `cyberpunk` : 4,48 pour 1).
+- `--la-text-muted` : 48 % de clarté en clair et 68 % en sombre au lieu de 55 % partout ; valeur corrigée dans les thèmes `bsod-light`, `eco-dark`, `geek-dark`, `hacker`, `mario`, `mono-dark`, `web90`, `win95` et `win95-dark`.
+- Thème `lavender` : ses surfaces sont claires et fixes, mais il suivait le mode sombre du système, d'où un texte clair sur fond clair (1,1 pour 1). Il est maintenant toujours clair.
+- Un thème posé sur un simple bloc (`<section data-theme="ocean">`) recalcule ses couleurs dérivées, `--la-text-on-primary` compris, au lieu de garder celles de la page.
+
+### Modifié
+- **Changements visibles** : le texte atténué est un peu plus contrasté ; les textes colorés trop pâles sont assombris en clair et éclaircis en sombre ; le badge `muted` emploie `--la-text-secondary` ; le survol d'un badge ou d'une étiquette rapproche son fond de la couleur de son texte au lieu d'appliquer une teinte primaire fixe.
+
 ## 2.7.0 — 2026-12-03 · « Contrastes »
 
 ### Corrigé

@@ -12,8 +12,10 @@
     justify-content: center;
     gap: var(--la-space-1);
     padding: var(--la-space-1) var(--la-space-2-5);
-    background: var(--la-primary-subtle);
-    color: var(--la-primary);
+    --_bg: var(--la-primary-subtle);
+    --_fg: var(--la-primary-text);
+    background: var(--_bg);
+    color: var(--_fg);
     font-size: 0.75rem;
     font-weight: var(--la-weight-semibold);
     line-height: 1;
@@ -24,46 +26,48 @@
     border: 1px solid transparent;
 
     /* As link */
+    /* Au survol, le fond se rapproche un peu de la couleur du texte, quelle que soit la variante. */
     &:is(a):hover {
-        background: oklch(from var(--la-primary) 90% 0.08 h);
+        background: color-mix(in oklch, var(--_bg), var(--_fg) 8%);
         transform: translateY(-1px);
     }
 
     /* Variants */
     &.secondary {
-        background: oklch(from var(--la-secondary) 95% 0.05 h);
-        color: var(--la-secondary);
+        --_bg: var(--la-secondary-subtle);
+        --_fg: var(--la-secondary-text);
     }
 
     &.success {
-        background: oklch(from var(--la-success) 95% 0.05 h);
-        color: var(--la-success);
+        --_bg: var(--la-success-subtle);
+        --_fg: var(--la-success-text);
     }
 
     &.warning {
-        background: oklch(from var(--la-warning) 95% 0.05 h);
-        color: oklch(from var(--la-warning) 40% 0.15 h);
+        --_bg: var(--la-warning-subtle);
+        --_fg: var(--la-warning-text);
     }
 
     &.error {
-        background: oklch(from var(--la-error) 95% 0.05 h);
-        color: var(--la-error);
+        --_bg: var(--la-error-subtle);
+        --_fg: var(--la-error-text);
     }
 
     &.muted {
-        background: var(--la-surface-2);
-        color: var(--la-text-muted);
+        --_bg: var(--la-surface-2);
+        --_fg: var(--la-text-secondary);
     }
 
-    /* Solid variant */
+    /* Solid variant : texte blanc ou noir selon la luminance du fond
+       (même calcul que --la-text-on-primary). */
     &.solid {
-        background: var(--la-primary);
-        color: var(--la-text-on-primary);
+        --_bg: var(--la-primary);
+        --_fg: color(from var(--_bg) srgb-linear clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1));
 
-        &.secondary { background: var(--la-secondary); }
-        &.success { background: var(--la-success); }
-        &.warning { background: var(--la-warning); color: var(--la-text); }
-        &.error { background: var(--la-error); }
+        &.secondary { --_bg: var(--la-secondary); }
+        &.success { --_bg: var(--la-success); }
+        &.warning { --_bg: var(--la-warning); }
+        &.error { --_bg: var(--la-error); }
     }
 
     /* Outline variant */
@@ -93,7 +97,7 @@
     gap: var(--la-space-1);
     padding: var(--la-space-2) var(--la-space-4);
     background: var(--la-primary-subtle);
-    color: var(--la-primary);
+    color: var(--la-primary-text);
     font-size: var(--la-text-sm);
     font-weight: var(--la-weight-medium);
     border-radius: var(--la-radius-full);
@@ -101,7 +105,7 @@
     transition: all var(--la-transition-fast);
 
     &:is(a):hover {
-        background: oklch(from var(--la-primary) 88% 0.1 h);
+        background: color-mix(in oklch, var(--la-primary-subtle), var(--la-primary-text) 8%);
         transform: translateY(-1px);
     }
 
