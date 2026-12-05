@@ -19,6 +19,8 @@
 }
 
 [data-theme="win95"] {
+    /* Bornes de clarté du texte coloré, resserrées pour les surfaces de ce thème. */
+    --la-ink-max: 0.33;
     color-scheme: light;
 
     --la-primary: oklch(45% 0.15 var(--la-hue-primary));
@@ -34,7 +36,7 @@
 
     --la-text: oklch(10% 0 0);
     --la-text-secondary: oklch(30% 0 0);
-    --la-text-muted: oklch(50% 0 0);
+    --la-text-muted: oklch(38% 0 0);
 
     --la-border: oklch(55% 0.01 0);
     --la-border-strong: oklch(35% 0.01 0);
@@ -62,7 +64,7 @@
 
     --la-text: oklch(90% 0 0);
     --la-text-secondary: oklch(75% 0 0);
-    --la-text-muted: oklch(55% 0 0);
+    --la-text-muted: oklch(70% 0 0);
 
     --la-border: oklch(45% 0.01 0);
     --la-border-strong: oklch(60% 0.01 0);

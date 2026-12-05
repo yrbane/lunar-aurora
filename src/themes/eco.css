@@ -57,7 +57,7 @@
 
     --la-text: oklch(92% 0.02 var(--la-hue-primary));
     --la-text-secondary: oklch(75% 0.02 var(--la-hue-primary));
-    --la-text-muted: oklch(55% 0.015 var(--la-hue-primary));
+    --la-text-muted: oklch(68% 0.015 var(--la-hue-primary));
 
     --la-border: oklch(28% 0.04 var(--la-hue-primary));
     --la-border-strong: oklch(40% 0.06 var(--la-hue-primary));

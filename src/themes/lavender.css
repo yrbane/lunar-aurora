@@ -6,7 +6,8 @@
    LAVENDER - Soft Purple
    ───────────────────────────────────────────────────────────────────────────── */
 [data-theme="lavender"] {
-    /* Thème de teinte : il suit le mode clair ou sombre du système */
+    /* Surfaces claires fixes : le thème ne suit pas le mode sombre du système. */
+    color-scheme: light;
     --la-hue-primary: 270;
     --la-hue-secondary: 320;
     --la-hue-accent: 45;

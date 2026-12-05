@@ -19,6 +19,8 @@
 }
 
 [data-theme="bsod"] {
+    /* Bornes de clarté du texte coloré, resserrées pour les surfaces de ce thème. */
+    --la-ink-min: 0.85;
     color-scheme: dark;
 
     --la-primary: oklch(40% 0.2 var(--la-hue-primary));
@@ -44,6 +46,8 @@
 }
 
 [data-theme="bsod-light"] {
+    /* Bornes de clarté du texte coloré, resserrées pour les surfaces de ce thème. */
+    --la-ink-max: 0.42;
     color-scheme: light;
 
     --la-primary: oklch(50% 0.2 var(--la-hue-primary));
@@ -58,7 +62,7 @@
 
     --la-text: oklch(25% 0.1 var(--la-hue-primary));
     --la-text-secondary: oklch(40% 0.08 var(--la-hue-primary));
-    --la-text-muted: oklch(55% 0.05 var(--la-hue-primary));
+    --la-text-muted: oklch(45% 0.05 var(--la-hue-primary));
 
     --la-border: oklch(80% 0.05 var(--la-hue-primary));
     --la-border-strong: oklch(65% 0.08 var(--la-hue-primary));

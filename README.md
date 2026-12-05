@@ -42,12 +42,12 @@
 ### Utilisation via CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.7.0/dist/aurora.min.css">
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.7.0/src/aurora.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.8.0/dist/aurora.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.8.0/src/aurora.js"></script>
 ```
 
 Le script est optionnel : il initialise les composants interactifs (onglets, accordéons, modales,
-sélecteur de thème). Épinglez toujours une version (`@v2.7.0`) plutôt que `@main`.
+sélecteur de thème). Épinglez toujours une version (`@v2.8.0`) plutôt que `@main`.
 
 ### Auto-hébergement
 
@@ -157,7 +157,7 @@ Comparer le rendu des sources et du bundle par captures d'écran (Chromium requi
 
 ```bash
 cargo test -p aurora --test e2e_screenshots -- --ignored
-cargo test -p aurora --test e2e_contrast -- --ignored      # contrastes AA, clair et sombre
+cargo test -p aurora --test e2e_contrast -- --ignored      # contrastes AA de tous les thèmes, repos et survol
 ```
 
 `aurora css` résout les `@import` (layers, `supports()`, requêtes média) et retire espaces et
@@ -277,6 +277,30 @@ LunarAurora.Themes.setTheme('ocean');
 // Obtenir le thème actuel
 const current = LunarAurora.Themes.getTheme();
 ```
+
+### Texte coloré et contraste
+
+Une couleur de thème n'est pas toujours lisible une fois employée comme texte. Chaque couleur a
+donc sa variante de texte, de même teinte mais de clarté bornée pour atteindre 4,5 pour 1 sur les
+surfaces :
+
+```css
+.mon-lien   { color: var(--la-primary-text); }      /* et non var(--la-primary) */
+.mon-erreur { color: var(--la-error-text); }
+```
+
+Existent `--la-primary-text`, `--la-secondary-text`, `--la-accent-text`, `--la-success-text`,
+`--la-warning-text`, `--la-error-text` et `--la-info-text`. `--la-primary` et les autres restent
+les couleurs de fond, de bordure et de décor. Sur un fond coloré, `--la-text-on-primary` vaut
+blanc ou noir selon la luminance de `--la-primary`.
+
+Un thème dont les surfaces ne sont ni très claires ni très sombres resserre les bornes :
+`--la-ink-max` (clarté maximale du texte en mode clair, 0,45 par défaut) et `--la-ink-min`
+(clarté minimale en mode sombre, 0,78 par défaut).
+
+Le test `e2e_contrast` mesure ces contrastes sous chaque thème. Il couvre le texte courant et
+atténué, les liens, le code, les boutons, les badges, les étiquettes et la pagination, au repos et
+au survol ; les autres composants, le focus et les éléments non textuels ne sont pas mesurés.
 
 ## 🧩 Composants
 
