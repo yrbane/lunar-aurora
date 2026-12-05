@@ -89,7 +89,7 @@
     --la-lightness-base: 50%;
 
     /* Generated Colors (computed from hues) */
-    --la-primary: light-dark(oklch(62% 0.25 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
+    --la-primary: light-dark(oklch(55% 0.25 var(--la-hue-primary)), oklch(68% 0.22 var(--la-hue-primary)));
     --la-primary-light: oklch(75% 0.2 var(--la-hue-primary));
     --la-primary-dark: oklch(45% 0.25 var(--la-hue-primary));
     --la-primary-subtle: light-dark(oklch(95% 0.05 var(--la-hue-primary)), oklch(22% 0.08 var(--la-hue-primary)));
@@ -108,6 +108,10 @@
     --la-error: oklch(55% 0.25 var(--la-hue-error));
     --la-info: oklch(60% 0.18 var(--la-hue-info));
 
+    /* Bornes de clarté du texte coloré (voir « Couleurs dérivées », en fin de fichier). */
+    --la-ink-max: 0.45;
+    --la-ink-min: 0.78;
+
     /* ─────────────────────────────────────────────────────────────────────────
        SURFACE COLORS (Light Mode Default)
        ───────────────────────────────────────────────────────────────────────── */
@@ -123,10 +127,9 @@
        ───────────────────────────────────────────────────────────────────────── */
     --la-text: light-dark(oklch(20% 0.02 var(--la-hue-primary)), oklch(95% 0.01 var(--la-hue-primary)));
     --la-text-secondary: light-dark(oklch(40% 0.02 var(--la-hue-primary)), oklch(75% 0.01 var(--la-hue-primary)));
-    --la-text-muted: oklch(55% 0.01 var(--la-hue-primary));
+    --la-text-muted: light-dark(oklch(48% 0.01 var(--la-hue-primary)), oklch(68% 0.01 var(--la-hue-primary)));
     --la-text-disabled: light-dark(oklch(70% 0.005 var(--la-hue-primary)), oklch(40% 0.005 var(--la-hue-primary)));
     --la-text-inverse: oklch(98% 0 0);
-    --la-text-on-primary: oklch(100% 0 0);
 
     /* ─────────────────────────────────────────────────────────────────────────
        BORDER COLORS
@@ -384,4 +387,39 @@
     --la-blur-xl: 24px;
     --la-blur-2xl: 40px;
     --la-blur-3xl: 64px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COULEURS DÉRIVÉES
+   Calculées à partir des couleurs ci-dessus. Elles sont déclarées aussi sur tout
+   élément qui porte data-theme : un thème posé sur un simple bloc les recalcule
+   avec ses propres couleurs.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme] {
+    /* Blanc ou noir selon la luminance de la couleur primaire : en dessous de 0,179 le
+       blanc contraste le mieux, au-dessus le noir. Le rapport atteint ainsi toujours
+       4,5 pour 1 (WCAG AA), quels que soient le thème et la teinte. La luminance est
+       celle de la couleur affichée : chaque canal est borné à ce que l'écran sRGB rend. */
+    --la-text-on-primary: color(from var(--la-primary) srgb-linear clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1));
+
+    /* Couleurs employées comme texte. Chaque couleur garde sa teinte ; sa clarté est
+       seulement bornée pour rester lisible sur les surfaces : au plus --la-ink-max en
+       clair, au moins --la-ink-min en sombre. Une couleur déjà lisible n'est pas modifiée.
+       Un thème aux surfaces de clarté moyenne resserre ces deux bornes.
+       À employer pour tout texte coloré ; --la-primary et les autres restent les
+       couleurs de fond, de bordure et de décor. */
+    --la-primary-text: light-dark(oklch(from var(--la-primary) min(l, var(--la-ink-max)) c h), oklch(from var(--la-primary) max(l, var(--la-ink-min)) c h));
+    --la-secondary-text: light-dark(oklch(from var(--la-secondary) min(l, var(--la-ink-max)) c h), oklch(from var(--la-secondary) max(l, var(--la-ink-min)) c h));
+    --la-accent-text: light-dark(oklch(from var(--la-accent) min(l, var(--la-ink-max)) c h), oklch(from var(--la-accent) max(l, var(--la-ink-min)) c h));
+    --la-success-text: light-dark(oklch(from var(--la-success) min(l, var(--la-ink-max)) c h), oklch(from var(--la-success) max(l, var(--la-ink-min)) c h));
+    --la-warning-text: light-dark(oklch(from var(--la-warning) min(l, var(--la-ink-max)) c h), oklch(from var(--la-warning) max(l, var(--la-ink-min)) c h));
+    --la-error-text: light-dark(oklch(from var(--la-error) min(l, var(--la-ink-max)) c h), oklch(from var(--la-error) max(l, var(--la-ink-min)) c h));
+    --la-info-text: light-dark(oklch(from var(--la-info) min(l, var(--la-ink-max)) c h), oklch(from var(--la-info) max(l, var(--la-ink-min)) c h));
+
+    /* Fonds teintés discrets, pour badges et boutons doux. */
+    --la-secondary-subtle: light-dark(oklch(from var(--la-secondary) 95% 0.05 h), oklch(from var(--la-secondary) 25% 0.06 h));
+    --la-success-subtle: light-dark(oklch(from var(--la-success) 95% 0.05 h), oklch(from var(--la-success) 25% 0.06 h));
+    --la-warning-subtle: light-dark(oklch(from var(--la-warning) 95% 0.05 h), oklch(from var(--la-warning) 25% 0.06 h));
+    --la-error-subtle: light-dark(oklch(from var(--la-error) 95% 0.05 h), oklch(from var(--la-error) 25% 0.06 h));
 }

@@ -8,7 +8,9 @@
 
 .la-btn {
     --_bg: var(--la-primary);
-    --_fg: var(--la-text-on-primary);
+    /* Blanc ou noir selon la luminance du fond réel, survol et variantes compris
+       (même calcul que --la-text-on-primary). */
+    --_fg: color(from var(--_bg) srgb-linear clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1) clamp(0, (0.179 - (0.2126 * clamp(0, r, 1) + 0.7152 * clamp(0, g, 1) + 0.0722 * clamp(0, b, 1))) * 1000, 1));
     --_border: transparent;
     --_shadow: var(--la-shadow-sm);
 
@@ -77,7 +79,6 @@
 
     &.accent {
         --_bg: var(--la-accent);
-        --_fg: var(--la-text);
 
         &:hover {
             --_bg: var(--la-accent-dark);
@@ -95,7 +96,6 @@
 
     &.warning {
         --_bg: var(--la-warning);
-        --_fg: var(--la-text);
 
         &:hover {
             --_bg: color-mix(in oklch, var(--la-warning), black 10%);
@@ -113,7 +113,7 @@
     /* Outline variant */
     &.outline {
         --_bg: transparent;
-        --_fg: var(--la-primary);
+        --_fg: var(--la-primary-text);
         --_border: var(--la-primary);
         --_shadow: none;
 
@@ -122,7 +122,7 @@
         }
 
         &.secondary {
-            --_fg: var(--la-secondary);
+            --_fg: var(--la-secondary-text);
             --_border: var(--la-secondary);
 
             &:hover {
@@ -146,7 +146,7 @@
     /* Link variant */
     &.link {
         --_bg: transparent;
-        --_fg: var(--la-primary);
+        --_fg: var(--la-primary-text);
         --_shadow: none;
         padding: 0;
 
@@ -215,18 +215,18 @@
 
     /* Soft variant (new) */
     &.soft {
-        background: var(--la-primary-subtle);
-        color: var(--la-primary);
+        --_bg: var(--la-primary-subtle);
+        --_fg: var(--la-primary-text);
         border: none;
 
         &:hover {
-            background: oklch(from var(--la-primary) 85% 0.1 h);
+            background: color-mix(in oklch, var(--_bg), var(--_fg) 8%);
         }
 
-        &.secondary { background: oklch(from var(--la-secondary) 95% 0.05 h); color: var(--la-secondary); }
-        &.success { background: oklch(from var(--la-success) 95% 0.05 h); color: var(--la-success); }
-        &.warning { background: oklch(from var(--la-warning) 95% 0.05 h); color: oklch(from var(--la-warning) 40% 0.15 h); }
-        &.error { background: oklch(from var(--la-error) 95% 0.05 h); color: var(--la-error); }
+        &.secondary { --_bg: var(--la-secondary-subtle); --_fg: var(--la-secondary-text); }
+        &.success { --_bg: var(--la-success-subtle); --_fg: var(--la-success-text); }
+        &.warning { --_bg: var(--la-warning-subtle); --_fg: var(--la-warning-text); }
+        &.error { --_bg: var(--la-error-subtle); --_fg: var(--la-error-text); }
     }
 }
 
